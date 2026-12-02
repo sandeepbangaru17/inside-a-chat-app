@@ -117,6 +117,14 @@ function noteBox(a: Placed, note: string, scene: Scene) {
   return { lines, w, h, x: a.x + 58, y: bottom - h }
 }
 
+/** Ciphertext bars: [x offset, width, y] inside an encrypted chip. */
+const SCRAMBLE: [number, number, number][] = [
+  [0, 14, -5.5], [17, 9, -5.5], [29, 7, -5.5],
+  [0, 8, -1.3], [11, 16, -1.3], [30, 6, -1.3],
+  [0, 18, 2.9], [21, 7, 2.9], [31, 5, 2.9],
+]
+const SCRAMBLE_W = 36
+
 function bubbleWidth(b: Bubble) {
   return Math.max(84, textWidth(b.text, 11) + (b.ticks ? 44 : 24))
 }
@@ -381,7 +389,9 @@ function ChipView({
   const color = chip.flow ? flowColor[chip.flow] : 'var(--flow-request)'
   const plainText = chip.morphFrom ?? chip.text
   const showCipher = chip.encrypted
-  const cipherW = Math.max(66, textWidth(chip.text, 11.5) + 42)
+  // Any readable part of an encrypted chip's text (e.g. an envelope ID or "photo").
+  const label = chip.text.replace(/▒/g, '').trim()
+  const cipherW = 24 + SCRAMBLE_W + (label ? 6 + textWidth(label, 11.5) : 0) + 12
   const plainW = textWidth(plainText, 12) + 28
   const erasing = chip.erased && r.opacity < 1
 
@@ -409,9 +419,15 @@ function ChipView({
             <rect x="6" y="11" width="12" height="9" rx="2" />
             <path d="M9 11V8a3 3 0 0 1 6 0v3" />
           </g>
-          <text x={7} y={4} textAnchor="middle" className="chip-cipher-text">
-            {chip.text}
-          </text>
+          {/* scrambled payload, drawn as uneven bars */}
+          {SCRAMBLE.map(([dx, w, dy], i) => (
+            <rect key={i} x={-cipherW / 2 + 24 + dx} y={dy} width={w} height={2.6} rx={1.3} fill="var(--cipher-ink)" opacity={0.75} />
+          ))}
+          {label && (
+            <text x={-cipherW / 2 + 24 + SCRAMBLE_W + 6} y={4} className="chip-cipher-text">
+              {label}
+            </text>
+          )}
         </g>
       )}
     </g>
