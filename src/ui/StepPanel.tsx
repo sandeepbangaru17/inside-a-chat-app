@@ -43,6 +43,31 @@ export function StepPanel({ lesson, index, onBack, onNext, nextLabel }: Props) {
         {step.body.map((p, i) => (
           <p key={i}>{p}</p>
         ))}
+        {step.table && (
+          <div className="step-table-wrap">
+            <table className="step-table">
+              <colgroup>
+                {step.table.head.map((h, i) => (
+                  <col key={h} className={i === 0 ? 'first' : undefined} />
+                ))}
+              </colgroup>
+              <thead>
+                <tr>
+                  {step.table.head.map((h) => (
+                    <th key={h} scope="col">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {step.table.rows.map((row) => (
+                  <tr key={row[0]}>
+                    {row.map((cell, i) => (i === 0 ? <th key={i} scope="row">{cell}</th> : <td key={i}>{cell}</td>))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
         {step.keyIdea && (
           <div className="key-idea">
             <span className="eyebrow">Key idea</span>

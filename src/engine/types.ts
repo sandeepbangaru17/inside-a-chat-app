@@ -91,6 +91,8 @@ export interface Step {
   /** 1–3 short paragraphs, ≤120 words total. */
   body: string[]
   keyIdea?: string
+  /** Optional compact comparison table shown under the body. */
+  table?: { head: string[]; rows: string[][] }
   scene: Scene
 }
 
