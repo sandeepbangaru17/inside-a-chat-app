@@ -25,7 +25,7 @@ export default function App() {
       <Header theme={theme} onToggleTheme={toggle} onMenu={() => setMenuOpen(true)} />
       <div className="body">
         <Sidebar currentId={currentId} done={done} open={menuOpen} onClose={() => setMenuOpen(false)} />
-        {route.name === 'lesson' ? <LessonView key={route.id} id={route.id} onComplete={complete} /> : <Home done={done} />}
+        {route.name === 'lesson' ? <LessonView key={route.id} id={route.id} initialStep={route.step} onComplete={complete} /> : <Home done={done} />}
       </div>
     </div>
   )

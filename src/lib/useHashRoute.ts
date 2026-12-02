@@ -2,13 +2,13 @@ import { useEffect, useState } from 'react'
 
 /**
  * Hash routing so deep links survive a refresh on GitHub Pages.
- * Routes: "#/" (home) and "#/lesson/1.1".
+ * Routes: "#/" (home), "#/lesson/1.1" and "#/lesson/1.1/4" (step 4).
  */
-export type Route = { name: 'home' } | { name: 'lesson'; id: string }
+export type Route = { name: 'home' } | { name: 'lesson'; id: string; step: number }
 
 function parse(hash: string): Route {
-  const m = hash.match(/^#\/lesson\/([\d.]+)/)
-  return m ? { name: 'lesson', id: m[1] } : { name: 'home' }
+  const m = hash.match(/^#\/lesson\/(\d+\.\d+)(?:\/(\d+))?/)
+  return m ? { name: 'lesson', id: m[1], step: m[2] ? Number(m[2]) - 1 : 0 } : { name: 'home' }
 }
 
 export function useHashRoute(): Route {

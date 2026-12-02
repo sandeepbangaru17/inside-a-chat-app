@@ -28,7 +28,13 @@ export interface ActorDef {
   y: number
   /** Phone colour variant. */
   tone?: 'primary' | 'secondary'
+  /** Icon badge drawn on the actor. */
+  glyph?: Glyph
+  /** Draw smaller (e.g. a phone's local database). */
+  small?: boolean
 }
+
+export type Glyph = 'key' | 'clock' | 'lock' | 'bell' | 'image' | 'user' | 'shield' | 'antenna' | 'chat'
 
 /** A packet sitting on (or travelling to) an actor. */
 export interface Chip {

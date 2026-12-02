@@ -1,25 +1,22 @@
 import { useCallback, useEffect, useState } from 'react'
 import { findLesson, nextLesson } from '../content/curriculum'
+import { Diagram } from '../engine/Diagram'
 import { lessonHref } from '../lib/useHashRoute'
 import { IconClock, IconPause, IconPlay, IconReplay } from './icons'
 import { StepPanel } from './StepPanel'
 
 interface Props {
   id: string
+  /** Zero-based step to open on (from a #/lesson/1.1/4 link). */
+  initialStep?: number
   onComplete: (id: string) => void
 }
 
-export function LessonView({ id, onComplete }: Props) {
+export function LessonView({ id, initialStep = 0, onComplete }: Props) {
   const found = findLesson(id)
-  const [index, setIndex] = useState(0)
+  const [index, setIndex] = useState(() => Math.max(0, Math.min(initialStep, (found?.lesson?.steps.length ?? 1) - 1)))
   const [replay, setReplay] = useState(0)
   const [paused, setPaused] = useState(false)
-
-  // Reset when switching lessons.
-  useEffect(() => {
-    setIndex(0)
-    setPaused(false)
-  }, [id])
 
   const lesson = found?.lesson
   const count = lesson?.steps.length ?? 0
@@ -106,7 +103,7 @@ export function LessonView({ id, onComplete }: Props) {
         </div>
 
         <div className="canvas">
-          <div className="canvas-placeholder mono">Diagram</div>
+          <Diagram lesson={lesson} stepIndex={index} replay={replay} paused={paused} />
           <div className="canvas-controls">
             <button className="icon-btn" onClick={() => setReplay((n) => n + 1)} aria-label="Replay step (R)" title="Replay (R)">
               <IconReplay />
@@ -115,7 +112,6 @@ export function LessonView({ id, onComplete }: Props) {
               {paused ? <IconPlay /> : <IconPause />}
             </button>
           </div>
-          <span className="sr-only">Replay count {replay}</span>
         </div>
 
         <ul className="legend" aria-label="Legend">

@@ -1,0 +1,55 @@
+/* Isometric diagram (spec §3.3, §6). */
+
+.diagram {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  padding: 16px 16px 52px;
+  overflow: visible;
+  font-family: var(--font-mono);
+}
+
+.actor { transition: opacity .45s var(--ease), filter .45s var(--ease); }
+.actor.hidden { opacity: 0; pointer-events: none; }
+.actor.dim { opacity: .38; filter: grayscale(1); }
+
+.actor-label {
+  font-size: 12px; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase;
+  fill: var(--ink);
+}
+.actor-sub { font-size: 11px; fill: var(--ink-3); }
+
+.focus-glow {
+  fill: var(--green-300);
+  opacity: .35;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: glow 2.2s var(--ease) infinite;
+}
+@keyframes glow {
+  0%, 100% { opacity: .22; transform: scale(.94); }
+  50%      { opacity: .45; transform: scale(1.04); }
+}
+
+.link { stroke-width: 2.5; stroke-linecap: round; opacity: .55; }
+.link.dashed { stroke-dasharray: 7 7; animation: march 1.2s linear infinite; opacity: .8; }
+@keyframes march { to { stroke-dashoffset: -28; } }
+
+.note path { fill: none; stroke: var(--green-500); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.note rect { fill: var(--surface); stroke: var(--green-500); stroke-width: 1.2; }
+.note text { font-size: 11px; fill: var(--ink); }
+
+.bubble rect { fill: var(--surface); stroke: var(--border); stroke-width: 1; }
+.bubble .bubble-tail { fill: var(--surface); stroke: var(--border); stroke-width: 1; }
+.bubble text { font-family: var(--font-body); font-size: 12px; fill: var(--ink); }
+.bubble.muted text { font-style: italic; fill: var(--ink-3); }
+
+.chip-plain { fill: var(--surface); stroke-width: 1.6; }
+.chip-text { font-size: 12px; font-weight: 500; fill: var(--ink); }
+.chip-cipher { fill: var(--cipher); stroke-width: 1.6; }
+.chip-cipher-text { font-size: 11.5px; fill: var(--cipher-ink); letter-spacing: .02em; }
+.chip.erasing .chip-plain, .chip.erasing .chip-cipher { stroke-width: 2.4; }
+
+@media (prefers-reduced-motion: reduce) {
+  .focus-glow, .link.dashed { animation: none; }
+}
