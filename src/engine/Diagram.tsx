@@ -104,6 +104,19 @@ const CHIP_H = 24
 const STACK = 29
 const BUBBLE_H = 28
 
+/** Callout box beside an actor, raised above any chips or bubble resting on it. */
+function noteBox(a: Placed, note: string, scene: Scene) {
+  const lines = wrap(note)
+  const w = Math.max(...lines.map((l) => textWidth(l, 11))) + 24
+  const h = lines.length * 16 + 14
+  const n = (scene.chips ?? []).filter((c) => c.at === a.def.id).length
+  const lift = scene.bubbles?.[a.def.id] ? BUBBLE_H + 12 : 0
+  let bottom = a.y + a.shape.top - 16
+  if (n > 0) bottom = a.y + a.shape.top - 18 - lift - (n - 1) * STACK - CHIP_H / 2 - 8
+  else if (lift) bottom = a.y + a.shape.top - 10 - BUBBLE_H - 8
+  return { lines, w, h, x: a.x + 58, y: bottom - h }
+}
+
 function bubbleWidth(b: Bubble) {
   return Math.max(84, textWidth(b.text, 11) + (b.ticks ? 44 : 24))
 }
@@ -156,9 +169,9 @@ export function Diagram({ lesson, stepIndex, replay, paused }: Props) {
       for (const f of s.scene.focus ?? []) {
         const a = byId.get(f.id)
         if (!a || !f.note) continue
-        const w = Math.max(...wrap(f.note).map((l) => textWidth(l, 11))) + 24
-        maxX = Math.max(maxX, a.x + 58 + w + 8)
-        minY = Math.min(minY, a.y + a.shape.top - 16 - wrap(f.note).length * 16 - 20)
+        const box = noteBox(a, f.note, s.scene)
+        maxX = Math.max(maxX, box.x + box.w + 8)
+        minY = Math.min(minY, box.y - 8)
       }
     }
     return `${minX.toFixed(0)} ${minY.toFixed(0)} ${(maxX - minX).toFixed(0)} ${(maxY - minY).toFixed(0)}`
@@ -299,11 +312,7 @@ export function Diagram({ lesson, stepIndex, replay, paused }: Props) {
       {[...focus].map(([id, note]) => {
         const a = byId.get(id)
         if (!a || !note || !shown.has(id)) return null
-        const lines = wrap(note)
-        const w = Math.max(...lines.map((l) => textWidth(l, 11))) + 24
-        const h = lines.length * 16 + 14
-        const x = a.x + 58
-        const y = a.y + a.shape.top - 16 - h
+        const { lines, w, h, x, y } = noteBox(a, note, scene)
         return (
           <g key={`note-${id}`} className="note">
             <path d={`M ${a.x + 18} ${a.y + a.shape.top + 4} L ${x + 10} ${y + h}`} />

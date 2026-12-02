@@ -53,3 +53,7 @@
 @media (prefers-reduced-motion: reduce) {
   .focus-glow, .link.dashed { animation: none; }
 }
+
+@media (max-width: 860px) {
+  .diagram { padding: 6px 4px 46px; }
+}
