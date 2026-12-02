@@ -144,6 +144,15 @@ export function Diagram({ lesson, stepIndex, replay, paused }: Props) {
       maxY = Math.max(maxY, a.y + a.shape.bottom + 48)
     }
     for (const s of lesson.steps) {
+      // Room for the tallest chip stack (plus bubble) above each actor.
+      const stacks = new Map<string, number>()
+      for (const c of s.scene.chips ?? []) stacks.set(c.at, (stacks.get(c.at) ?? 0) + 1)
+      for (const [id, n] of stacks) {
+        const a = byId.get(id)
+        if (!a) continue
+        const lift = s.scene.bubbles?.[id] ? BUBBLE_H + 12 : 0
+        minY = Math.min(minY, a.y + a.shape.top - 18 - lift - (n - 1) * STACK - CHIP_H)
+      }
       for (const f of s.scene.focus ?? []) {
         const a = byId.get(f.id)
         if (!a || !f.note) continue
