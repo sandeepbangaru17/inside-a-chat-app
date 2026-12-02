@@ -387,13 +387,26 @@ function ChipView({
 }) {
   const { chip } = r
   const color = chip.flow ? flowColor[chip.flow] : 'var(--flow-request)'
-  const plainText = chip.morphFrom ?? chip.text
   const showCipher = chip.encrypted
+  const morphing = chip.morphFrom !== undefined && r.morph < 1
   // Any readable part of an encrypted chip's text (e.g. an envelope ID or "photo").
   const label = chip.text.replace(/▒/g, '').trim()
   const cipherW = 24 + SCRAMBLE_W + (label ? 6 + textWidth(label, 11.5) : 0) + 12
-  const plainW = textWidth(plainText, 12) + 28
   const erasing = chip.erased && r.opacity < 1
+  const stroke = erasing ? 'var(--flow-danger)' : color
+
+  const plainFace = (text: string, opacity: number) => {
+    const w = textWidth(text, 12) + 28
+    return (
+      <g opacity={opacity}>
+        <rect x={-w / 2} y={-CHIP_H / 2} width={w} height={CHIP_H} rx={CHIP_H / 2} className="chip-plain" stroke={stroke} />
+        <circle cx={-w / 2 + 10} cy={0} r={3.2} fill={color} />
+        <text x={5} y={4} textAnchor="middle" className="chip-text">
+          {text}
+        </text>
+      </g>
+    )
+  }
 
   return (
     <g
@@ -402,16 +415,9 @@ function ChipView({
       opacity={r.opacity}
       filter="url(#chip-shadow)"
     >
-      {/* plaintext face (fades out while morphing into ciphertext) */}
-      {!showCipher || (chip.morphFrom !== undefined && r.morph < 1) ? (
-        <g opacity={showCipher ? 1 - r.morph : 1}>
-          <rect x={-plainW / 2} y={-CHIP_H / 2} width={plainW} height={CHIP_H} rx={CHIP_H / 2} className="chip-plain" stroke={erasing ? 'var(--flow-danger)' : color} />
-          <circle cx={-plainW / 2 + 10} cy={0} r={3.2} fill={color} />
-          <text x={5} y={4} textAnchor="middle" className="chip-text">
-            {plainText}
-          </text>
-        </g>
-      ) : null}
+      {/* morph source fades out: plaintext → ciphertext, or old text → new text */}
+      {morphing && plainFace(chip.morphFrom!, 1 - r.morph)}
+      {!showCipher && plainFace(chip.text, chip.morphFrom !== undefined ? r.morph : 1)}
       {showCipher && (
         <g opacity={r.morph}>
           <rect x={-cipherW / 2} y={-CHIP_H / 2} width={cipherW} height={CHIP_H} rx={CHIP_H / 2} className="chip-cipher" stroke={erasing ? 'var(--flow-danger)' : color} />
