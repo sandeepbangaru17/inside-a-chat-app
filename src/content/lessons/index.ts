@@ -1,7 +1,16 @@
 import type { Lesson } from '../../engine/types'
-import { bigPicture } from './01-1-big-picture'
-import { signingUp } from './01-2-signing-up'
-import { alwaysOn } from './01-3-always-on'
 
-/** Authored lessons keyed by id ("1.1"). Lessons not listed here show as "coming soon". */
-export const authored: Record<string, Lesson> = Object.fromEntries([bigPicture, signingUp, alwaysOn].map((l) => [l.id, l]))
+/**
+ * Authored lessons keyed by id ("1.1"), collected from every lesson file in this folder.
+ * A lesson file exports one `Lesson`; lessons without a file show as "coming soon".
+ */
+const files = import.meta.glob<Record<string, unknown>>(['./*.ts', '!./index.ts', '!./cast.ts'], { eager: true })
+
+const isLesson = (v: unknown): v is Lesson =>
+  typeof v === 'object' && v !== null && 'id' in v && 'steps' in v && Array.isArray((v as Lesson).steps)
+
+export const authored: Record<string, Lesson> = Object.fromEntries(
+  Object.values(files)
+    .flatMap((mod) => Object.values(mod).filter(isLesson))
+    .map((l) => [l.id, l]),
+)

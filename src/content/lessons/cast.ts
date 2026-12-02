@@ -22,6 +22,28 @@ export const cast = {
   meta: (col: number, row: number, e: Extra = {}): ActorDef => ({ id: 'meta_db', kind: 'database', label: 'Account store', sub: 'metadata', glyph: 'user', ...at(col, row), ...e }),
   push: (col: number, row: number, e: Extra = {}): ActorDef => ({ id: 'push', kind: 'push', label: 'Push service', sub: 'Apple / Google', ...at(col, row), ...e }),
   queue: (col: number, row: number, e: Extra = {}): ActorDef => ({ id: 'offline_q', kind: 'queue', label: 'Offline queue', sub: '≤ 30 days', ...at(col, row), ...e }),
+  sessions: (col: number, row: number, e: Extra = {}): ActorDef => ({ id: 'sessions', kind: 'database', label: 'Session registry', sub: 'who is connected where', glyph: 'antenna', ...at(col, row), ...e }),
+  bobWeb: (col: number, row: number, e: Extra = {}): ActorDef => ({ id: 'bob_web', kind: 'laptop', label: "Bob's laptop", sub: 'linked device', ...at(col, row), ...e }),
+  carol: (col: number, row: number, e: Extra = {}): ActorDef => ({ id: 'carol', kind: 'phone', label: "Carol's phone", tone: 'secondary', ...at(col, row), ...e }),
+  dave: (col: number, row: number, e: Extra = {}): ActorDef => ({ id: 'dave', kind: 'phone', label: "Dave's phone", tone: 'secondary', ...at(col, row), ...e }),
+  backup: (col: number, row: number, e: Extra = {}): ActorDef => ({ id: 'backup', kind: 'cloud', label: 'Cloud backup', sub: 'Google Drive / iCloud', glyph: 'shield', ...at(col, row), ...e }),
+}
+
+/** The standard 1:1 messaging stage used across Module 02 and 05. */
+export const stage = {
+  alice: cast.alice(-2.7, 3.4),
+  aliceDb: cast.aliceDb(-2.7, 5.7),
+  edge: cast.edge(0, 3),
+  bob: cast.bob(2.7, 3.4),
+  bobDb: cast.bobDb(2.7, 5.7),
+}
+export const stageLinks = {
+  dbs: [
+    { from: 'alice', to: 'alice_db' },
+    { from: 'bob', to: 'bob_db' },
+  ],
+  alice: { from: 'alice', to: 'edge', flow: 'request' as const, dashed: true },
+  bob: { from: 'edge', to: 'bob', flow: 'request' as const, dashed: true },
 }
 
 /** Ciphertext placeholder for encrypted chips. */
