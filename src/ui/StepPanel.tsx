@@ -1,0 +1,71 @@
+import type { Badge, Lesson } from '../engine/types'
+
+const badgeLabel: Record<Badge, string> = {
+  documented: 'Documented',
+  reported: 'Widely reported',
+  model: 'Model',
+}
+const badgeHint: Record<Badge, string> = {
+  documented: 'Stated by WhatsApp (whitepaper, privacy policy, Help Center)',
+  reported: 'From engineering talks, research papers or reputable reporting',
+  model: 'A simplification to teach the idea; real internals are not public',
+}
+
+export function BadgeChip({ badge }: { badge: Badge }) {
+  return (
+    <span className={`badge ${badge}`} title={badgeHint[badge]}>
+      {badgeLabel[badge]}
+    </span>
+  )
+}
+
+interface Props {
+  lesson: Lesson
+  index: number
+  onBack: () => void
+  onNext: () => void
+  nextLabel: string
+}
+
+export function StepPanel({ lesson, index, onBack, onNext, nextLabel }: Props) {
+  const step = lesson.steps[index]
+  const isFirst = index === 0
+  return (
+    <aside className="panel" aria-label="Step explanation">
+      <div className="panel-top">
+        <span className="eyebrow">
+          Step {index + 1} / {lesson.steps.length}
+        </span>
+        <BadgeChip badge={step.badge} />
+      </div>
+      <div className="panel-body" aria-live="polite">
+        <h2 className="step-title">{step.title}</h2>
+        {step.body.map((p, i) => (
+          <p key={i}>{p}</p>
+        ))}
+        {step.keyIdea && (
+          <div className="key-idea">
+            <span className="eyebrow">Key idea</span>
+            <p>{step.keyIdea}</p>
+          </div>
+        )}
+      </div>
+      <div className="panel-nav">
+        <button className="btn" onClick={onBack} disabled={isFirst}>
+          ← Back
+        </button>
+        <button className="btn primary" onClick={onNext}>
+          {nextLabel}
+        </button>
+      </div>
+      <div className="learn-list">
+        <span className="eyebrow">You'll learn</span>
+        <ul>
+          {lesson.youWillLearn.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </aside>
+  )
+}
