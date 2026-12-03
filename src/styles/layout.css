@@ -305,3 +305,40 @@ a.module-card:hover { transform: translateY(-2px); border-color: var(--green-500
 .step-table td { color: var(--ink-2); }
 .step-table col.first { width: 31%; }
 .step-table.cols-2 col.first { width: 46%; }
+
+/* ---------- Cheatsheets ---------- */
+.page-actions { display: flex; gap: 10px; margin: 18px 0 24px; }
+.sheet-grid { columns: 440px 2; column-gap: 18px; }
+.sheet {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); padding: 18px 18px 14px;
+  break-inside: avoid; margin: 0 0 18px; display: inline-block; width: 100%;
+}
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sheet-head h2 { margin: 0; font-size: 18px; }
+.sheet-intro { color: var(--ink-2); margin: 8px 0 12px; font-size: 14px; }
+.sheet .step-table { font-size: 12.5px; }
+.terms { margin: 0; display: grid; gap: 8px; }
+.terms div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.terms div:last-child { border-bottom: 0; }
+.terms dt { font-weight: 600; font-size: 13px; }
+.terms dd { margin: 0; color: var(--ink-2); font-size: 13px; }
+.sheet-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 11px; color: var(--ink-3); }
+.sheet-links { display: flex; gap: 10px; align-items: center; }
+.sheet-links a { color: var(--green-700); font-family: var(--font-mono); text-decoration: none; }
+.sheet-links a:hover { text-decoration: underline; }
+.link-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--green-700); cursor: pointer; text-decoration: underline; }
+
+@media print {
+  .header, .tabs-mobile, .sidebar, .no-print, .scrim { display: none !important; }
+  body { background: #fff; color: #000; }
+  .page { padding: 0; max-width: none; }
+  .sheet-grid { columns: auto; }
+  .sheet { break-inside: avoid; margin: 0 0 16px; border-color: #bbb; }
+  body[data-print] .sheet, body[data-print] .page > :not(.sheet-grid) { display: none; }
+  body[data-print="ticks"] .sheet[data-sheet="ticks"],
+  body[data-print="deletes"] .sheet[data-sheet="deletes"],
+  body[data-print="datamap"] .sheet[data-sheet="datamap"],
+  body[data-print="crypto"] .sheet[data-sheet="crypto"],
+  body[data-print="limits"] .sheet[data-sheet="limits"] { display: block; }
+}

@@ -3,6 +3,7 @@ import { sectionOf, useHashRoute } from './lib/useHashRoute'
 import { useProgress } from './lib/useProgress'
 import { useTheme } from './lib/useTheme'
 import { Header, SectionTabs } from './ui/Header'
+import { Cheatsheets } from './ui/Cheatsheets'
 import { Home } from './ui/Home'
 import { LessonView } from './ui/LessonView'
 import { Sidebar } from './ui/Sidebar'
@@ -44,7 +45,7 @@ export default function App() {
       page = <Placeholder title="Practice" />
       break
     case 'cheatsheets':
-      page = <Placeholder title="Cheatsheets" />
+      page = <Cheatsheets />
       break
     default:
       page = <Home done={done} />
