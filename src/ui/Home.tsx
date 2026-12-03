@@ -3,7 +3,7 @@ import { lessonHref } from '../lib/useHashRoute'
 import { IconCheck } from './icons'
 
 export function Home({ done }: { done: Set<string> }) {
-  const firstOpen = modules.flatMap((m) => m.lessons).find((l) => l.lesson && !done.has(l.id))
+  const firstOpen = modules.flatMap((m) => m.lessons).find((l) => l.authored && !done.has(l.id))
   const start = firstOpen ?? modules[0].lessons[0]
 
   return (
@@ -32,7 +32,7 @@ export function Home({ done }: { done: Set<string> }) {
 
       <section className="module-grid" aria-label="Modules">
         {modules.map((m) => {
-          const ready = m.lessons.filter((l) => l.lesson)
+          const ready = m.lessons.filter((l) => l.authored)
           const finished = m.lessons.filter((l) => done.has(l.id)).length
           const first = ready[0]
           const card = (

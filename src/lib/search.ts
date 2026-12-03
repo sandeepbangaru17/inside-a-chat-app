@@ -1,5 +1,6 @@
 import { cheatsheets } from '../content/cheatsheets'
-import { modules } from '../content/curriculum'
+import type { Lesson } from '../engine/types'
+import { loadAllLessons, modules } from '../content/curriculum'
 
 /** One searchable thing: a lesson, a step inside it, or a cheatsheet card. */
 export interface Doc {
@@ -12,14 +13,26 @@ export interface Doc {
 }
 
 let index: Doc[] | null = null
+let full = false
 
-/** Built lazily on first search so it costs nothing until the dialog opens. */
-function buildIndex(): Doc[] {
+/** Load every lesson once so search can cover step text; until then titles are searchable. */
+export async function prepareSearch(): Promise<void> {
+  if (full) return
+  const lessons = await loadAllLessons()
+  index = buildIndex(new Map(lessons.map((l) => [l.id, l])))
+  full = true
+}
+
+function buildIndex(content: Map<string, Lesson>): Doc[] {
   const docs: Doc[] = []
   for (const m of modules) {
     for (const entry of m.lessons) {
-      const l = entry.lesson
-      if (!l) continue
+      if (!entry.authored) continue
+      const l = content.get(entry.id)
+      if (!l) {
+        docs.push({ kind: 'lesson', title: `${entry.id} ${entry.title}`, where: `Module ${m.id} · ${m.title}`, body: '', href: `#/lesson/${entry.id}` })
+        continue
+      }
       docs.push({
         kind: 'lesson',
         title: `${l.id} ${l.title}`,
@@ -69,7 +82,7 @@ export interface Hit extends Doc {
 export function search(query: string, limit = 20): Hit[] {
   const terms = norm(query).split(/\s+/).filter(Boolean)
   if (!terms.length) return []
-  index ??= buildIndex()
+  index ??= buildIndex(new Map())
   const hits: Hit[] = []
   for (const d of index) {
     const title = norm(d.title)

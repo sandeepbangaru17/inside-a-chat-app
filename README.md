@@ -59,7 +59,7 @@ src/
   styles/        theme tokens (light/dark), layout, diagram
 ```
 
-**Adding a lesson:** create `src/content/lessons/<id>-<slug>.ts` exporting a `Lesson` whose `id` matches an entry in `curriculum.ts`. Files in that folder are registered automatically. If the lesson states a specific limit or number, add a check for it to `sources.ts` so it appears on the Sources page.
+**Adding a lesson:** create `src/content/lessons/<id>-<slug>.ts` (e.g. `05-2-delete-for-everyone.ts` for lesson 5.2) exporting a `Lesson`. Files in that folder are registered automatically and each loads on demand as its own small chunk. Menus read titles and step counts from `curriculum.ts` without loading lessons, so keep that entry's title and step count in line with the file; the dev server warns in the console if they drift. If the lesson states a specific limit or number, add a check for it to `sources.ts` so it appears on the Sources page.
 
 ## Deploy
 

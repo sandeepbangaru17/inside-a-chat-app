@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { search } from '../lib/search'
+import { prepareSearch, search } from '../lib/search'
 import { IconSearch } from './icons'
 
 const suggestions = ['delete for everyone', 'blue ticks', 'sender key', 'backup', 'offline', 'linked device']
@@ -9,7 +9,17 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
   const [active, setActive] = useState(0)
   const input = useRef<HTMLInputElement>(null)
   const list = useRef<HTMLUListElement>(null)
-  const hits = useMemo(() => search(q), [q])
+  // Titles are searchable at once; step text joins in when the lessons have loaded.
+  const [ready, setReady] = useState(0)
+  useEffect(() => {
+    let live = true
+    prepareSearch().then(() => live && setReady(1)).catch(() => {})
+    return () => {
+      live = false
+    }
+  }, [])
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const hits = useMemo(() => search(q), [q, ready])
 
   useEffect(() => {
     // Remember what had focus (e.g. the search button) and give it back on close.

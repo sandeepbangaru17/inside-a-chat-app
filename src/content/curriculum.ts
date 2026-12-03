@@ -1,5 +1,7 @@
-import type { Lesson, LessonEntry, Module } from '../engine/types'
-import { authored } from './lessons'
+import type { LessonEntry, Module } from '../engine/types'
+import { authoredIds } from './lessons'
+
+export { loadAllLessons, loadLesson, peekLesson } from './lessons'
 
 /** Every module and lesson from the spec (§8). Authored lessons get their content attached. */
 const plan: { id: string; title: string; lessons: [string, string, number][] }[] = [
@@ -79,7 +81,7 @@ const plan: { id: string; title: string; lessons: [string, string, number][] }[]
     id: '08',
     title: 'Calls',
     lessons: [
-      ['8.1', 'Voice Call Setup', 9],
+      ['8.1', 'Voice Call Setup', 8],
       ['8.2', 'Video, Group Calls & Bad Networks', 7],
     ],
   },
@@ -87,7 +89,7 @@ const plan: { id: string; title: string; lessons: [string, string, number][] }[]
     id: '09',
     title: 'Status, presence & privacy',
     lessons: [
-      ['9.1', 'Status Updates', 8],
+      ['9.1', 'Status Updates', 7],
       ['9.2', 'Privacy Controls', 7],
     ],
   },
@@ -95,8 +97,8 @@ const plan: { id: string; title: string; lessons: [string, string, number][] }[]
     id: '10',
     title: 'Backups & restore',
     lessons: [
-      ['10.1', 'Chat Backup', 9],
-      ['10.2', 'New Phone, Restore & Transfer', 7],
+      ['10.1', 'Chat Backup', 8],
+      ['10.2', 'New Phone, Restore & Transfer', 6],
       ['10.3', 'Chat Export', 4],
     ],
   },
@@ -123,19 +125,16 @@ const plan: { id: string; title: string; lessons: [string, string, number][] }[]
 export const modules: Module[] = plan.map((m) => ({
   id: m.id,
   title: m.title,
-  lessons: m.lessons.map(([id, title, steps]): LessonEntry => {
-    const lesson = authored[id]
-    return { id, title: lesson?.title ?? title, steps: lesson?.steps.length ?? steps, lesson }
-  }),
+  lessons: m.lessons.map(([id, title, steps]): LessonEntry => ({ id, title, steps, authored: authoredIds.has(id) })),
 }))
 
 export const allLessons: LessonEntry[] = modules.flatMap((m) => m.lessons)
 export const totalLessons = allLessons.length
 
-export function findLesson(id: string): { module: Module; entry: LessonEntry; lesson?: Lesson } | undefined {
+export function findLesson(id: string): { module: Module; entry: LessonEntry } | undefined {
   for (const module of modules) {
     const entry = module.lessons.find((l) => l.id === id)
-    if (entry) return { module, entry, lesson: entry.lesson }
+    if (entry) return { module, entry }
   }
   return undefined
 }
@@ -143,5 +142,5 @@ export function findLesson(id: string): { module: Module; entry: LessonEntry; le
 /** Next authored lesson after the given id, if any. */
 export function nextLesson(id: string): LessonEntry | undefined {
   const i = allLessons.findIndex((l) => l.id === id)
-  return allLessons.slice(i + 1).find((l) => l.lesson)
+  return allLessons.slice(i + 1).find((l) => l.authored)
 }

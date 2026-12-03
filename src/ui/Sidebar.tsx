@@ -60,7 +60,7 @@ export function Sidebar({ currentId, done, open, onClose }: Props) {
                       const isDone = done.has(l.id)
                       return (
                         <li key={l.id}>
-                          {l.lesson ? (
+                          {l.authored ? (
                             <a
                               href={lessonHref(l.id)}
                               className={`tree-lesson ${isCurrent ? 'current' : ''}`}

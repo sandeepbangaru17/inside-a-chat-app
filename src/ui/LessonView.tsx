@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
-import { findLesson, nextLesson } from '../content/curriculum'
+import { findLesson, loadLesson, nextLesson, peekLesson } from '../content/curriculum'
+import type { Lesson } from '../engine/types'
 import { Diagram } from '../engine/Diagram'
 import { lessonHref } from '../lib/useHashRoute'
 import { IconClock, IconPause, IconPlay, IconReplay } from './icons'
@@ -14,11 +15,36 @@ interface Props {
 
 export function LessonView({ id, initialStep = 0, onComplete }: Props) {
   const found = findLesson(id)
-  const [index, setIndex] = useState(() => Math.max(0, Math.min(initialStep, (found?.lesson?.steps.length ?? 1) - 1)))
+  const [index, setIndex] = useState(() => Math.max(0, Math.min(initialStep, (found?.entry.steps ?? 1) - 1)))
   const [replay, setReplay] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [lesson, setLesson] = useState<Lesson | undefined>(() => peekLesson(id))
+  const [failed, setFailed] = useState(false)
 
-  const lesson = found?.lesson
+  // Fetch this lesson's chunk, then warm up the next one so "Next lesson" is instant.
+  useEffect(() => {
+    let live = true
+    if (!found?.entry.authored) return
+    loadLesson(id)
+      .then((l) => {
+        if (!live) return
+        if (l) {
+          // Menus use curriculum.ts without loading lessons, so it must match each file.
+          if (import.meta.env.DEV && found && (l.title !== found.entry.title || l.steps.length !== found.entry.steps)) {
+            console.warn(`curriculum.ts is out of step with lesson ${id}: "${found.entry.title}" ${found.entry.steps} steps vs file "${l.title}" ${l.steps.length} steps`)
+          }
+          setLesson(l)
+          setIndex((i) => Math.min(i, l.steps.length - 1))
+        } else setFailed(true)
+      })
+      .catch(() => live && setFailed(true))
+    const n = nextLesson(id)
+    if (n) loadLesson(n.id).catch(() => {})
+    return () => {
+      live = false
+    }
+  }, [id, found?.entry.authored])
+
   const count = lesson?.steps.length ?? 0
   const isLast = index === count - 1
   const next = nextLesson(id)
@@ -71,13 +97,29 @@ export function LessonView({ id, initialStep = 0, onComplete }: Props) {
       </main>
     )
   }
-  if (!lesson) {
+  if (!found.entry.authored) {
     return (
       <main className="lesson-missing">
         <span className="eyebrow">Lesson {found.entry.id}</span>
         <h1>{found.entry.title}</h1>
         <p>This lesson is planned and coming soon.</p>
         <a className="btn primary" href="#/">Back to the course</a>
+      </main>
+    )
+  }
+  if (!lesson) {
+    return (
+      <main className="lesson-missing" aria-busy={!failed}>
+        <span className="eyebrow">Lesson {found.entry.id}</span>
+        <h1>{found.entry.title}</h1>
+        {failed ? (
+          <>
+            <p>This lesson couldn’t be loaded. Check your connection and try again.</p>
+            <button className="btn primary" onClick={() => window.location.reload()}>Reload</button>
+          </>
+        ) : (
+          <p className="mono">Loading…</p>
+        )}
       </main>
     )
   }

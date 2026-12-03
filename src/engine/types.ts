@@ -109,12 +109,12 @@ export interface Lesson {
   steps: Step[]
 }
 
-/** Curriculum entry: authored lessons carry content, the rest are planned. */
+/** Curriculum entry. Content loads on demand; `authored` says whether a lesson file exists. */
 export interface LessonEntry {
   id: string
   title: string
   steps: number
-  lesson?: Lesson
+  authored: boolean
 }
 
 export interface Module {
