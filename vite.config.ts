@@ -5,4 +5,12 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   base: './',
   plugins: [react()],
+  build: {
+    rollupOptions: {
+      output: {
+        // React changes rarely; a separate chunk stays cached across course updates.
+        manualChunks: { react: ['react', 'react-dom'] },
+      },
+    },
+  },
 })

@@ -1,16 +1,22 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { sectionOf, useHashRoute } from './lib/useHashRoute'
 import { useProgress } from './lib/useProgress'
 import { useTheme } from './lib/useTheme'
 import { Header, SectionTabs } from './ui/Header'
-import { Cheatsheets } from './ui/Cheatsheets'
 import { Home } from './ui/Home'
 import { LessonView } from './ui/LessonView'
-import { Practice } from './ui/Practice'
-import { SearchDialog } from './ui/SearchDialog'
-import { Sources } from './ui/Sources'
-import { WhatIf } from './ui/WhatIf'
 import { Sidebar } from './ui/Sidebar'
+
+// Pages off the main learning path load on demand, keeping the first download small.
+const WhatIf = lazy(() => import('./ui/WhatIf').then((m) => ({ default: m.WhatIf })))
+const Practice = lazy(() => import('./ui/Practice').then((m) => ({ default: m.Practice })))
+const Cheatsheets = lazy(() => import('./ui/Cheatsheets').then((m) => ({ default: m.Cheatsheets })))
+const Sources = lazy(() => import('./ui/Sources').then((m) => ({ default: m.Sources })))
+const SearchDialog = lazy(() => import('./ui/SearchDialog').then((m) => ({ default: m.SearchDialog })))
+
+function Loading() {
+  return <main className="page" aria-busy="true"><p className="mono practice-meta">Loading…</p></main>
+}
 
 export default function App() {
   const route = useHashRoute()
@@ -76,9 +82,13 @@ export default function App() {
           {page}
         </div>
       ) : (
-        <div className="body solo">{page}</div>
+        <div className="body solo"><Suspense fallback={<Loading />}>{page}</Suspense></div>
       )}
-      {searchOpen && <SearchDialog onClose={() => setSearchOpen(false)} />}
+      {searchOpen && (
+        <Suspense fallback={null}>
+          <SearchDialog onClose={() => setSearchOpen(false)} />
+        </Suspense>
+      )}
     </div>
   )
 }
