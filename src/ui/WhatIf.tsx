@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { Diagram } from '../engine/Diagram'
-import { defaults, disappearingOptions, presets, simulate, times, type Action, type CopyState, type MsgKind, type Settings } from '../content/whatif'
+import { defaults, disappearingOptions, presets, simulate, times, type Action, type Chat, type CopyState, type MsgKind, type Settings } from '../content/whatif'
 import { load, save } from '../lib/storage'
 import { BadgeChip } from './StepPanel'
 
@@ -75,12 +75,21 @@ export function WhatIf() {
       <span className="eyebrow">What if?</span>
       <h1 className="page-title">Change one thing, see where the copies end up</h1>
       <p className="lede">
-        Alice sends Bob a message. Flip the switches and the map shows every copy that exists afterwards, readable or
+        Alice sends Bob (or a group) a message. Flip the switches and the map shows every copy that exists afterwards, readable or
         not. <BadgeChip badge="model" />
       </p>
 
       <div className="wi-layout">
         <aside className="wi-controls" aria-label="Scenario settings">
+          <Segmented<Chat>
+            label="Chat"
+            value={s.chat}
+            onChange={(chat) => update({ chat })}
+            options={[
+              { value: 'direct', label: '1:1 with Bob' },
+              { value: 'group', label: 'Group (Bob + Carol)' },
+            ]}
+          />
           <Segmented<MsgKind>
             label="Alice sends"
             value={s.msg}
@@ -141,6 +150,7 @@ export function WhatIf() {
               { value: true, label: 'On' },
               { value: false, label: 'Off' },
             ]}
+            hint={s.chat === 'group' ? 'Group read receipts can’t be turned off.' : undefined}
           />
           <Segmented<boolean>
             label="Bob’s devices"
