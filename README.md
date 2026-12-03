@@ -1,14 +1,31 @@
 # Inside a Chat App
 
-An interactive, step-through course on how a WhatsApp-style chat app works under the hood: where messages live, how they travel, how they are encrypted, stored and deleted. Each lesson is an animated isometric diagram with a step panel.
+**Live course:** https://sandeepbangaru17.github.io/inside-a-chat-app/
 
-Every step carries an accuracy badge:
+An interactive, step-through course on how a WhatsApp-style chat app works under the hood: where messages live, how they travel, how they are encrypted, stored and deleted. 12 modules, 43 lessons. Each lesson is an animated isometric diagram with a step panel.
+
+## What's inside
+
+| Section | What it does |
+|---|---|
+| **Learn** | 43 step-by-step lessons, from sending a message to scaling to billions of connections. Progress is saved in your browser. |
+| **What if?** | A playground. Change one condition (offline, deleted, edited, view once, group, backup, disappearing timer, linked laptop) and see every copy of the message that exists afterwards. |
+| **Practice** | Five questions per module, shuffled on every attempt, each with an explanation and a link back to the lesson. |
+| **Cheatsheets** | Printable reference cards: ticks, every way to delete, the data map, encryption terms, time limits. |
+| **Search** | `Ctrl K` or `/` searches every lesson step and cheatsheet and jumps straight to the match. |
+| **Sources** | Every specific fact checked against official sources, with the result and the date. |
+
+## Accuracy
+
+Every step carries a badge:
 
 - **Documented**: stated by WhatsApp (security whitepaper, privacy policy, Help Center)
 - **Widely reported**: engineering talks, research papers, reputable reporting
 - **Model**: a simplification to teach the idea (internal server design is not public)
 
-The full course plan is in [whatsapp-system-design-simulator.md](whatsapp-system-design-simulator.md).
+Product limits change. The course's numbers were last checked against the Help Center, the privacy policy and the encryption whitepaper (v10, Oct 2026) on **2026-12-03**. The full list of checked claims and their sources is on the in-app [Sources page](https://sandeepbangaru17.github.io/inside-a-chat-app/#/sources) and in [`src/content/sources.ts`](src/content/sources.ts). If something is out of date, the official Help Center wins. Corrections are welcome.
+
+The original course plan is in [whatsapp-system-design-simulator.md](whatsapp-system-design-simulator.md).
 
 ## Develop
 
@@ -19,21 +36,30 @@ npm run build    # type-check and build to dist/
 npm run preview  # serve the production build
 ```
 
-Deep links: `#/lesson/1.1` opens a lesson, `#/lesson/1.1/4` opens step 4.
-Keyboard: ← → steps, `R` replay, `Space` pause.
+No runtime dependencies beyond React. Everything is static and works offline once loaded.
+
+**Links:** `#/lesson/1.1` opens a lesson and `#/lesson/1.1/4` opens step 4 (the address follows the step you're on). Other sections are `#/whatif`, `#/practice`, `#/practice/05`, `#/cheatsheets` and `#/sources`.
+
+**Keyboard:** ← → steps, `R` replay, `Space` pause, `Ctrl K` or `/` search.
 
 ## Project layout
 
 ```
 src/
   engine/        isometric projection, actor drawings, diagram + animation timeline, types
-  content/       curriculum and authored lessons (one file per lesson)
-  ui/            header, course tree, home, lesson view, step panel
-  lib/           hash routing, progress and theme (localStorage with safe fallbacks)
+  content/
+    lessons/     one file per lesson (picked up automatically), plus shared cast/stages
+    curriculum.ts  modules and lesson order
+    quizzes.ts     practice questions
+    cheatsheets.ts reference cards
+    whatif.ts      the What if? model: settings in, copies + story + diagram out
+    sources.ts     official sources and the result of each fact check
+  ui/            pages and components (lesson view, step panel, What if?, practice, search…)
+  lib/           hash routing, search index, progress and theme (localStorage with safe fallbacks)
   styles/        theme tokens (light/dark), layout, diagram
 ```
 
-To add a lesson, create `src/content/lessons/<id>-<slug>.ts` exporting a `Lesson`, then register it in `src/content/lessons/index.ts`.
+**Adding a lesson:** create `src/content/lessons/<id>-<slug>.ts` exporting a `Lesson` whose `id` matches an entry in `curriculum.ts`. Files in that folder are registered automatically. If the lesson states a specific limit or number, add a check for it to `sources.ts` so it appears on the Sources page.
 
 ## Deploy
 
