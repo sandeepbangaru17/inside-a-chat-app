@@ -19,6 +19,16 @@ export function Sidebar({ currentId, done, open, onClose }: Props) {
     setExpanded((prev) => (prev.has(currentModule) ? prev : new Set(prev).add(currentModule)))
   }, [currentModule])
 
+  // Esc closes the slide-out menu on small screens.
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open, onClose])
+
   const toggle = (id: string) =>
     setExpanded((prev) => {
       const next = new Set(prev)
