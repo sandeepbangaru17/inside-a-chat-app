@@ -8,16 +8,8 @@ import { Home } from './ui/Home'
 import { LessonView } from './ui/LessonView'
 import { Practice } from './ui/Practice'
 import { SearchDialog } from './ui/SearchDialog'
+import { WhatIf } from './ui/WhatIf'
 import { Sidebar } from './ui/Sidebar'
-
-function Placeholder({ title }: { title: string }) {
-  return (
-    <main className="page">
-      <h1 className="page-title">{title}</h1>
-      <p className="lede">Coming soon.</p>
-    </main>
-  )
-}
 
 export default function App() {
   const route = useHashRoute()
@@ -58,7 +50,7 @@ export default function App() {
       page = <LessonView key={route.id} id={route.id} initialStep={route.step} onComplete={complete} />
       break
     case 'whatif':
-      page = <Placeholder title="What if?" />
+      page = <WhatIf />
       break
     case 'practice':
       page = <Practice module={route.module} />
