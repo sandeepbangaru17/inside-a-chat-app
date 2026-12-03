@@ -57,3 +57,18 @@ export const enc = (id: string, at: string, extra: Partial<Chip> = {}): Chip => 
   flow: 'request',
   ...extra,
 })
+
+/** Group stage: Alice on the left, three members fanned out on the right (Modules 06–07). */
+export const groupStage = {
+  alice: cast.alice(-3, 3.2),
+  edge: cast.edge(0, 3.1),
+  bob: cast.bob(3, 0.8),
+  carol: cast.carol(3.3, 3.4),
+  dave: cast.dave(3, 6),
+  queue: cast.queue(0, 6.3),
+  meta: cast.meta(0, 0.2, { label: 'Group info', sub: 'name · members · admins', glyph: 'user' }),
+}
+export const groupLinks = {
+  alice: { from: 'alice', to: 'edge', flow: 'request' as const, dashed: true },
+  members: (['bob', 'carol', 'dave'] as const).map((to) => ({ from: 'edge', to, flow: 'request' as const, dashed: true })),
+}
