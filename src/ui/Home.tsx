@@ -17,7 +17,7 @@ export function Home({ done }: { done: Set<string> }) {
         </p>
         <div className="hero-actions">
           <a className="btn primary" href={lessonHref(start.id)}>
-            {done.size ? 'Continue' : 'Start'}: {start.id} {start.title}
+            {!firstOpen ? 'Review' : done.size ? 'Continue' : 'Start'}: {start.id} {start.title}
           </a>
           <span className="mono hero-meta">
             12 modules · {totalLessons} lessons · {done.size} completed
