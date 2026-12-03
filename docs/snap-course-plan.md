@@ -62,9 +62,9 @@ Snap publishes much less than WhatsApp: there is **no public encryption whitepap
 | Most **Stories** are set to expire after **24 hours**, then deleted from servers, unless saved (Public Profile, auto-save to Memories, or saved in chat by you or a friend). | 🟢 | Support; Privacy by Product | Checked 2026-12-03: public Stories may keep some data for up to 30 days. |
 | **Spotlight** posts are stored until you delete them. | 🟢 | Privacy by Product | |
 | **Memories** is Snap's cloud backup; Snap keeps it "as long as you need it" and erases deleted items as soon as possible. | 🟢 | Privacy Policy; Support | Checked 2026-12-03. |
-| **My Eyes Only** keeps snaps encrypted behind a passcode; Snap can't help recover them if the passcode is forgotten. | 🟢 | Support; Privacy by Product | Checked 2026-12-03: Snap doesn't say how the passcode is used for the encryption. |
-| Memories storage: **5 GB free**, paid plans above that (announced Sept 2025); 12 months of temporary storage for people over the limit. | 🟢 | Newsroom, Sept 2025 | Prices change: don't quote prices. |
-| **Ghost Mode** hides you on the Map from friends; timers 3 h / 24 h / until turned off. Friends aren't notified. | 🟢 *verify* | Privacy by Product: Snap Map | Whether Snap still receives location in Ghost Mode: *verify* wording. |
+| **My Eyes Only** content is encrypted and "cannot be decrypted by Snap"; resetting a forgotten passcode deletes the contents. | 🟢 | Law Enforcement guide; Support | Checked 2026-12-03: Snap doesn't say how the passcode is used for the encryption. |
+| Memories storage: **5 GB free**; plans of 100 GB, 250 GB (Snapchat+) and 5 TB (Platinum); 12 months of temporary storage, then from January 2027 older Memories beyond 5 GB are archived (not deleted). | 🟢 | Newsroom, Sept 2025; Support | Checked 2026-12-03. Don't quote prices. |
+| **Ghost Mode** hides you on the Map from friends; timers 3 h / 24 h / until turned off. Your location is still shared with Snap. Live Location friends still see you. | 🟢 | Support; Privacy by Product | Checked 2026-12-03: whether friends are notified isn't stated. With "Only while using", your spot expires after 24 hours. |
 | **My AI** content is stored until you delete it and used to improve Snap's products; replies use only the last 24 hours. | 🟢 | Privacy by Product | Checked 2026-12-03. |
 | Deleting an account: **deactivated for 30 days**, then deleted; logging in again within 30 days restores it. | 🟢 *verify* | Support | Only third-party guides found so far. |
 | Snap's backend moved from a monolith on Google App Engine to microservices on Kubernetes across **Google Cloud and AWS**, connected by an **Envoy** service mesh. | 🟡 | Snap engineering blog | |
@@ -317,9 +317,9 @@ One step per row, building this table:
 
 #### 6.2 My Eyes Only (6 steps)
 1. Move a snap to My Eyes Only.
-2. A passcode on the phone encrypts it before it's stored. 🟢
-3. Snap stores only encrypted bytes and can't decrypt them. 🟢
-4. Forget the passcode: you can reset it, but the old items are lost. 🟢 *verify*
+2. Stored encrypted. 🟢
+3. Snap says it can't decrypt it. 🟢
+4. Forget the passcode: you can reset it, but the old items are deleted. 🟢
 5. Compare: regular Memories (Snap can access) vs My Eyes Only. 🟢
 6. Recap. *Key idea: whoever holds the key holds the data.*
 
@@ -335,17 +335,17 @@ One step per row, building this table:
 #### 7.1 Sharing Your Location (7 steps)
 1. The app reports your location while you use it (with permission). 🟢
 2. Friends you've chosen see you on the map. 🟢
-3. Your spot on the map goes stale and disappears after a while. 🟢 *verify* how long
+3. With "Only while using", your spot expires after 24 hours. 🟢
 4. Ghost Mode: 3 h, 24 h or until off; friends aren't told. 🟢
-5. Ghost Mode hides you from friends; what Snap itself receives. 🟢 *verify*
+5. Ghost Mode hides you from friends; Snap still receives your location. 🟢
 6. Phone settings: turning off location permission stops sending. 🟢
 7. Recap.
 
 #### 7.2 Live Location and Public Snaps (5 steps)
-1. Share live location with one friend for a set time. 🟢 *verify* durations
+1. Share live location with a friend for a limited time, even with the app closed. 🟢 (no durations published)
 2. Public snaps submitted to the map appear on it regardless of Ghost Mode. 🟢
-3. Heat map: activity from public snaps. 🟢
-4. Location in metadata. ⚪
+3. Usernames on map posts: adults by default, never for under-18s. 🟢
+4. (merged into recap table) ⚪
 5. Recap.
 
 ### Module 08 — Lenses and AI
