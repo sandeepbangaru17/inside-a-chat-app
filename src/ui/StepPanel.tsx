@@ -1,5 +1,6 @@
 import type { Badge, Lesson } from '../engine/types'
-import { lessonChecks, VERIFIED_ON } from '../content/sources'
+import { lessonChecks, VERIFIED_ON } from '../courses/chat/sources'
+import { useLinks } from '../lib/course'
 
 const badgeLabel: Record<Badge, string> = {
   documented: 'Documented',
@@ -99,6 +100,7 @@ export function StepPanel({ lesson, index, onBack, onNext, nextLabel }: Props) {
 
 /** "Facts checked" line with the official sources behind this lesson's specific claims. */
 function LessonSources({ id }: { id: string }) {
+  const to = useLinks()
   const { checks, sources } = lessonChecks(id)
   if (!checks.length) return null
   return (
@@ -112,7 +114,7 @@ function LessonSources({ id }: { id: string }) {
         ))}
       </ul>
       <p className="mono">
-        {checks.length} {checks.length === 1 ? 'fact' : 'facts'} checked {VERIFIED_ON} · <a href="#/sources">all sources</a>
+        {checks.length} {checks.length === 1 ? 'fact' : 'facts'} checked {VERIFIED_ON} · <a href={to.page('/sources')}>all sources</a>
       </p>
     </div>
   )

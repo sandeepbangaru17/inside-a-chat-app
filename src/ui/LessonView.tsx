@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
-import { findLesson, loadLesson, nextLesson, peekLesson } from '../content/curriculum'
+import { findLesson, loadLesson, nextLesson, peekLesson } from '../courses/chat/curriculum'
 import type { Lesson } from '../engine/types'
 import { Diagram } from '../engine/Diagram'
-import { lessonHref } from '../lib/useHashRoute'
+import { useLinks } from '../lib/course'
 import { IconClock, IconPause, IconPlay, IconReplay } from './icons'
 import { StepPanel } from './StepPanel'
 
@@ -14,6 +14,7 @@ interface Props {
 }
 
 export function LessonView({ id, initialStep = 0, onComplete }: Props) {
+  const to = useLinks()
   const found = findLesson(id)
   const [index, setIndex] = useState(() => Math.max(0, Math.min(initialStep, (found?.entry.steps ?? 1) - 1)))
   const [replay, setReplay] = useState(0)
@@ -56,9 +57,9 @@ export function LessonView({ id, initialStep = 0, onComplete }: Props) {
       setPaused(false)
     } else {
       onComplete(lesson.id)
-      window.location.hash = next ? lessonHref(next.id) : '#/'
+      window.location.hash = next ? to.lesson(next.id) : to.home
     }
-  }, [lesson, index, count, next, onComplete])
+  }, [lesson, index, count, next, onComplete, to])
 
   const goBack = useCallback(() => {
     setIndex((i) => Math.max(0, i - 1))
@@ -68,8 +69,8 @@ export function LessonView({ id, initialStep = 0, onComplete }: Props) {
   // Keep the address bar on the current step, so refresh and shared links land here.
   // replaceState doesn't fire hashchange, so this never re-routes.
   useEffect(() => {
-    if (lesson) history.replaceState(null, '', `#/lesson/${id}/${index + 1}`)
-  }, [id, index, lesson])
+    if (lesson) history.replaceState(null, '', to.lesson(id, index + 1))
+  }, [id, index, lesson, to])
 
   // Keyboard: ← → navigate, R replays, Space pauses.
   useEffect(() => {
@@ -93,7 +94,7 @@ export function LessonView({ id, initialStep = 0, onComplete }: Props) {
     return (
       <main className="lesson-missing">
         <h1>Lesson not found</h1>
-        <a className="btn primary" href="#/">Back to the course</a>
+        <a className="btn primary" href={to.home}>Back to the course</a>
       </main>
     )
   }
@@ -103,7 +104,7 @@ export function LessonView({ id, initialStep = 0, onComplete }: Props) {
         <span className="eyebrow">Lesson {found.entry.id}</span>
         <h1>{found.entry.title}</h1>
         <p>This lesson is planned and coming soon.</p>
-        <a className="btn primary" href="#/">Back to the course</a>
+        <a className="btn primary" href={to.home}>Back to the course</a>
       </main>
     )
   }

@@ -21,8 +21,8 @@ interface Faces {
 }
 
 const neutral: Faces = { top: 'var(--face-top)', left: 'var(--face-left)', right: 'var(--face-right)', stroke: 'var(--face-stroke)' }
-const green: Faces = { top: 'var(--green-300)', left: 'var(--green-500)', right: 'var(--green-700)', stroke: 'var(--green-700)' }
-const deep: Faces = { top: 'var(--green-700)', left: 'var(--green-900)', right: 'var(--cipher)', stroke: 'var(--green-900)' }
+const green: Faces = { top: 'var(--brand-300)', left: 'var(--brand-500)', right: 'var(--brand-700)', stroke: 'var(--brand-700)' }
+const deep: Faces = { top: 'var(--brand-700)', left: 'var(--brand-900)', right: 'var(--cipher)', stroke: 'var(--brand-900)' }
 
 function Box({ w, d, h, z = 0, f }: { w: number; d: number; h: number; z?: number; f: Faces }) {
   const a = w / 2
@@ -134,11 +134,11 @@ export function GlyphBadge({ glyph, x, y, size = 22 }: { glyph: Glyph; x: number
   const s = size / 24
   return (
     <g transform={`translate(${x} ${y})`} className="glyph">
-      <circle r={size / 2 + 3} fill="var(--surface)" stroke="var(--green-500)" strokeWidth={1.5} />
+      <circle r={size / 2 + 3} fill="var(--surface)" stroke="var(--brand-500)" strokeWidth={1.5} />
       <g
         transform={`translate(${-size / 2 + size * 0.12} ${-size / 2 + size * 0.12}) scale(${s * 0.76})`}
         fill="none"
-        stroke="var(--green-700)"
+        stroke="var(--brand-700)"
         strokeWidth={2}
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -163,9 +163,9 @@ function phone(def: ActorDef): ActorShape {
         <polygon points={planeRect(-21, 21, -38, 34, h + 0.5)} fill="var(--surface)" stroke={f.stroke} strokeWidth={0.8} />
         {/* chat bars: incoming (grey, left) and outgoing (green, right) */}
         <polygon points={planeRect(-17, 4, -30, -24, h + 1)} fill="var(--face-right)" />
-        <polygon points={planeRect(-4, 17, -18, -12, h + 1)} fill="var(--green-300)" />
+        <polygon points={planeRect(-4, 17, -18, -12, h + 1)} fill="var(--brand-300)" />
         <polygon points={planeRect(-17, 0, -6, 0, h + 1)} fill="var(--face-right)" />
-        <polygon points={planeRect(2, 17, 6, 12, h + 1)} fill="var(--green-300)" />
+        <polygon points={planeRect(2, 17, 6, 12, h + 1)} fill="var(--brand-300)" />
         <polygon points={planeRect(-15, 15, 24, 30, h + 1)} fill="var(--surface-2)" stroke="var(--border)" strokeWidth={0.6} />
       </>
     ),
@@ -185,7 +185,7 @@ function laptop(): ActorShape {
           <polygon points={pts([p(-w / 2, -d / 2, 5), p(w / 2, -d / 2, 5), p(w / 2, -d / 2, sh + 5), p(-w / 2, -d / 2, sh + 5)])} fill="var(--face-left)" />
           <polygon points={pts([p(-w / 2 + 5, -d / 2 + 0.5, 10), p(w / 2 - 5, -d / 2 + 0.5, 10), p(w / 2 - 5, -d / 2 + 0.5, sh), p(-w / 2 + 5, -d / 2 + 0.5, sh)])} fill="var(--surface)" />
           <polygon points={pts([p(-w / 2 + 12, -d / 2 + 1, sh - 14), p(w / 2 - 30, -d / 2 + 1, sh - 14), p(w / 2 - 30, -d / 2 + 1, sh - 20), p(-w / 2 + 12, -d / 2 + 1, sh - 20)])} fill="var(--face-right)" stroke="none" />
-          <polygon points={pts([p(-w / 2 + 30, -d / 2 + 1, sh - 26), p(w / 2 - 12, -d / 2 + 1, sh - 26), p(w / 2 - 12, -d / 2 + 1, sh - 32), p(-w / 2 + 30, -d / 2 + 1, sh - 32)])} fill="var(--green-300)" stroke="none" />
+          <polygon points={pts([p(-w / 2 + 30, -d / 2 + 1, sh - 26), p(w / 2 - 12, -d / 2 + 1, sh - 26), p(w / 2 - 12, -d / 2 + 1, sh - 32), p(-w / 2 + 30, -d / 2 + 1, sh - 32)])} fill="var(--brand-300)" stroke="none" />
         </g>
         <Box w={w} d={d} h={5} f={neutral} />
         <polygon points={planeRect(-34, 34, -22, 6, 5.5)} fill="var(--surface-2)" />
@@ -207,7 +207,7 @@ function server(): ActorShape {
           <g key={i}>
             <Prism r={r} h={puck} z={i * (puck + gap)} f={neutral} />
             {/* status light on each puck */}
-            <circle cx={p(r * 0.62, r * 0.62, i * (puck + gap) + puck / 2)[0] - 14} cy={p(r * 0.62, r * 0.62, i * (puck + gap) + puck / 2)[1] - 3} r={2.2} fill="var(--green-500)" stroke="none" />
+            <circle cx={p(r * 0.62, r * 0.62, i * (puck + gap) + puck / 2)[0] - 14} cy={p(r * 0.62, r * 0.62, i * (puck + gap) + puck / 2)[1] - 3} r={2.2} fill="var(--brand-500)" stroke="none" />
           </g>
         ))}
       </>
@@ -275,7 +275,7 @@ function vault(): ActorShape {
     body: (
       <>
         <Box w={s} d={s} h={h} f={deep} />
-        <ellipse cx={dx} cy={dy} rx={9} ry={12} transform={`rotate(-30 ${dx} ${dy})`} fill="none" stroke="var(--green-300)" strokeWidth={2} />
+        <ellipse cx={dx} cy={dy} rx={9} ry={12} transform={`rotate(-30 ${dx} ${dy})`} fill="none" stroke="var(--brand-300)" strokeWidth={2} />
       </>
     ),
   }
@@ -298,7 +298,7 @@ function relay(): ActorShape {
       <>
         <Prism r={40} h={18} f={neutral} />
         <path d={`M ${mx} ${my} V ${my - 46}`} stroke="var(--face-stroke)" strokeWidth={3} strokeLinecap="round" />
-        <circle cx={mx} cy={my - 48} r={4} fill="var(--green-500)" />
+        <circle cx={mx} cy={my - 48} r={4} fill="var(--brand-500)" />
       </>
     ),
   }

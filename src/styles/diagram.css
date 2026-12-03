@@ -23,7 +23,7 @@
 .actor-sub { font-size: 11px; fill: var(--ink-3); }
 
 .focus-glow {
-  fill: var(--green-300);
+  fill: var(--brand-300);
   opacity: .35;
   transform-box: fill-box;
   transform-origin: center;
@@ -38,8 +38,8 @@
 .link.dashed { stroke-dasharray: 7 7; animation: march 1.2s linear infinite; opacity: .8; }
 @keyframes march { to { stroke-dashoffset: -28; } }
 
-.note path { fill: none; stroke: var(--green-500); stroke-width: 1.5; stroke-dasharray: 3 3; }
-.note rect { fill: var(--surface); stroke: var(--green-500); stroke-width: 1.2; }
+.note path { fill: none; stroke: var(--brand-500); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.note rect { fill: var(--surface); stroke: var(--brand-500); stroke-width: 1.2; }
 .note text { font-size: 11px; fill: var(--ink); }
 
 .bubble rect { fill: var(--surface); stroke: var(--border); stroke-width: 1; }

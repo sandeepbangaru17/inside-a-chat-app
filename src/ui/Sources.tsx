@@ -1,5 +1,5 @@
-import { checks, sources, VERIFIED_ON, type Verdict } from '../content/sources'
-import { lessonHref } from '../lib/useHashRoute'
+import { checks, sources, VERIFIED_ON, type Verdict } from '../courses/chat/sources'
+import { useLinks } from '../lib/course'
 import { BadgeChip } from './StepPanel'
 
 const verdictLabel: Record<Verdict, string> = {
@@ -9,6 +9,7 @@ const verdictLabel: Record<Verdict, string> = {
 }
 
 export function Sources() {
+  const to = useLinks()
   const count = (v: Verdict) => checks.filter((c) => c.verdict === v).length
   return (
     <main className="page sources">
@@ -53,7 +54,7 @@ export function Sources() {
                   </td>
                   <td className="mono">
                     {c.lessons.map((id, i) => (
-                      <span key={id}>{i > 0 && ' '}<a href={lessonHref(id)}>{id}</a></span>
+                      <span key={id}>{i > 0 && ' '}<a href={to.lesson(id)}>{id}</a></span>
                     ))}
                   </td>
                 </tr>

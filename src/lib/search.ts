@@ -1,6 +1,6 @@
-import { cheatsheets } from '../content/cheatsheets'
+import { cheatsheets } from '../courses/chat/cheatsheets'
 import type { Lesson } from '../engine/types'
-import { loadAllLessons, modules } from '../content/curriculum'
+import { loadAllLessons, modules } from '../courses/chat/curriculum'
 
 /** One searchable thing: a lesson, a step inside it, or a cheatsheet card. */
 export interface Doc {
@@ -9,6 +9,7 @@ export interface Doc {
   /** Breadcrumb shown under the title, e.g. "5.2 Delete for Everyone · step 4". */
   where: string
   body: string
+  /** Path inside the course, e.g. "/lesson/5.2/4". */
   href: string
 }
 
@@ -30,7 +31,7 @@ function buildIndex(content: Map<string, Lesson>): Doc[] {
       if (!entry.authored) continue
       const l = content.get(entry.id)
       if (!l) {
-        docs.push({ kind: 'lesson', title: `${entry.id} ${entry.title}`, where: `Module ${m.id} · ${m.title}`, body: '', href: `#/lesson/${entry.id}` })
+        docs.push({ kind: 'lesson', title: `${entry.id} ${entry.title}`, where: `Module ${m.id} · ${m.title}`, body: '', href: `/lesson/${entry.id}` })
         continue
       }
       docs.push({
@@ -38,7 +39,7 @@ function buildIndex(content: Map<string, Lesson>): Doc[] {
         title: `${l.id} ${l.title}`,
         where: `Module ${m.id} · ${m.title}`,
         body: [l.summary, ...l.youWillLearn].join(' '),
-        href: `#/lesson/${l.id}`,
+        href: `/lesson/${l.id}`,
       })
       l.steps.forEach((s, i) => {
         docs.push({
@@ -46,7 +47,7 @@ function buildIndex(content: Map<string, Lesson>): Doc[] {
           title: s.title,
           where: `${l.id} ${l.title} · step ${i + 1}`,
           body: [...s.body, s.keyIdea ?? '', ...(s.table?.rows.flat() ?? [])].join(' '),
-          href: `#/lesson/${l.id}/${i + 1}`,
+          href: `/lesson/${l.id}/${i + 1}`,
         })
       })
     }
@@ -57,7 +58,7 @@ function buildIndex(content: Map<string, Lesson>): Doc[] {
       title: c.title,
       where: 'Cheatsheet',
       body: [c.intro, ...(c.table?.rows.flat() ?? []), ...(c.terms?.flatMap((t) => [t.term, t.meaning]) ?? [])].join(' '),
-      href: '#/cheatsheets',
+      href: '/cheatsheets',
     })
   }
   return docs

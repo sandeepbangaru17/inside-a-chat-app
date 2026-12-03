@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { modules, totalLessons } from '../content/curriculum'
-import { lessonHref } from '../lib/useHashRoute'
+import { modules, totalLessons } from '../courses/chat/curriculum'
+import { useLinks } from '../lib/course'
 import { IconCheck, IconChevron, IconClose } from './icons'
 
 interface Props {
@@ -11,6 +11,7 @@ interface Props {
 }
 
 export function Sidebar({ currentId, done, open, onClose }: Props) {
+  const to = useLinks()
   const currentModule = modules.find((m) => m.lessons.some((l) => l.id === currentId))?.id ?? '01'
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set([currentModule]))
 
@@ -72,7 +73,7 @@ export function Sidebar({ currentId, done, open, onClose }: Props) {
                         <li key={l.id}>
                           {l.authored ? (
                             <a
-                              href={lessonHref(l.id)}
+                              href={to.lesson(l.id)}
                               className={`tree-lesson ${isCurrent ? 'current' : ''}`}
                               aria-current={isCurrent ? 'page' : undefined}
                               onClick={onClose}

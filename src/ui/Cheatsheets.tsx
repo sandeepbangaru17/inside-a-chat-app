@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
-import { cheatsheets, type Cheatsheet } from '../content/cheatsheets'
-import { findLesson } from '../content/curriculum'
-import { lessonHref } from '../lib/useHashRoute'
+import { cheatsheets, type Cheatsheet } from '../courses/chat/cheatsheets'
+import { findLesson } from '../courses/chat/curriculum'
+import { useLinks } from '../lib/course'
 import { BadgeChip } from './StepPanel'
 
 /** Print a single card: mark it, print, then clear the mark. */
@@ -35,6 +35,7 @@ export function Cheatsheets() {
 }
 
 function Card({ sheet }: { sheet: Cheatsheet }) {
+  const to = useLinks()
   return (
     <section className="sheet" id={`sheet-${sheet.id}`} data-sheet={sheet.id} aria-labelledby={`sheet-${sheet.id}-title`}>
       <header className="sheet-head">
@@ -82,7 +83,7 @@ function Card({ sheet }: { sheet: Cheatsheet }) {
         </span>
         <span className="sheet-links no-print">
           {sheet.lessons.slice(0, 4).map((id) => (
-            <a key={id} href={lessonHref(id)} title={findLesson(id)?.entry.title}>
+            <a key={id} href={to.lesson(id)} title={findLesson(id)?.entry.title}>
               {id}
             </a>
           ))}

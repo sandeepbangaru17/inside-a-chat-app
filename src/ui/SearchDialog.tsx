@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { prepareSearch, search } from '../lib/search'
 import { IconSearch } from './icons'
+import { useLinks } from '../lib/course'
 
 const suggestions = ['delete for everyone', 'blue ticks', 'sender key', 'backup', 'offline', 'linked device']
 
 export function SearchDialog({ onClose }: { onClose: () => void }) {
+  const to = useLinks()
   const [q, setQ] = useState('')
   const [active, setActive] = useState(0)
   const input = useRef<HTMLInputElement>(null)
@@ -49,8 +51,8 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
     list.current?.querySelector<HTMLElement>(`[data-i="${active}"]`)?.scrollIntoView({ block: 'nearest' })
   }, [active])
 
-  const go = (href: string) => {
-    window.location.hash = href
+  const go = (path: string) => {
+    window.location.hash = to.page(path)
     onClose()
   }
 

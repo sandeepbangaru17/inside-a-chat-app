@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { quizzes, type Question } from '../content/quizzes'
-import { findLesson, modules } from '../content/curriculum'
+import { quizzes, type Question } from '../courses/chat/quizzes'
+import { findLesson, modules } from '../courses/chat/curriculum'
 import { load, save } from '../lib/storage'
-import { lessonHref, practiceHref } from '../lib/useHashRoute'
+import { storageKey, useCourse, useLinks } from '../lib/course'
 import { IconCheck } from './icons'
 
-const KEY = 'iaca.quiz.v1'
 type Scores = Record<string, number>
 
 /** Best score per module, persisted per browser. */
 function useScores() {
+  const KEY = storageKey(useCourse().id, 'quiz')
   const [scores, setScores] = useState<Scores>(() => load<Scores>(KEY, {}))
   const record = useCallback((id: string, score: number) => {
     setScores((prev) => {
@@ -18,12 +18,13 @@ function useScores() {
       save(KEY, next)
       return next
     })
-  }, [])
+  }, [KEY])
   return { scores, record }
 }
 
 export function Practice({ module }: { module?: string }) {
   const { scores, record } = useScores()
+  const to = useLinks()
   const m = module ? modules.find((x) => x.id === module) : undefined
   if (m && quizzes[m.id]) return <Quiz key={m.id} moduleId={m.id} title={m.title} onFinish={record} />
 
@@ -40,7 +41,7 @@ export function Practice({ module }: { module?: string }) {
           const total = quizzes[mod.id]?.length ?? 0
           return (
             <li key={mod.id}>
-              <a className="quiz-row" href={practiceHref(mod.id)}>
+              <a className="quiz-row" href={to.practice(mod.id)}>
                 <span className="module-num mono">{mod.id}</span>
                 <span className="quiz-row-title">{mod.title}</span>
                 <span className={`quiz-best mono ${best === total ? 'perfect' : ''}`}>
@@ -78,6 +79,7 @@ function shuffled(questions: Question[]): Question[] {
 }
 
 function Quiz({ moduleId, title, onFinish }: { moduleId: string; title: string; onFinish: (id: string, score: number) => void }) {
+  const to = useLinks()
   const [attempt, setAttempt] = useState(0)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const questions = useMemo(() => shuffled(quizzes[moduleId]), [moduleId, attempt])
@@ -98,7 +100,7 @@ function Quiz({ moduleId, title, onFinish }: { moduleId: string; title: string; 
 
   return (
     <main className="page practice">
-      <a className="crumb" href={practiceHref()}>← All quizzes</a>
+      <a className="crumb" href={to.practice()}>← All quizzes</a>
       <span className="eyebrow" style={{ display: 'block', marginTop: 14 }}>Module {moduleId} quiz</span>
       <h1 className="page-title">{title}</h1>
       <p className="mono practice-meta" aria-live="polite">{answered}/{questions.length} answered · {score} correct</p>
@@ -124,7 +126,7 @@ function Quiz({ moduleId, title, onFinish }: { moduleId: string; title: string; 
               {p !== null && (
                 <div className={`quiz-why ${p === q.answer ? 'ok' : 'no'}`}>
                   <strong>{p === q.answer ? 'Correct.' : 'Not quite.'}</strong> {q.why}{' '}
-                  {lesson && <a href={lessonHref(q.lesson)}>Lesson {q.lesson}: {lesson.title}</a>}
+                  {lesson && <a href={to.lesson(q.lesson)}>Lesson {q.lesson}: {lesson.title}</a>}
                 </div>
               )}
             </li>
@@ -138,9 +140,9 @@ function Quiz({ moduleId, title, onFinish }: { moduleId: string; title: string; 
           <div className="page-actions">
             <button className="btn" onClick={() => { setAttempt((n) => n + 1); setPicked(questions.map(() => null)); window.scrollTo(0, 0) }}>Try again</button>
             {nextModule ? (
-              <a className="btn primary" href={practiceHref(nextModule.id)}>Next: {nextModule.title}</a>
+              <a className="btn primary" href={to.practice(nextModule.id)}>Next: {nextModule.title}</a>
             ) : (
-              <a className="btn primary" href={practiceHref()}>All quizzes</a>
+              <a className="btn primary" href={to.practice()}>All quizzes</a>
             )}
           </div>
         </section>

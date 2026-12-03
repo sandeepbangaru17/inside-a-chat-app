@@ -1,8 +1,9 @@
-import { modules, totalLessons } from '../content/curriculum'
-import { lessonHref } from '../lib/useHashRoute'
+import { modules, totalLessons } from '../courses/chat/curriculum'
+import { useLinks } from '../lib/course'
 import { IconCheck } from './icons'
 
 export function Home({ done }: { done: Set<string> }) {
+  const to = useLinks()
   const firstOpen = modules.flatMap((m) => m.lessons).find((l) => l.authored && !done.has(l.id))
   const start = firstOpen ?? modules[0].lessons[0]
 
@@ -16,7 +17,7 @@ export function Home({ done }: { done: Set<string> }) {
           when you delete it.
         </p>
         <div className="hero-actions">
-          <a className="btn primary" href={lessonHref(start.id)}>
+          <a className="btn primary" href={to.lesson(start.id)}>
             {!firstOpen ? 'Review' : done.size ? 'Continue' : 'Start'}: {start.id} {start.title}
           </a>
           <span className="mono hero-meta">
@@ -54,7 +55,7 @@ export function Home({ done }: { done: Set<string> }) {
             </>
           )
           return first ? (
-            <a key={m.id} className="module-card" href={lessonHref(first.id)}>{card}</a>
+            <a key={m.id} className="module-card" href={to.lesson(first.id)}>{card}</a>
           ) : (
             <div key={m.id} className="module-card locked">{card}</div>
           )
@@ -63,7 +64,7 @@ export function Home({ done }: { done: Set<string> }) {
 
       <footer className="disclaimer">
         Independent educational project. Not affiliated with or endorsed by WhatsApp or Meta. Internal server details are
-        not public, so every step is marked with how we know it. <a href="#/sources">Sources & accuracy</a>
+        not public, so every step is marked with how we know it. <a href={to.page('/sources')}>Sources & accuracy</a>
       </footer>
     </main>
   )
