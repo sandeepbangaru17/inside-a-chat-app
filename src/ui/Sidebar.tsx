@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
-import { modules, totalLessons } from '../courses/chat/curriculum'
-import { useLinks } from '../lib/course'
+import { useLinks, usePack } from '../lib/course'
 import { IconCheck, IconChevron, IconClose } from './icons'
 
 interface Props {
@@ -12,6 +11,7 @@ interface Props {
 
 export function Sidebar({ currentId, done, open, onClose }: Props) {
   const to = useLinks()
+  const { modules, totalLessons } = usePack()
   const currentModule = modules.find((m) => m.lessons.some((l) => l.id === currentId))?.id ?? '01'
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set([currentModule]))
 

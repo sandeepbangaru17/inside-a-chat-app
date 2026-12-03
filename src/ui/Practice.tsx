@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { quizzes, type Question } from '../courses/chat/quizzes'
-import { findLesson, modules } from '../courses/chat/curriculum'
+import type { Question } from '../courses/kit'
 import { load, save } from '../lib/storage'
-import { storageKey, useCourse, useLinks } from '../lib/course'
+import { storageKey, useCourse, useLinks, usePack } from '../lib/course'
+import { useLoaded } from '../lib/useLoaded'
 import { IconCheck } from './icons'
 
 type Scores = Record<string, number>
@@ -25,20 +25,41 @@ function useScores() {
 export function Practice({ module }: { module?: string }) {
   const { scores, record } = useScores()
   const to = useLinks()
+  const { modules } = usePack()
+  const { value: quizzes, failed } = useLoaded(usePack().quizzes)
+  if (!quizzes) {
+    return (
+      <main className="page practice" aria-busy={!failed}>
+        <p className="mono practice-meta">{failed ? 'The quizzes couldn’t be loaded. Check your connection and reload.' : 'Loading…'}</p>
+      </main>
+    )
+  }
   const m = module ? modules.find((x) => x.id === module) : undefined
-  if (m && quizzes[m.id]) return <Quiz key={m.id} moduleId={m.id} title={m.title} onFinish={record} />
+  if (m && quizzes[m.id]) return <Quiz key={m.id} moduleId={m.id} title={m.title} questions={quizzes[m.id]} onFinish={record} />
 
+  const ready = modules.filter((mod) => quizzes[mod.id]).length
   const taken = Object.keys(scores).length
   return (
     <main className="page practice">
       <span className="eyebrow">Practice</span>
       <h1 className="page-title">Check what stuck</h1>
       <p className="lede">Five questions per module. Each answer explains why, and links back to the lesson.</p>
-      <p className="mono practice-meta">{taken} of {modules.length} quizzes taken</p>
+      <p className="mono practice-meta">{taken} of {ready} quizzes taken</p>
       <ul className="quiz-list">
         {modules.map((mod) => {
           const best = scores[mod.id]
           const total = quizzes[mod.id]?.length ?? 0
+          if (!total) {
+            return (
+              <li key={mod.id}>
+                <span className="quiz-row soon">
+                  <span className="module-num mono">{mod.id}</span>
+                  <span className="quiz-row-title">{mod.title}</span>
+                  <span className="quiz-best mono">coming soon</span>
+                </span>
+              </li>
+            )
+          }
           return (
             <li key={mod.id}>
               <a className="quiz-row" href={to.practice(mod.id)}>
@@ -78,11 +99,12 @@ function shuffled(questions: Question[]): Question[] {
   })
 }
 
-function Quiz({ moduleId, title, onFinish }: { moduleId: string; title: string; onFinish: (id: string, score: number) => void }) {
+function Quiz({ moduleId, title, questions: source, onFinish }: { moduleId: string; title: string; questions: Question[]; onFinish: (id: string, score: number) => void }) {
   const to = useLinks()
+  const { modules, findLesson } = usePack()
   const [attempt, setAttempt] = useState(0)
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const questions = useMemo(() => shuffled(quizzes[moduleId]), [moduleId, attempt])
+  const questions = useMemo(() => shuffled(source), [source, attempt])
   const [picked, setPicked] = useState<(number | null)[]>(() => questions.map(() => null))
   const answered = picked.filter((p) => p !== null).length
   const score = picked.filter((p, i) => p === questions[i].answer).length

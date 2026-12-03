@@ -1,6 +1,5 @@
-import { cheatsheets } from '../courses/chat/cheatsheets'
+import type { Cheatsheet, CoursePack } from '../courses/kit'
 import type { Lesson } from '../engine/types'
-import { loadAllLessons, modules } from '../courses/chat/curriculum'
 
 /** One searchable thing: a lesson, a step inside it, or a cheatsheet card. */
 export interface Doc {
@@ -13,20 +12,19 @@ export interface Doc {
   href: string
 }
 
-let index: Doc[] | null = null
-let full = false
+/** One index per course, built lazily. */
+const indexes = new WeakMap<CoursePack, { docs: Doc[]; full: boolean }>()
 
-/** Load every lesson once so search can cover step text; until then titles are searchable. */
-export async function prepareSearch(): Promise<void> {
-  if (full) return
-  const lessons = await loadAllLessons()
-  index = buildIndex(new Map(lessons.map((l) => [l.id, l])))
-  full = true
+/** Load every lesson and the cheatsheets once so search covers step text; until then titles are searchable. */
+export async function prepareSearch(pack: CoursePack): Promise<void> {
+  if (indexes.get(pack)?.full) return
+  const [lessons, cheatsheets] = await Promise.all([pack.loadAllLessons(), pack.cheatsheets()])
+  indexes.set(pack, { docs: buildIndex(pack, new Map(lessons.map((l) => [l.id, l])), cheatsheets), full: true })
 }
 
-function buildIndex(content: Map<string, Lesson>): Doc[] {
+function buildIndex(pack: CoursePack, content: Map<string, Lesson>, cheatsheets: Cheatsheet[]): Doc[] {
   const docs: Doc[] = []
-  for (const m of modules) {
+  for (const m of pack.modules) {
     for (const entry of m.lessons) {
       if (!entry.authored) continue
       const l = content.get(entry.id)
@@ -80,12 +78,16 @@ export interface Hit extends Doc {
 }
 
 /** Every query word must appear (as a substring); word-start and title matches rank higher. */
-export function search(query: string, limit = 20): Hit[] {
+export function search(pack: CoursePack, query: string, limit = 20): Hit[] {
   const terms = norm(query).split(/\s+/).filter(Boolean)
   if (!terms.length) return []
-  index ??= buildIndex(new Map())
+  let index = indexes.get(pack)
+  if (!index) {
+    index = { docs: buildIndex(pack, new Map(), []), full: false }
+    indexes.set(pack, index)
+  }
   const hits: Hit[] = []
-  for (const d of index) {
+  for (const d of index.docs) {
     const title = norm(d.title)
     const body = norm(d.body)
     const where = norm(d.where)

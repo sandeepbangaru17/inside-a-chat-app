@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
-import { cheatsheets, type Cheatsheet } from '../courses/chat/cheatsheets'
-import { findLesson } from '../courses/chat/curriculum'
-import { useLinks } from '../lib/course'
+import type { Cheatsheet } from '../courses/kit'
+import { useLinks, usePack } from '../lib/course'
+import { useLoaded } from '../lib/useLoaded'
 import { BadgeChip } from './StepPanel'
 
 /** Print a single card: mark it, print, then clear the mark. */
@@ -16,6 +16,24 @@ export function Cheatsheets() {
     window.addEventListener('afterprint', clear)
     return () => window.removeEventListener('afterprint', clear)
   }, [])
+
+  const { value: cheatsheets, failed } = useLoaded(usePack().cheatsheets)
+  if (!cheatsheets) {
+    return (
+      <main className="page cheatsheets" aria-busy={!failed}>
+        <p className="mono practice-meta">{failed ? 'The cheatsheets couldn’t be loaded. Check your connection and reload.' : 'Loading…'}</p>
+      </main>
+    )
+  }
+  if (!cheatsheets.length) {
+    return (
+      <main className="page cheatsheets">
+        <span className="eyebrow">Cheatsheets</span>
+        <h1 className="page-title">One-page reference cards</h1>
+        <p className="lede">The cards for this course are written once its lessons are done.</p>
+      </main>
+    )
+  }
 
   return (
     <main className="page cheatsheets">
@@ -36,6 +54,7 @@ export function Cheatsheets() {
 
 function Card({ sheet }: { sheet: Cheatsheet }) {
   const to = useLinks()
+  const { findLesson } = usePack()
   return (
     <section className="sheet" id={`sheet-${sheet.id}`} data-sheet={sheet.id} aria-labelledby={`sheet-${sheet.id}-title`}>
       <header className="sheet-head">

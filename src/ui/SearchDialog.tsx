@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { prepareSearch, search } from '../lib/search'
 import { IconSearch } from './icons'
-import { useLinks } from '../lib/course'
+import { useLinks, usePack } from '../lib/course'
 
 const suggestions = ['delete for everyone', 'blue ticks', 'sender key', 'backup', 'offline', 'linked device']
 
 export function SearchDialog({ onClose }: { onClose: () => void }) {
   const to = useLinks()
+  const pack = usePack()
   const [q, setQ] = useState('')
   const [active, setActive] = useState(0)
   const input = useRef<HTMLInputElement>(null)
@@ -15,13 +16,13 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
   const [ready, setReady] = useState(0)
   useEffect(() => {
     let live = true
-    prepareSearch().then(() => live && setReady(1)).catch(() => {})
+    prepareSearch(pack).then(() => live && setReady(1)).catch(() => {})
     return () => {
       live = false
     }
-  }, [])
+  }, [pack])
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const hits = useMemo(() => search(q), [q, ready])
+  const hits = useMemo(() => search(pack, q), [pack, q, ready])
 
   useEffect(() => {
     // Remember what had focus (e.g. the search button) and give it back on close.

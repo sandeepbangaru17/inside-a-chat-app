@@ -1,6 +1,6 @@
 import type { Badge, Lesson } from '../engine/types'
-import { lessonChecks, VERIFIED_ON } from '../courses/chat/sources'
-import { useLinks } from '../lib/course'
+import { lessonChecks } from '../courses/kit'
+import { useLinks, usePack } from '../lib/course'
 
 const badgeLabel: Record<Badge, string> = {
   documented: 'Documented',
@@ -8,7 +8,7 @@ const badgeLabel: Record<Badge, string> = {
   model: 'Model',
 }
 const badgeHint: Record<Badge, string> = {
-  documented: 'Stated by WhatsApp (whitepaper, privacy policy, Help Center)',
+  documented: 'Stated by the company (privacy policy, help pages, official documents)',
   reported: 'From engineering talks, research papers or reputable reporting',
   model: 'A simplification to teach the idea; real internals are not public',
 }
@@ -101,7 +101,8 @@ export function StepPanel({ lesson, index, onBack, onNext, nextLabel }: Props) {
 /** "Facts checked" line with the official sources behind this lesson's specific claims. */
 function LessonSources({ id }: { id: string }) {
   const to = useLinks()
-  const { checks, sources } = lessonChecks(id)
+  const data = usePack().sources
+  const { checks, sources } = lessonChecks(data, id)
   if (!checks.length) return null
   return (
     <div className="lesson-sources">
@@ -114,7 +115,7 @@ function LessonSources({ id }: { id: string }) {
         ))}
       </ul>
       <p className="mono">
-        {checks.length} {checks.length === 1 ? 'fact' : 'facts'} checked {VERIFIED_ON} · <a href={to.page('/sources')}>all sources</a>
+        {checks.length} {checks.length === 1 ? 'fact' : 'facts'} checked {data.verifiedOn} · <a href={to.page('/sources')}>all sources</a>
       </p>
     </div>
   )

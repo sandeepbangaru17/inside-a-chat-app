@@ -1,14 +1,6 @@
-/** Practice quizzes: five questions per module (spec §10). */
-export interface Question {
-  q: string
-  options: string[]
-  /** Index into options. */
-  answer: number
-  why: string
-  /** Lesson that teaches this. */
-  lesson: string
-}
+import type { Question } from '../kit'
 
+/** Practice quizzes: five questions per module (spec §10). */
 export const quizzes: Record<string, Question[]> = {
   '01': [
     {

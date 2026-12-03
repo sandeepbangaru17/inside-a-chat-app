@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { findCourse, type CourseMeta } from './courses'
-import { CourseContext } from './lib/course'
+import type { CoursePack } from './courses/kit'
+import { CourseContext, PackContext } from './lib/course'
 import { sectionOf, useHashRoute, type Route } from './lib/useHashRoute'
 import { useProgress } from './lib/useProgress'
 import { useTheme, type Theme } from './lib/useTheme'
@@ -11,7 +12,6 @@ import { ComingSoon, Picker } from './ui/Picker'
 import { Sidebar } from './ui/Sidebar'
 
 // Pages off the main learning path load on demand, keeping the first download small.
-const WhatIf = lazy(() => import('./ui/WhatIf').then((m) => ({ default: m.WhatIf })))
 const Practice = lazy(() => import('./ui/Practice').then((m) => ({ default: m.Practice })))
 const Cheatsheets = lazy(() => import('./ui/Cheatsheets').then((m) => ({ default: m.Cheatsheets })))
 const Sources = lazy(() => import('./ui/Sources').then((m) => ({ default: m.Sources })))
@@ -19,6 +19,41 @@ const SearchDialog = lazy(() => import('./ui/SearchDialog').then((m) => ({ defau
 
 function Loading() {
   return <main className="page" aria-busy="true"><p className="mono practice-meta">Loading…</p></main>
+}
+
+/** Loaded course packs, so switching back to a course is instant. */
+const packs = new Map<string, CoursePack>()
+
+/** Load the current course's content (lessons list, quizzes, sources…). */
+function usePackFor(course: CourseMeta) {
+  const [pack, setPack] = useState<CoursePack | undefined>(() => packs.get(course.id))
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    if (pack || !course.loadPack) return
+    let live = true
+    course
+      .loadPack()
+      .then((p) => {
+        packs.set(course.id, p)
+        if (live) setPack(p)
+      })
+      .catch(() => live && setFailed(true))
+    return () => {
+      live = false
+    }
+  }, [course, pack])
+  return { pack, failed }
+}
+
+/** A section the course doesn't have yet (e.g. its What if? playground). */
+function SectionSoon({ title }: { title: string }) {
+  return (
+    <main className="page">
+      <span className="eyebrow">Coming soon</span>
+      <h1 className="page-title">{title}</h1>
+      <p className="lede">This part of the course is built after its lessons.</p>
+    </main>
+  )
 }
 
 export default function App() {
@@ -68,6 +103,7 @@ interface ShellProps {
 
 function CourseShell({ course, route, theme, onToggleTheme, routeKey }: ShellProps) {
   const section = sectionOf(route)
+  const { pack, failed } = usePackFor(course)
   const { done, complete } = useProgress(course.id)
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
@@ -94,14 +130,26 @@ function CourseShell({ course, route, theme, onToggleTheme, routeKey }: ShellPro
     setMenuOpen(false)
   }, [routeKey])
 
-  if (!course.available) {
+  if (!course.available || !pack) {
     return (
       <div className="app">
         <Header course={course} section={null} theme={theme} onToggleTheme={onToggleTheme} />
-        <div className="body solo"><ComingSoon course={course} /></div>
+        <div className="body solo">
+          {!course.available ? (
+            <ComingSoon course={course} />
+          ) : failed ? (
+            <main className="page">
+              <p className="lede">This course couldn’t be loaded. Check your connection and try again.</p>
+              <button className="btn primary" onClick={() => window.location.reload()}>Reload</button>
+            </main>
+          ) : (
+            <Loading />
+          )}
+        </div>
       </div>
     )
   }
+  const WhatIf = pack.WhatIf
 
   let page
   switch (route.name) {
@@ -109,7 +157,7 @@ function CourseShell({ course, route, theme, onToggleTheme, routeKey }: ShellPro
       page = <LessonView key={`${route.id}/${route.step}/${route.visit ?? 0}`} id={route.id} initialStep={route.step} onComplete={complete} />
       break
     case 'whatif':
-      page = <WhatIf />
+      page = WhatIf ? <WhatIf /> : <SectionSoon title="What if?" />
       break
     case 'practice':
       page = <Practice module={route.module} />
@@ -125,6 +173,7 @@ function CourseShell({ course, route, theme, onToggleTheme, routeKey }: ShellPro
   }
 
   return (
+    <PackContext.Provider value={pack}>
     <div className="app">
       <Header
         course={course}
@@ -149,5 +198,6 @@ function CourseShell({ course, route, theme, onToggleTheme, routeKey }: ShellPro
         </Suspense>
       )}
     </div>
+    </PackContext.Provider>
   )
 }

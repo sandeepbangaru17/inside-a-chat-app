@@ -1,19 +1,6 @@
-import type { Badge } from '../../engine/types'
+import type { Cheatsheet } from '../kit'
 
-/** One printable reference card (spec §11). */
-export interface Cheatsheet {
-  id: string
-  title: string
-  intro: string
-  table?: { head: string[]; rows: string[][] }
-  terms?: { term: string; meaning: string }[]
-  /** Lessons that teach this card's content. */
-  lessons: string[]
-  badge: Badge
-  /** ISO date the facts were last re-checked against official sources; null = not yet. */
-  verified: string | null
-}
-
+/** Printable reference cards (spec §11). */
 export const cheatsheets: Cheatsheet[] = [
   {
     id: 'ticks',

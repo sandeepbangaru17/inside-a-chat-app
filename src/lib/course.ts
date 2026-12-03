@@ -1,11 +1,21 @@
 import { createContext, useContext, useMemo } from 'react'
 import { courses, type CourseId, type CourseMeta } from '../courses'
+import type { CoursePack } from '../courses/kit'
 import { href } from './useHashRoute'
 
 /** The course being viewed; shared pages read it to build links and storage keys. */
 export const CourseContext = createContext<CourseMeta>(courses[0])
 
 export const useCourse = () => useContext(CourseContext)
+
+/** The loaded content of the current course. Only used inside a course that has loaded. */
+export const PackContext = createContext<CoursePack | null>(null)
+
+export function usePack(): CoursePack {
+  const pack = useContext(PackContext)
+  if (!pack) throw new Error('usePack outside a loaded course')
+  return pack
+}
 
 /** Links within the current course. */
 export function useLinks() {

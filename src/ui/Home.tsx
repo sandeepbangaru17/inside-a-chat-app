@@ -1,9 +1,10 @@
-import { modules, totalLessons } from '../courses/chat/curriculum'
-import { useLinks } from '../lib/course'
+import { useCourse, useLinks, usePack } from '../lib/course'
 import { IconCheck } from './icons'
 
 export function Home({ done }: { done: Set<string> }) {
   const to = useLinks()
+  const course = useCourse()
+  const { modules, totalLessons } = usePack()
   const firstOpen = modules.flatMap((m) => m.lessons).find((l) => l.authored && !done.has(l.id))
   const start = firstOpen ?? modules[0].lessons[0]
 
@@ -11,21 +12,18 @@ export function Home({ done }: { done: Set<string> }) {
     <main className="home">
       <section className="hero">
         <span className="eyebrow">An interactive system design course</span>
-        <h1>How a chat app works, step by step.</h1>
-        <p className="lede">
-          Follow a message from one phone to another. See where it is stored, who can read it, and what really happens
-          when you delete it.
-        </p>
+        <h1>{course.heroTitle}</h1>
+        <p className="lede">{course.heroLede}</p>
         <div className="hero-actions">
           <a className="btn primary" href={to.lesson(start.id)}>
             {!firstOpen ? 'Review' : done.size ? 'Continue' : 'Start'}: {start.id} {start.title}
           </a>
           <span className="mono hero-meta">
-            12 modules · {totalLessons} lessons · {done.size} completed
+            {modules.length} modules · {totalLessons} lessons · {done.size} completed
           </span>
         </div>
         <ul className="legend-badges" aria-label="Accuracy badges">
-          <li><span className="badge documented">Documented</span> stated by WhatsApp</li>
+          <li><span className="badge documented">Documented</span> stated by {course.company}</li>
           <li><span className="badge reported">Widely reported</span> talks, papers, reporting</li>
           <li><span className="badge model">Model</span> a simplification to teach the idea</li>
         </ul>
@@ -63,7 +61,7 @@ export function Home({ done }: { done: Set<string> }) {
       </section>
 
       <footer className="disclaimer">
-        Independent educational project. Not affiliated with or endorsed by WhatsApp or Meta. Internal server details are
+        Independent educational project. Not affiliated with or endorsed by {course.owners}. Internal server details are
         not public, so every step is marked with how we know it. <a href={to.page('/sources')}>Sources & accuracy</a>
       </footer>
     </main>

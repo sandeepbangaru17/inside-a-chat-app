@@ -1,8 +1,8 @@
 import { useMemo, useState, type ReactNode } from 'react'
-import { Diagram } from '../engine/Diagram'
-import { defaults, disappearingOptions, presets, simulate, times, type Action, type Chat, type CopyState, type MsgKind, type Settings } from '../courses/chat/whatif'
-import { load, save } from '../lib/storage'
-import { BadgeChip } from './StepPanel'
+import { Diagram } from '../../engine/Diagram'
+import { defaults, disappearingOptions, presets, simulate, times, type Action, type Chat, type CopyState, type MsgKind, type Settings } from './whatif'
+import { load, save } from '../../lib/storage'
+import { BadgeChip } from '../../ui/StepPanel'
 
 const KEY = 'iaca.whatif.v1'
 

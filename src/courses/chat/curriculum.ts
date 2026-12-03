@@ -1,10 +1,7 @@
-import type { LessonEntry, Module } from '../../engine/types'
-import { authoredIds } from './lessons'
+import type { Plan } from '../kit'
 
-export { loadAllLessons, loadLesson, peekLesson } from './lessons'
-
-/** Every module and lesson from the spec (§8). Authored lessons get their content attached. */
-const plan: { id: string; title: string; lessons: [string, string, number][] }[] = [
+/** Every module and lesson from the spec (§8). Titles and step counts must match the lesson files. */
+export const plan: Plan = [
   {
     id: '01',
     title: 'Foundations',
@@ -121,26 +118,3 @@ const plan: { id: string; title: string; lessons: [string, string, number][] }[]
     ],
   },
 ]
-
-export const modules: Module[] = plan.map((m) => ({
-  id: m.id,
-  title: m.title,
-  lessons: m.lessons.map(([id, title, steps]): LessonEntry => ({ id, title, steps, authored: authoredIds.has(id) })),
-}))
-
-export const allLessons: LessonEntry[] = modules.flatMap((m) => m.lessons)
-export const totalLessons = allLessons.length
-
-export function findLesson(id: string): { module: Module; entry: LessonEntry } | undefined {
-  for (const module of modules) {
-    const entry = module.lessons.find((l) => l.id === id)
-    if (entry) return { module, entry }
-  }
-  return undefined
-}
-
-/** Next authored lesson after the given id, if any. */
-export function nextLesson(id: string): LessonEntry | undefined {
-  const i = allLessons.findIndex((l) => l.id === id)
-  return allLessons.slice(i + 1).find((l) => l.authored)
-}

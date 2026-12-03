@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
-import { findLesson, loadLesson, nextLesson, peekLesson } from '../courses/chat/curriculum'
 import type { Lesson } from '../engine/types'
 import { Diagram } from '../engine/Diagram'
-import { useLinks } from '../lib/course'
+import { useLinks, usePack } from '../lib/course'
 import { IconClock, IconPause, IconPlay, IconReplay } from './icons'
 import { StepPanel } from './StepPanel'
 
@@ -15,6 +14,7 @@ interface Props {
 
 export function LessonView({ id, initialStep = 0, onComplete }: Props) {
   const to = useLinks()
+  const { findLesson, loadLesson, nextLesson, peekLesson } = usePack()
   const found = findLesson(id)
   const [index, setIndex] = useState(() => Math.max(0, Math.min(initialStep, (found?.entry.steps ?? 1) - 1)))
   const [replay, setReplay] = useState(0)

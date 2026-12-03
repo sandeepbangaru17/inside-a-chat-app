@@ -2,23 +2,7 @@
  * Phase 8 fact check: the official sources each claim was checked against,
  * and the result of every check. Filled in from the verification pass.
  */
-export interface Source {
-  id: string
-  title: string
-  publisher: string
-  url: string
-}
-
-export type Verdict = 'confirmed' | 'corrected' | 'unverified'
-
-export interface Check {
-  claim: string
-  verdict: Verdict
-  /** What the source says, briefly. */
-  note: string
-  source?: string
-  lessons: string[]
-}
+import type { Check, Source, SourcesData } from '../kit'
 
 /** Date of the last full verification pass (ISO). */
 export const VERIFIED_ON = '2026-12-03'
@@ -89,11 +73,4 @@ export const checks: Check[] = [
   { claim: 'App state sync is end-to-end encrypted', verdict: 'confirmed', note: 'Chat properties such as muted and pinned sync end-to-end encrypted.', source: 'wp', lessons: ['7.3'] },
 ]
 
-export const sourceById = (id: string) => sources.find((s) => s.id === id)
-
-/** Checks and distinct sources that touch one lesson. */
-export function lessonChecks(lessonId: string) {
-  const own = checks.filter((c) => c.lessons.includes(lessonId))
-  const ids = [...new Set(own.map((c) => c.source).filter((s): s is string => !!s))]
-  return { checks: own, sources: ids.map(sourceById).filter((s): s is Source => !!s) }
-}
+export const sourcesData: SourcesData = { verifiedOn: VERIFIED_ON, sources, checks }
