@@ -66,6 +66,11 @@ Snap publishes much less than WhatsApp: there is **no public encryption whitepap
 | Memories storage: **5 GB free**; plans of 100 GB, 250 GB (Snapchat+) and 5 TB (Platinum); 12 months of temporary storage, then from January 2027 older Memories beyond 5 GB are archived (not deleted). | 🟢 | Newsroom, Sept 2025; Support | Checked 2026-12-03. Don't quote prices. |
 | **Ghost Mode** hides you on the Map from friends; timers 3 h / 24 h / until turned off. Your location is still shared with Snap. Live Location friends still see you. | 🟢 | Support; Privacy by Product | Checked 2026-12-03: whether friends are notified isn't stated. With "Only while using", your spot expires after 24 hours. |
 | **My AI** content is stored until you delete it and used to improve Snap's products; replies use only the last 24 hours. | 🟢 | Privacy by Product | Checked 2026-12-03. |
+| **Contact Me** offers Friends, or Friends and Contacts; Everyone is no longer available except for creator and business accounts. | 🟢 | Support | Checked 2026-12-03. |
+| **Family Center** shows a teen's friends, new friends, and who they talked to in the last 7 days, not message contents. | 🟢 | Family Center | Checked 2026-12-03. |
+| Private snaps and chats aren't scanned to personalise recommendations or ads. No official page describes E2EE or TLS for snaps and chats. | 🟢 | Privacy by Product | Checked 2026-12-03: the course makes no encryption claim beyond My Eyes Only. |
+| **Delete account**: deactivated 30 days (log in to reactivate), then permanently deleted over up to 30 more days (180 in India); some data retained for legal, security and business needs. | 🟢 | Support | Checked 2026-12-03. |
+| **Scale**: DAU 495 M, MAU 977 M (Q3 2026); nearly 2 trillion snaps in 2025. | 🟢 | Investor Relations; Newsroom | Checked 2026-12-03. |
 | Deleting an account: **deactivated for 30 days**, then deleted; logging in again within 30 days restores it. | 🟢 *verify* | Support | Only third-party guides found so far. |
 | Snap's backend moved from a monolith on Google App Engine to microservices on Kubernetes across **Google Cloud and AWS**, connected by an **Envoy** service mesh. | 🟡 | Snap engineering blog | |
 | Snap uses managed databases across both clouds (DynamoDB; Spanner, Firestore, Bigtable). The mesh is configured with an internal tool called Switchboard. | 🟡 | Google Cloud blog; AWS case study; Snap engineering blog | Checked 2026-12-03. |
@@ -351,70 +356,59 @@ One step per row, building this table:
 ### Module 08 — Lenses and AI
 
 #### 8.1 Lenses (6 steps)
-1. Pick a lens: downloaded from the lens CDN. 🟡
-2. Face tracking runs on the phone, frame by frame. 🟡
-3. Camera frames aren't uploaded to use a lens. 🟢 *verify*
-4. Creators build lenses with Lens Studio; review before publishing. 🟢
-5. Some lenses use server-side generative AI. 🟢 *verify*
+1. Pick a lens: downloaded and cached. 🟡
+2. Face tracking runs on the phone; lenses detect a face but don't identify whose. ⚪ model + 🟢 (Privacy by Product)
+3. Nothing from the camera leaves until you send, post or save. ⚪
+4. Creators build lenses with Lens Studio; three-stage review (validation, automated testing, content review). 🟢
+5. Generative AI lenses: Snap may use inputs and outputs to improve products; which lenses run on servers isn't published, so the course hedges. ⚪
 6. Recap.
 
 #### 8.2 My AI (5 steps)
-1. A chat with an AI chatbot. 🟢
-2. Unlike chats with friends, it isn't deleted by default. 🟢
-3. Kept until you delete it (or your account). 🟢
-4. Used to improve the product; don't share secrets. 🟢
+1. A chatbot in the chat list. 🟢
+2. Unlike chats with friends, stored until you delete it. 🟢
+3. Used to improve products and personalise experience, including ads; replies use the last 24 hours. 🟢
+4. Delete My AI Data (up to 30 days to remove); Snap advises not sharing confidential info. 🟢
 5. Recap.
 
 ### Module 09 — Privacy, safety and your data
 
 #### 9.1 Who Can Contact You (6 steps)
-1. Default: only friends can send snaps and chats. 🟢 *verify*
-2. Teens: stricter defaults and Quick Add limits. 🟢
-3. Family Center: parents see friend lists, not messages. 🟢
-4. Blocking and reporting. 🟢
-5. Report → review queue. ⚪
+1. Contact Me: Friends, or Friends and Contacts; Everyone removed except creator/business accounts. 🟢
+2. Teens: messaging limited to friends and contacts, limited Find Friends suggestions, location off by default, Public Profile only at 16–17 and off by default. 🟢
+3. Family Center: friend list, new friends, who they talked to in the last 7 days; not contents. 🟢
+4. Blocking: no snaps or chats, Stories and Map hidden; no notification. 🟢
+5. Reporting: reviewed; reporter's identity not shared. 🟢
 6. Recap.
 
 #### 9.2 What Snap Can and Can't See (7 steps)
-1. Account data, friend graph, logs (who sent to whom, when). 🟢
-2. Private Snaps and Chats aren't scanned to personalise ads. 🟢
-3. Public content (Spotlight, public Stories) is reviewed. 🟢
-4. Encryption in transit. 🟢 *verify*
-5. End-to-end encryption: only what Snap states (see §2 open question). ⚠️
-6. What Snap can share under a legal request: mostly logs; content only if still stored. 🟢
+1. Account data and logs (metadata). 🟢 (Law Enforcement Guide)
+2. Private snaps and chats aren't scanned to personalise recommendations or ads. 🟢
+3. Public content reviewed; known CSAM found by hash matching (PhotoDNA, CSAI Match) and reported. 🟢
+4. Encryption: Snap's pages describe it only for My Eyes Only; the course makes **no** E2EE or TLS claim. ⚪
+5. Legal requests: subscriber info by subpoena, logs by court order, content by warrant "to the extent available". 🟢
+6. Most content is deleted by default; Memories may be available until deleted. 🟢
 7. Recap.
 
 #### 9.3 Download My Data and Delete Account (6 steps)
-1. Download My Data: what's in the export. 🟢
-2. Delete account: deactivated for 30 days. 🟢 *verify*
-3. Log back in within 30 days to cancel. 🟢 *verify*
-4. After that: account, Memories, friends removed. 🟢
-5. What others keep: their saved chats and screenshots. ⚪
-6. Recap: comparison table of every way content disappears (also a cheatsheet).
+1. Request from Settings > My Data or the accounts site; pick categories and dates; email when ready, usually within 7 days. 🟢
+2. Categories table. 🟢
+3. Deactivated for 30 days; log in to reactivate. 🟢
+4. Then permanently deleted over up to 30 more days (180 in India); some data retained for legal, security and business needs. 🟢
+5. Copies outside Snap (screenshots, exports) aren't reached. ⚪
+6. Recap: comparison table of every way content disappears.
 
 ### Module 10 — Scale and the whole system
 
 #### 10.1 Numbers that Matter (6 steps) — napkin math
-1. Daily users: 483 M (Q1 2026; update before release). 🟢
-2. Snaps per day (needs a current official number, *verify*). ⚪ until found
-3. Bytes per day: snaps × average size. ⚪
-4. Why deleting is cheaper than keeping. ⚪
-5. Peak hours and regions. ⚪
+1. DAU 495 M, MAU 977 M (Q3 2026). 🟢
+2. Nearly 2 trillion snaps in 2025 ≈ 5.5 billion a day. 🟢
+3. Bytes per day ≈ 5.5 PB at an assumed 1 MB. ⚪
+4. Why deleting is cheaper; AWS: more than 2 EB moved to Glacier Instant Retrieval (2022). 🟡
+5. ≈ 64 k snaps a second on average; peaks higher. ⚪
 6. Recap.
 
-#### 10.2 Design Snapchat in an Interview (12 steps)
-1. Requirements: send snaps and chats, stories, delete after view, 31-day expiry.
-2. Back-of-envelope numbers (from 10.1).
-3. API: send, fetch inbox, mark opened, post story, fetch stories.
-4. Media path: upload to object storage, send a pointer.
-5. Metadata store: per-recipient status rows.
-6. Deletion: "opened by all" triggers delete; a sweeper expires the rest (TTL).
-7. Push and fetch.
-8. Stories: write once, read many, CDN.
-9. Friend graph and audience checks.
-10. Consistency: what happens if a delete is missed (retry, sweeper).
-11. Privacy by design: delete by default, encrypt keys on device.
-12. Recap: the whole diagram.
+#### 10.2 Design Snapchat in an Interview (12 steps, all model)
+1. Requirements. 2. Back-of-envelope. 3. API. 4. Media path (direct upload + pointer). 5. One row per recipient. 6. Friend check. 7. Push, then fetch. 8. Delete on open + sweeper. 9. Stories via CDN. 10. When things go wrong. 11. Privacy by design. 12. Recap: the whole diagram.
 
 ---
 

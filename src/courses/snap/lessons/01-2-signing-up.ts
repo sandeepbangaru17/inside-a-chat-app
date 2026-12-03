@@ -84,14 +84,14 @@ export const signingUp: Lesson = {
       title: 'Ways to find people',
       badge: 'documented',
       body: [
-        'You can add someone by username, by scanning their Snapcode (a QR-style code), from your phone’s contacts if you allow it, or from Quick Add suggestions.',
-        'Quick Add suggests people based on things like mutual friends. Each one still starts as a request.',
+        'You can add someone by username, by scanning their Snapcode (a QR-style code), from your phone’s contacts if you allow it, or from Find Friends suggestions (once called Quick Add).',
+        'Suggestions are based on things like mutual friends. Each one still starts as a request.',
       ],
       keyIdea: 'Many doors in, one request to get through.',
       scene: {
         show: ['alice', 'snap', 'bob', 'account', 'friends'],
         links: [toSnap, toBob, { from: 'snap', to: 'account' }, { from: 'snap', to: 'friends' }],
-        focus: [{ id: 'friends', note: 'Quick Add reads mutual friends here' }],
+        focus: [{ id: 'friends', note: 'Suggestions use mutual friends' }],
         metrics: { ACCOUNT: 'verified', FRIENDS: 'Bob', 'CAN BOB SEND?': 'yes' },
       },
     },
@@ -100,7 +100,7 @@ export const signingUp: Lesson = {
       badge: 'documented',
       body: [
         'By default, only friends can send you snaps and chats. Someone you haven’t added can send a friend request, but not a message.',
-        'Settings can open this up. Teens get stricter defaults that can’t be loosened as far.',
+        'Settings can widen it to friends and phone contacts, but not to everyone. Teens get extra protections (lesson 9.1).',
       ],
       keyIdea: 'The default audience is your friends.',
       scene: {
