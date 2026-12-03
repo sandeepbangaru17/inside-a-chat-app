@@ -39,11 +39,18 @@ export function LessonView({ id, initialStep = 0, onComplete }: Props) {
     setPaused(false)
   }, [])
 
+  // Keep the address bar on the current step, so refresh and shared links land here.
+  // replaceState doesn't fire hashchange, so this never re-routes.
+  useEffect(() => {
+    if (lesson) history.replaceState(null, '', `#/lesson/${id}/${index + 1}`)
+  }, [id, index, lesson])
+
   // Keyboard: ← → navigate, R replays, Space pauses.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement
       if (t.closest('input, textarea, select, [contenteditable]') || e.metaKey || e.ctrlKey || e.altKey) return
+      if (document.querySelector('[aria-modal="true"]')) return
       if (e.key === 'ArrowRight') goNext()
       else if (e.key === 'ArrowLeft') goBack()
       else if (e.key === 'r' || e.key === 'R') setReplay((n) => n + 1)

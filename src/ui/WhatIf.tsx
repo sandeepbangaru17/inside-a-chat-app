@@ -50,7 +50,12 @@ const stateLabel: Record<CopyState, string> = {
 }
 
 export function WhatIf() {
-  const [s, setS] = useState<Settings>(() => ({ ...defaults, ...load<Partial<Settings>>(KEY, {}) }))
+  const [s, setS] = useState<Settings>(() => {
+    const saved = { ...defaults, ...load<Partial<Settings>>(KEY, {}) }
+    // Stored settings may come from an older version of this page.
+    if (!(saved.time >= 0 && saved.time < times.length)) saved.time = defaults.time
+    return saved
+  })
   const [replay, setReplay] = useState(0)
   const [preset, setPreset] = useState<string | null>(null)
 
