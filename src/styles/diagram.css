@@ -12,6 +12,9 @@
 .actor.hidden { opacity: 0; pointer-events: none; }
 .actor.dim { opacity: .38; filter: grayscale(1); }
 
+.actor-label, .actor-sub {
+  paint-order: stroke; stroke: var(--bg); stroke-width: 8px; stroke-linejoin: round;
+}
 .actor-label {
   font-size: 12px; font-weight: 700;
   letter-spacing: .06em; text-transform: uppercase;
