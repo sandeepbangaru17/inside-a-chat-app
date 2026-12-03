@@ -3,7 +3,6 @@ import { prepareSearch, search } from '../lib/search'
 import { IconSearch } from './icons'
 import { useLinks, usePack } from '../lib/course'
 
-const suggestions = ['delete for everyone', 'blue ticks', 'sender key', 'backup', 'offline', 'linked device']
 
 export function SearchDialog({ onClose }: { onClose: () => void }) {
   const to = useLinks()
@@ -87,7 +86,7 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
         {q.trim() === '' ? (
           <div className="search-empty">
             <span className="mono">Try</span>
-            {suggestions.map((s) => (
+            {pack.suggestions.map((s) => (
               <button key={s} className="chip-btn" onClick={() => setQ(s)}>{s}</button>
             ))}
           </div>

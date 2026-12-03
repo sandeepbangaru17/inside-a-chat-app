@@ -179,10 +179,12 @@ export interface CoursePack extends Curriculum, LessonStore {
   cheatsheets: () => Promise<Cheatsheet[]>
   /** The course's own What if? playground; absent until it is built. */
   WhatIf?: LazyExoticComponent<ComponentType>
+  /** Example searches shown when the search box is empty. */
+  suggestions: string[]
 }
 
 /** Assemble a pack from a lesson glob, a plan and the course's extras. */
-export function coursePack(files: Loaders, plan: Plan, extras: Pick<CoursePack, 'sources' | 'quizzes' | 'cheatsheets' | 'WhatIf'>): CoursePack {
+export function coursePack(files: Loaders, plan: Plan, extras: Pick<CoursePack, 'sources' | 'quizzes' | 'cheatsheets' | 'WhatIf' | 'suggestions'>): CoursePack {
   const store = lessonStore(files)
   return { ...store, ...curriculum(plan, store.authoredIds), ...extras }
 }
