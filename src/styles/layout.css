@@ -287,3 +287,4 @@ a.module-card:hover { transform: translateY(-2px); border-color: var(--green-500
 .step-table tbody th { font-weight: 600; color: var(--ink); }
 .step-table td { color: var(--ink-2); }
 .step-table col.first { width: 31%; }
+.step-table.cols-2 col.first { width: 46%; }

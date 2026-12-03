@@ -45,7 +45,7 @@ export function StepPanel({ lesson, index, onBack, onNext, nextLabel }: Props) {
         ))}
         {step.table && (
           <div className="step-table-wrap">
-            <table className="step-table">
+            <table className={`step-table cols-${step.table.head.length}`}>
               <colgroup>
                 {step.table.head.map((h, i) => (
                   <col key={h} className={i === 0 ? 'first' : undefined} />
