@@ -1,45 +1,11 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { useMemo, useState } from 'react'
 import { Diagram } from '../../engine/Diagram'
 import { defaults, disappearingOptions, presets, simulate, times, type Action, type Chat, type CopyState, type MsgKind, type Settings } from './whatif'
 import { load, save } from '../../lib/storage'
 import { BadgeChip } from '../../ui/StepPanel'
+import { Segmented } from '../../ui/Segmented'
 
 const KEY = 'iaca.whatif.v1'
-
-function Segmented<T extends string | number | boolean>({
-  label,
-  value,
-  options,
-  onChange,
-  hint,
-}: {
-  label: string
-  value: T
-  options: { value: T; label: string; disabled?: boolean }[]
-  onChange: (v: T) => void
-  hint?: ReactNode
-}) {
-  return (
-    <fieldset className="wi-field">
-      <legend>{label}</legend>
-      <div className="seg" role="radiogroup" aria-label={label}>
-        {options.map((o) => (
-          <button
-            key={String(o.value)}
-            role="radio"
-            aria-checked={o.value === value}
-            className={o.value === value ? 'on' : ''}
-            disabled={o.disabled}
-            onClick={() => onChange(o.value)}
-          >
-            {o.label}
-          </button>
-        ))}
-      </div>
-      {hint && <p className="wi-hint">{hint}</p>}
-    </fieldset>
-  )
-}
 
 const stateLabel: Record<CopyState, string> = {
   readable: 'readable',

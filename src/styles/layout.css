@@ -457,6 +457,8 @@ kbd { font-size: 11px; padding: 2px 6px; border: 1px solid var(--border); border
 .copy-pill.readable { background: var(--brand-100); border-color: var(--brand-500); color: var(--brand-900); }
 .copy-pill.encrypted { background: var(--cipher); border-color: var(--cipher); color: var(--cipher-ink); }
 .copy-pill.placeholder { border-style: dashed; color: var(--ink-2); }
+.copy-pill.stored { border-color: var(--ink-2); color: var(--ink); }
+.copy-pill.locked { background: var(--cipher); border-color: var(--cipher); color: var(--cipher-ink); }
 .copy-pill.gone { border-color: var(--flow-danger); color: var(--flow-danger); }
 .wi-story { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 14px; color: var(--ink-2); }
 .wi-presets-title { margin-top: 36px; }

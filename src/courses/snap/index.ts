@@ -1,3 +1,4 @@
+import { lazy } from 'react'
 import { coursePack } from '../kit'
 import { plan } from './curriculum'
 import { sourcesData } from './sources'
@@ -7,4 +8,5 @@ export const pack = coursePack(import.meta.glob<Record<string, unknown>>(['./les
   sources: sourcesData,
   quizzes: () => import('./quizzes').then((m) => m.quizzes),
   cheatsheets: () => import('./cheatsheets').then((m) => m.cheatsheets),
+  WhatIf: lazy(() => import('./WhatIfPage').then((m) => ({ default: m.WhatIf }))),
 })
