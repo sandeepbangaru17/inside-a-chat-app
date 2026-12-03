@@ -62,9 +62,9 @@ export const enc = (id: string, at: string, extra: Partial<Chip> = {}): Chip => 
 export const groupStage = {
   alice: cast.alice(-3, 3.2),
   edge: cast.edge(0, 3.1),
-  bob: cast.bob(3, 0.8),
+  bob: cast.bob(3, 0.5),
   carol: cast.carol(3.3, 3.4),
-  dave: cast.dave(3, 6),
+  dave: cast.dave(3, 6.7),
   queue: cast.queue(0, 6.3),
   meta: cast.meta(0, 0.2, { label: 'Group info', sub: 'name · members · admins', glyph: 'user' }),
 }

@@ -141,7 +141,7 @@ export const senderKeys: Lesson = {
       ],
       scene: {
         show: [...all, 'offline_q'],
-        links: [...links!, { from: 'edge', to: 'offline_q' }],
+        links: [G.alice, G.members[0], G.members[1], { from: 'edge', to: 'offline_q' }],
         dim: ['dave'],
         chips: [enc('m', 'bob', { text: 'Trip' }), enc('m1', 'carol', { text: 'Trip' }), enc('m2', 'offline_q', { text: 'for Dave' })],
         animate: fanOut(['bob', 'carol', 'offline_q']),
