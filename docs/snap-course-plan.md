@@ -55,9 +55,9 @@ Snap publishes much less than WhatsApp: there is **no public encryption whitepap
 | Fact | Badge | Source | Note |
 |---|---|---|---|
 | Snaps and Chats are deleted **by default** from Snap's servers within 24 hours after all recipients have opened them, or after they expire. | 🟢 | Privacy Policy | Policy also says deletion timing can't be guaranteed. |
-| Chats: delete **after viewing**, **24 hours after viewing**, **7 days after viewing** (added 2024), or **never** (keep). | 🟢 | Newsroom, Mar 2024 | *verify* which is the default today; anyone in the chat can change it and everyone sees the change. |
-| **Unopened** 1:1 Snaps are deleted from servers after **30 days**. | 🟢 *verify* | Support article (copy), Law Enforcement guide | Some third-party guides say 31 days. |
-| Unopened Snaps in a **group** are deleted after **24 hours**. | 🟢 *verify* | Support article (copy) | One third-party guide says 7 days. Check before building lesson 2.3. |
+| Chats: delete **after viewing**, **24 hours after viewing** (the default), **7 days after viewing**, or **never**. Unviewed chats go after 31 days. | 🟢 | Support; Newsroom, Mar 2024 | Checked 2026-12-03: anyone in the chat can change it; an in-chat notice shows the change. |
+| **Unopened** Snaps are deleted from servers after **31 days**. | 🟢 | Support: When does Snapchat delete Snaps and Chats | Checked 2026-12-03 (the draft said 30). |
+| **Group Chat** messages are deleted by default 24 hours after everyone has viewed them. No separate limit for *unopened* group Snaps is published. | 🟢 | Support: When are Group Chat messages deleted | Checked 2026-12-03: the course doesn't claim a group-specific unopened timer. |
 | **Saved** chats are kept until someone unsaves them. | 🟢 | Support, Privacy Policy | |
 | **Stories** are visible for **24 hours**, then deleted from servers, unless saved (Memories, Public Profile, saved in chat). | 🟢 | Privacy by Product: Stories | |
 | **Spotlight** posts are stored until you delete them. | 🟢 | Privacy by Product | |
@@ -96,7 +96,7 @@ Most actors reuse the existing engine drawings. New ones are marked **new**.
 | Alice's phone, Bob's phone, Carol's phone | phone | Camera, local cache, chat list |
 | Snap servers | server | Receives snaps and chats, routes them, tracks opened/expired (⚪ one box for many services) |
 | Media store | blob | Holds the uploaded photo/video until it's opened or expires |
-| Delivery queue | queue | Unopened snaps waiting for the recipient (up to 30 days) |
+| Delivery queue | queue | Unopened snaps waiting for the recipient (up to 31 days) |
 | Push service | push | Wakes Bob's phone |
 | Friend graph | database | Who is friends with whom; who may send to whom |
 | Story store | database + clock glyph | Stories with a 24-hour timer |
@@ -169,8 +169,8 @@ Most actors reuse the existing engine drawings. New ones are marked **new**.
 1. Bob's phone is off for a week.
 2. The snap waits on the server. 🟢
 3. Bob comes back: it's delivered and opened like normal.
-4. Bob never opens it: after **30 days** the server deletes it. 🟢 *verify*
-5. Group snaps that nobody opens expire sooner (**24 hours**). 🟢 *verify*
+4. Bob never opens it: after **31 days** the server deletes it. 🟢
+5. Chats Bob never views are also deleted after 31 days. 🟢
 6. Alice's status shows it was never opened. ⚪
 7. Recap: timeline with both timers.
 
@@ -217,12 +217,12 @@ Most actors reuse the existing engine drawings. New ones are marked **new**.
 6. Recap: compare with WhatsApp's Delete for everyone (link to chat course 5.2).
 
 #### 3.4 Group Chats (7 steps)
-1. A group of up to N people. 🟢 *verify* the limit
+1. A group of you plus up to 200 friends. 🟢
 2. One send, a copy for each member (fan-out). ⚪
 3. Opened status per member.
 4. Delete timer starts once **everyone** has viewed. 🟢 *verify*
-5. Unopened group content expires sooner. 🟢 *verify*
-6. Leaving a group clears what you sent there. 🟢 *verify*
+5. Who saved what: saves are visible to everyone in the group. 🟢
+6. Leaving a group clears what you sent there, even saved items. 🟢
 7. Recap.
 
 #### 3.5 Voice and Video Calls (6 steps)
@@ -241,7 +241,7 @@ One step per row, building this table:
 | Content | Where it lives | How long | Who can see it |
 |---|---|---|---|
 | Opened Snap | nowhere on servers | deleted within 24 h of being opened | sender & recipients, while open |
-| Unopened Snap | server | up to 30 days (1:1) | nobody yet |
+| Unopened Snap | server | up to 31 days | nobody yet |
 | Chat | server + phones | by setting: after viewing / 24 h / 7 days | people in the chat |
 | Saved chat | server + phones | until unsaved | people in the chat |
 | Story | server + CDN | 24 hours | your audience |
@@ -403,7 +403,7 @@ One step per row, building this table:
 6. Recap.
 
 #### 10.2 Design Snapchat in an Interview (12 steps)
-1. Requirements: send snaps and chats, stories, delete after view, 30-day expiry.
+1. Requirements: send snaps and chats, stories, delete after view, 31-day expiry.
 2. Back-of-envelope numbers (from 10.1).
 3. API: send, fetch inbox, mark opened, post story, fetch stories.
 4. Media path: upload to object storage, send a pointer.
@@ -453,7 +453,7 @@ Same idea as the chat course: change one thing, see where every copy ends up.
 Five questions per module, shuffled on every attempt, each with an explanation and a lesson link. Samples:
 
 1. **Bob opens Alice's snap. Where is it a day later?** → Not on Snap's servers; only copies someone saved, exported or screenshotted.
-2. **Bob never opens a 1:1 snap. What happens?** → Deleted from the servers after 30 days.
+2. **Bob never opens a snap. What happens?** → Deleted from the servers after 31 days.
 3. **What makes a chat ignore its delete timer?** → Saving it in chat.
 4. **Who can read My Eyes Only content?** → Only someone with the passcode; Snap can't decrypt it.
 5. **Ghost Mode hides you from whom?** → From friends on the Map.
@@ -465,7 +465,7 @@ Five questions per module, shuffled on every attempt, each with an explanation a
 - **Status icons**: arrows, colours, opened, screenshot, replayed.
 - **Every way content disappears**: table from 9.3 (Snap, Chat, saved chat, Story, Spotlight, Memories, My Eyes Only, account deletion).
 - **Data map**: table from 4.1.
-- **Time limits**: 24 h after opened, 30 days unopened, 24 h group (*verify*), 24 h Story, chat timers, 30-day account deactivation, 5 GB Memories, each with a "last verified" date.
+- **Time limits**: 24 h after opened, 31 days unopened, 24 h group chats after all viewed, 24 h Story, chat timers, 30-day account deactivation, 5 GB Memories, each with a "last verified" date.
 - **Privacy settings**: who can contact me, Ghost Mode, Quick Add, Family Center.
 
 ---
