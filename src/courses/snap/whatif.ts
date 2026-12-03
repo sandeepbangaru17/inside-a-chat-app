@@ -194,7 +194,8 @@ export function simulate(input: Settings): Outcome {
 const actors = {
   alice: cast.alice(-3, 3.2),
   snap: cast.snap(0, 3),
-  media: cast.media(-0.8, 0.2, { label: 'Media store', sub: 'until opened or saved' }),
+  media: cast.media(-0.8, 0.2, { label: 'Media store', sub: 'until opened' }),
+  chats: cast.media(-0.8, 0.2, { label: 'Chat store', sub: 'per chat setting', glyph: 'chat' }),
   story: cast.story(-0.8, 0.2),
   bob: cast.bob(3, 3.6),
   carol: cast.carol(2.6, 0.6),
@@ -259,7 +260,7 @@ function buildLesson(s: Settings, places: Place[], aliceSees: string, opened: bo
     level: 'Beginner',
     metrics: ['ALICE SEES', 'ON SNAP’S SERVERS', 'OUTSIDE THE APP'],
     youWillLearn: [],
-    actors: show.map((id) => actors[id as keyof typeof actors]),
+    actors: show.map((id) => (id === 'media' && s.kind === 'chat' ? actors.chats : actors[id as keyof typeof actors])),
     steps: [
       {
         title: 'Result',
