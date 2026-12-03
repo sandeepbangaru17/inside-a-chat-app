@@ -477,3 +477,25 @@ kbd { font-size: 11px; padding: 2px 6px; border: 1px solid var(--border); border
   .wi-result { order: 1; }
   .wi-table th { white-space: normal; }
 }
+
+/* ---------- Sources ---------- */
+.sources { max-width: 1100px; }
+.sources-table { font-size: 13px; table-layout: auto; }
+.sources-table th[scope="row"] { min-width: 180px; }
+.sources-table a { color: var(--green-700); }
+.copy-pill.verdict-confirmed { background: var(--green-100); border-color: var(--green-500); color: var(--green-900); }
+.copy-pill.verdict-corrected { border-color: var(--badge-reported); color: var(--badge-reported); }
+.copy-pill.verdict-unverified { border-style: dashed; }
+.source-list { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; }
+.source-list a, .disclaimer a { color: var(--green-700); }
+.source-list .mono { font-size: 11px; color: var(--ink-3); }
+.lesson-sources { margin-top: 14px; }
+.lesson-sources ul { margin: 8px 0 6px; padding-left: 18px; font-size: 13px; }
+.lesson-sources a { color: var(--green-700); }
+.lesson-sources p { margin: 0; font-size: 11px; color: var(--ink-3); }
+@media (max-width: 860px) {
+  .sources-table, .sources-table tbody, .sources-table tr, .sources-table th, .sources-table td { display: block; width: auto; }
+  .sources-table thead { display: none; }
+  .sources-table tr { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  .sources-table th[scope="row"], .sources-table td { padding: 3px 0; border: 0; min-width: 0; }
+}

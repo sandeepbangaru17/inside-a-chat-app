@@ -3,15 +3,16 @@ import { useEffect, useState } from 'react'
 /**
  * Hash routing so deep links survive a refresh on GitHub Pages.
  * Routes: "#/" (home), "#/lesson/1.1", "#/lesson/1.1/4" (step 4),
- * "#/whatif", "#/practice", "#/practice/05", "#/cheatsheets".
+ * "#/whatif", "#/practice", "#/practice/05", "#/cheatsheets", "#/sources".
  */
-export type Section = 'learn' | 'whatif' | 'practice' | 'cheatsheets'
+export type Section = 'learn' | 'whatif' | 'practice' | 'cheatsheets' | 'sources'
 export type Route =
   | { name: 'home' }
   | { name: 'lesson'; id: string; step: number }
   | { name: 'whatif' }
   | { name: 'practice'; module?: string }
   | { name: 'cheatsheets' }
+  | { name: 'sources' }
 
 function parse(hash: string): Route {
   const lesson = hash.match(/^#\/lesson\/(\d+\.\d+)(?:\/(\d+))?/)
@@ -20,6 +21,7 @@ function parse(hash: string): Route {
   const practice = hash.match(/^#\/practice(?:\/(\d{2}))?/)
   if (practice) return { name: 'practice', module: practice[1] }
   if (hash.startsWith('#/cheatsheets')) return { name: 'cheatsheets' }
+  if (hash.startsWith('#/sources')) return { name: 'sources' }
   return { name: 'home' }
 }
 

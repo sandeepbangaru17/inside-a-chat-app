@@ -63,7 +63,7 @@ export function Home({ done }: { done: Set<string> }) {
 
       <footer className="disclaimer">
         Independent educational project. Not affiliated with or endorsed by WhatsApp or Meta. Internal server details are
-        not public, so every step is marked with how we know it.
+        not public, so every step is marked with how we know it. <a href="#/sources">Sources & accuracy</a>
       </footer>
     </main>
   )

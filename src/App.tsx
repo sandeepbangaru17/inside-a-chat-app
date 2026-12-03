@@ -8,6 +8,7 @@ import { Home } from './ui/Home'
 import { LessonView } from './ui/LessonView'
 import { Practice } from './ui/Practice'
 import { SearchDialog } from './ui/SearchDialog'
+import { Sources } from './ui/Sources'
 import { WhatIf } from './ui/WhatIf'
 import { Sidebar } from './ui/Sidebar'
 
@@ -57,6 +58,9 @@ export default function App() {
       break
     case 'cheatsheets':
       page = <Cheatsheets />
+      break
+    case 'sources':
+      page = <Sources />
       break
     default:
       page = <Home done={done} />
