@@ -16,6 +16,10 @@ export type ActorKind =
   | 'vault'
   | 'push'
   | 'relay'
+  /** Flat map tile (location features). */
+  | 'map'
+  /** Dashed outline: copies outside the app, which it can't delete. */
+  | 'outside'
 
 export interface ActorDef {
   id: string
@@ -34,7 +38,7 @@ export interface ActorDef {
   small?: boolean
 }
 
-export type Glyph = 'key' | 'clock' | 'lock' | 'bell' | 'image' | 'user' | 'shield' | 'antenna' | 'chat'
+export type Glyph = 'key' | 'clock' | 'lock' | 'bell' | 'image' | 'user' | 'shield' | 'antenna' | 'chat' | 'pin' | 'sparkle' | 'camera'
 
 /** A packet sitting on (or travelling to) an actor. */
 export interface Chip {

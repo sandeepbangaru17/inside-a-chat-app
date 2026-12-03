@@ -127,6 +127,24 @@ const glyphPaths: Record<Glyph, ReactNode> = {
     </>
   ),
   chat: <path d="M4 5h16v11H9l-5 4Z" />,
+  pin: (
+    <>
+      <path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z" />
+      <circle cx="12" cy="10" r="2.3" />
+    </>
+  ),
+  sparkle: (
+    <>
+      <path d="M11 3.5 12.8 9l5.7 1.8-5.7 1.9L11 18.5 9.2 12.7 3.5 10.8 9.2 9Z" />
+      <path d="M18.5 15.5v5M16 18h5" />
+    </>
+  ),
+  camera: (
+    <>
+      <path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4Z" />
+      <circle cx="12" cy="13.5" r="3.5" />
+    </>
+  ),
 }
 
 /** Round icon badge in screen space. */
@@ -304,6 +322,43 @@ function relay(): ActorShape {
   }
 }
 
+/** A flat street-map tile: location data. */
+function map(): ActorShape {
+  const s = 92
+  const roads = 'var(--surface-2)'
+  return {
+    top: p(-s / 2, -s / 2, 6)[1],
+    bottom: p(s / 2, s / 2)[1],
+    body: (
+      <>
+        <Box w={s} d={s} h={6} f={neutral} />
+        <polygon points={planeRect(-s / 2, s / 2, -6, 6, 6.2)} fill={roads} />
+        <polygon points={planeRect(10, 20, -s / 2, s / 2, 6.2)} fill={roads} />
+        <polygon points={planeRect(-34, -14, -38, -14, 6.4)} fill="var(--brand-100)" />
+      </>
+    ),
+  }
+}
+
+/** Dashed outline box: a copy that exists outside the app (screenshot, another camera). */
+function outside(): ActorShape {
+  const w = 62
+  const h = 44
+  const a = w / 2
+  const dash = { fill: 'var(--surface)', fillOpacity: 0.35, stroke: 'var(--ink-3)', strokeWidth: 1.4, strokeDasharray: '5 4' }
+  return {
+    top: p(-a, -a, h)[1],
+    bottom: p(a, a)[1],
+    body: (
+      <g strokeLinejoin="round">
+        <polygon points={pts([p(-a, a, 0), p(a, a, 0), p(a, a, h), p(-a, a, h)])} {...dash} />
+        <polygon points={pts([p(a, a, 0), p(a, -a, 0), p(a, -a, h), p(a, a, h)])} {...dash} />
+        <polygon points={pts([p(-a, -a, h), p(a, -a, h), p(a, a, h), p(-a, a, h)])} {...dash} />
+      </g>
+    ),
+  }
+}
+
 export function drawActor(def: ActorDef): ActorShape {
   switch (def.kind) {
     case 'phone':
@@ -326,6 +381,10 @@ export function drawActor(def: ActorDef): ActorShape {
       return push()
     case 'relay':
       return relay()
+    case 'map':
+      return map()
+    case 'outside':
+      return outside()
   }
 }
 
@@ -345,6 +404,10 @@ export function glyphFor(def: ActorDef): Glyph | undefined {
       return 'bell'
     case 'relay':
       return 'antenna'
+    case 'map':
+      return 'pin'
+    case 'outside':
+      return 'camera'
     default:
       return undefined
   }
