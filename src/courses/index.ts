@@ -65,7 +65,8 @@ export const courses: CourseMeta[] = [
     heroLede: 'Follow a snap that is meant to vanish. See who keeps a copy, what “opened” and “saved” really mean, and what deleting can and can’t reach.',
     tagline: 'Follow a snap that is meant to vanish: who keeps a copy, what “opened” and “saved” mean, and where it really goes.',
     topics: ['Snaps', 'Deletion', 'Stories', 'Saved chats', 'Location map', 'Memories'],
-    available: false,
+    available: true,
+    loadPack: () => import('./snap').then((m) => m.pack),
   },
   {
     id: 'drive',

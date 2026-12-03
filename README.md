@@ -8,7 +8,7 @@ Interactive, step-through courses on how everyday apps work under the hood. Pick
 |---|---|---|---|
 | **Inside a Chat App** | WhatsApp | green | 12 modules, 43 lessons |
 | **Inside a Photo App** | Instagram | pink | coming soon |
-| **Inside a Disappearing-Photo App** | Snapchat | yellow | coming soon |
+| **Inside a Disappearing-Photo App** | Snapchat | yellow | in progress: Module 01 (3 of 32 lessons) |
 | **Inside a Cloud Drive** | Dropbox | blue | coming soon |
 
 ## What's inside a course
@@ -56,13 +56,16 @@ src/
   engine/          isometric projection, actor drawings, diagram + animation timeline, types (shared)
   courses/
     index.ts       the list of courses: names, the app each is modelled on, topics, available or not
+    kit.ts         shared course types and coursePack(), which turns a course folder into a pack
     chat/          the chat course
+      index.ts       the pack the shared pages load (lessons, quizzes, cheatsheets, sources, What if?)
       lessons/       one file per lesson (picked up automatically), plus shared cast/stages
       curriculum.ts  modules and lesson order
       quizzes.ts     practice questions
       cheatsheets.ts reference cards
       whatif.ts      the What if? model: settings in, copies + story + diagram out
       sources.ts     official sources and the result of each fact check
+    snap/          the disappearing-photo course, same layout (What if? comes later)
   ui/              pages and components (picker, lesson view, step panel, What if?, practice, search…)
   lib/             hash routing, course context and links, search index, progress and theme
   styles/          theme tokens (a neutral palette plus one palette per course, light and dark), layout, diagram
@@ -70,7 +73,7 @@ src/
 
 **Themes:** the app sets `data-course` on `<html>` (and each picker card carries its own), and `styles/theme.css` swaps every colour token for that course. Every palette sets the same tokens; text colours meet WCAG AA contrast (4.5:1).
 
-**Adding a lesson:** create `src/courses/chat/lessons/<id>-<slug>.ts` (e.g. `05-2-delete-for-everyone.ts` for lesson 5.2) exporting a `Lesson`. Files in that folder are registered automatically and each loads on demand as its own small chunk. Menus read titles and step counts from `curriculum.ts` without loading lessons, so keep that entry's title and step count in line with the file; the dev server warns in the console if they drift. If the lesson states a specific limit or number, add a check for it to `sources.ts` so it appears on the Sources page.
+**Adding a lesson:** create `src/courses/<course>/lessons/<id>-<slug>.ts` (e.g. `05-2-delete-for-everyone.ts` for lesson 5.2) exporting a `Lesson`. Files in that folder are registered automatically and each loads on demand as its own small chunk. Menus read titles and step counts from `curriculum.ts` without loading lessons, so keep that entry's title and step count in line with the file; the dev server warns in the console if they drift. If the lesson states a specific limit or number, add a check for it to `sources.ts` so it appears on the Sources page.
 
 ## Deploy
 
