@@ -58,17 +58,17 @@ Snap publishes much less than WhatsApp: there is **no public encryption whitepap
 | Chats: delete **after viewing**, **24 hours after viewing** (the default), **7 days after viewing**, or **never**. Unviewed chats go after 31 days. | 🟢 | Support; Newsroom, Mar 2024 | Checked 2026-12-03: anyone in the chat can change it; an in-chat notice shows the change. |
 | **Unopened** Snaps are deleted from servers after **31 days**. | 🟢 | Support: When does Snapchat delete Snaps and Chats | Checked 2026-12-03 (the draft said 30). |
 | **Group Chat** messages are deleted by default 24 hours after everyone has viewed them. No separate limit for *unopened* group Snaps is published. | 🟢 | Support: When are Group Chat messages deleted | Checked 2026-12-03: the course doesn't claim a group-specific unopened timer. |
-| **Saved** chats are kept until someone unsaves them. | 🟢 | Support, Privacy Policy | |
-| **Stories** are visible for **24 hours**, then deleted from servers, unless saved (Memories, Public Profile, saved in chat). | 🟢 | Privacy by Product: Stories | |
+| **Saved** chats stay in the chat while saved. | 🟢 | Support | Checked 2026-12-03: may be removed over time if the two people stop being friends. Snaps saved in chat are stored on Snap's servers. |
+| Most **Stories** are set to expire after **24 hours**, then deleted from servers, unless saved (Public Profile, auto-save to Memories, or saved in chat by you or a friend). | 🟢 | Support; Privacy by Product | Checked 2026-12-03: public Stories may keep some data for up to 30 days. |
 | **Spotlight** posts are stored until you delete them. | 🟢 | Privacy by Product | |
-| **Memories** is Snap's cloud backup; content stays until the user deletes it. | 🟢 | Law Enforcement guide | |
-| **My Eyes Only** is encrypted with the user's passcode; Snap can't decrypt it or recover a forgotten passcode. | 🟢 | Law Enforcement guide | |
+| **Memories** is Snap's cloud backup; Snap keeps it "as long as you need it" and erases deleted items as soon as possible. | 🟢 | Privacy Policy; Support | Checked 2026-12-03. |
+| **My Eyes Only** keeps snaps encrypted behind a passcode; Snap can't help recover them if the passcode is forgotten. | 🟢 | Support; Privacy by Product | Checked 2026-12-03: Snap doesn't say how the passcode is used for the encryption. |
 | Memories storage: **5 GB free**, paid plans above that (announced Sept 2025); 12 months of temporary storage for people over the limit. | 🟢 | Newsroom, Sept 2025 | Prices change: don't quote prices. |
 | **Ghost Mode** hides you on the Map from friends; timers 3 h / 24 h / until turned off. Friends aren't notified. | 🟢 *verify* | Privacy by Product: Snap Map | Whether Snap still receives location in Ghost Mode: *verify* wording. |
-| **My AI** conversations are kept until you delete them or delete your account (not ephemeral). | 🟢 | Privacy Principles | |
+| **My AI** content is stored until you delete it and used to improve Snap's products; replies use only the last 24 hours. | 🟢 | Privacy by Product | Checked 2026-12-03. |
 | Deleting an account: **deactivated for 30 days**, then deleted; logging in again within 30 days restores it. | 🟢 *verify* | Support | Only third-party guides found so far. |
 | Snap's backend moved from a monolith on Google App Engine to microservices on Kubernetes across **Google Cloud and AWS**, connected by an **Envoy** service mesh. | 🟡 | Snap engineering blog | |
-| Snap uses managed databases across both clouds (e.g. DynamoDB, Spanner, Bigtable). | 🟡 | Google Cloud blog | Vendor case study. |
+| Snap uses managed databases across both clouds (DynamoDB; Spanner, Firestore, Bigtable). The mesh is configured with an internal tool called Switchboard. | 🟡 | Google Cloud blog; AWS case study; Snap engineering blog | Checked 2026-12-03. |
 | **End-to-end encryption scope** | ⚠️ *open question* | — | Snap's current pages don't describe it. 2019 reporting said Snaps (photos/videos) were E2E encrypted but text and group chats were not. The course must not claim more than Snap states: lesson 9.2 teaches "encrypted in transit" as documented, and E2EE only if verified. |
 | Scale: **483 million** daily active users, **956 million** monthly (Q1 2026). | 🟢 | Investor letter Q1 2026 | Update to the latest quarter before release. |
 
@@ -251,11 +251,11 @@ One step per row, building this table:
 | My AI chats | server | until you delete them | you (and used by Snap) |
 
 #### 4.2 Inside the Phone (6 steps)
-1. Cache: snaps are downloaded before opening. ⚪
+1. Cache: copies kept to run faster; Data Saver loads on tap. ⚪
 2. Opened content is cleared from the app. 🟢
-3. "Clear cache" in settings. 🟢
-4. Camera roll is separate: the app can't delete your gallery copies. 🟢
-5. A new phone: chats re-download if saved, Memories sync from the cloud. 🟢
+3. "Clear Cache" in settings: won't delete Memories, snaps or chats. 🟢
+4. Camera Roll is separate and isn't backed up to Memories. 🟢
+5. A new phone: backed-up Memories return; un-backed-up ones can't be recovered. 🟢
 6. Recap.
 
 #### 4.3 Inside the Servers (8 steps) — 🟡/⚪
@@ -280,19 +280,19 @@ One step per row, building this table:
 7. Recap. *Key idea: send once, fetch many.*
 
 #### 5.2 Who Can See Your Story (6 steps)
-1. My Story: Friends. 🟢
-2. Custom and Private Stories: a picked list. 🟢
-3. Public Stories and Public Profile. 🟢
+1. My Story · Friends. 🟢
+2. Custom (hide from friends) and Private Stories (a picked list). 🟢
+3. My Story · Public and Public Profile. 🟢
 4. The audience is checked when a viewer asks for the Story. ⚪
-5. Screenshots of Stories are reported too. 🟢 *verify*
+5. Screenshots of Stories are shown to the poster. 🟢
 6. Recap.
 
 #### 5.3 Spotlight and Discover (7 steps)
 1. Spotlight: short public videos, kept until deleted. 🟢
-2. Upload → review → eligible to be shown. 🟢 *verify* steps
+2. Automated review first. 🟢
 3. Ranking picks what each person sees. 🟢 (high level only)
-4. Signals: watch time, shares, skips. 🟡
-5. Moderation before wide distribution. 🟢 *verify*
+4. Signals Snap publishes: watch time, completion, favourite, subscribe, share, comment, hide/report. 🟢
+5. Human review once a video reaches a certain number of views. 🟢
 6. Discover: content from publishers and creators. 🟢
 7. Recap.
 

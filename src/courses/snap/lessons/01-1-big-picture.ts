@@ -110,7 +110,7 @@ export const bigPicture: Lesson = {
       badge: 'documented',
       body: [
         'Some things are kept because you chose to keep them. Memories is Snap’s cloud backup for snaps you save, kept until you delete them.',
-        'Saved chats, Spotlight videos and conversations with My AI are also kept until you delete them.',
+        'Saved chats stay while they are saved. Spotlight videos and conversations with My AI are kept until you delete them.',
       ],
       keyIdea: 'Ephemeral by default, permanent by choice.',
       scene: {
