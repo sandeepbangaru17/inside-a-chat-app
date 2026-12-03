@@ -424,8 +424,7 @@ Same idea as the chat course: change one thing, see where every copy ends up.
 | Bob also | nothing / takes a screenshot / saves in chat / films it with another phone |
 | Chat delete setting | after viewing / 24 h after viewing / 7 days after viewing |
 | Alice saves to | nothing / Memories / My Eyes Only |
-| Time since sending | 1 min / 1 h / 1 day / 2 days / 10 days / 31 days |
-| Alice deletes her account | no / yes (and 30 days pass) |
+| Time since sending | 1 min / 1 h / 25 h / 2 days / 10 days / 32 days |
 
 **Output:**
 - a "where copies exist" table: Alice's phone, Snap servers, media store, Bob's phone, Carol's phone, Memories, My Eyes Only, outside the app;
@@ -438,7 +437,10 @@ Same idea as the chat course: change one thing, see where every copy ends up.
 - "Saved in chat, then the timer runs"
 - "A Story 25 hours later"
 - "Filmed with another phone" (no notification)
-- "Saved to My Eyes Only, passcode forgotten"
+- "Kept in My Eyes Only" (the story notes that resetting a forgotten passcode deletes it)
+- "Group snap, one never opens"
+
+Built in S6. Account deletion was left out of the playground: Snap doesn't say what happens to copies already saved in other people's chats, so the course covers deletion in lesson 9.3 and the cheatsheets instead. Server copies show as *stored*, never *encrypted*, because Snap doesn't describe encryption for snaps and chats.
 
 ---
 
@@ -475,7 +477,7 @@ Each phase: lessons + their quizzes and sources entries. Each design or feature 
 | S3 | Modules 04 and 05 (Data, Stories and Spotlight) | 7 lessons |
 | S4 | Modules 06 and 07 (Memories, Snap Map) | 5 lessons |
 | S5 | Modules 08 to 10 (Lenses and AI, Privacy, Scale) | 7 lessons |
-| S6 | What if? playground, quizzes, cheatsheets, search | |
+| S6 | What if? playground, quizzes, cheatsheets, search | Done 2026-12-03 |
 | S7 | Fact re-check of every *verify* item against official Snap pages, badges, Sources page, last-verified dates | Release |
 
 **Engine change needed first:** the shared pages (lesson view, practice, search, cheatsheets, sources) currently import the chat course's content directly. S1 turns each course folder into a self-contained package (curriculum, lessons, quizzes, cheatsheets, sources, what-if) that the shared pages load for the current course. This is the main technical step, and it makes the Instagram and Dropbox courses plug in the same way.

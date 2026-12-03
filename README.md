@@ -8,7 +8,7 @@ Interactive, step-through courses on how everyday apps work under the hood. Pick
 |---|---|---|---|
 | **Inside a Chat App** | WhatsApp | green | 12 modules, 43 lessons |
 | **Inside a Photo App** | Instagram | pink | coming soon |
-| **Inside a Disappearing-Photo App** | Snapchat | yellow | in progress: Modules 01–10 (32 of 32 lessons) |
+| **Inside a Disappearing-Photo App** | Snapchat | yellow | all 32 lessons, What if?, practice, cheatsheets; final fact check pending |
 | **Inside a Cloud Drive** | Dropbox | blue | coming soon |
 
 ## What's inside a course
@@ -16,7 +16,7 @@ Interactive, step-through courses on how everyday apps work under the hood. Pick
 | Section | What it does |
 |---|---|
 | **Learn** | Step-by-step lessons. Progress is saved in your browser, separately for each course. |
-| **What if?** | A playground. In the chat course: change one condition (offline, deleted, edited, view once, group, backup, disappearing timer, linked laptop) and see every copy of the message that exists afterwards. |
+| **What if?** | A playground. In the chat course: change one condition (offline, deleted, edited, view once, group, backup, disappearing timer, linked laptop) and see every copy of the message that exists afterwards. In the disappearing-photo course: a snap, chat or Story, opened or not, screenshotted, saved or filmed, and see what is left on Snap’s servers, on phones and outside the app. |
 | **Practice** | Five questions per module, shuffled on every attempt, each with an explanation and a link back to the lesson. |
 | **Cheatsheets** | Printable reference cards. |
 | **Search** | `Ctrl K` or `/` searches every lesson step and cheatsheet in the course and jumps straight to the match. |
@@ -65,7 +65,7 @@ src/
       cheatsheets.ts reference cards
       whatif.ts      the What if? model: settings in, copies + story + diagram out
       sources.ts     official sources and the result of each fact check
-    snap/          the disappearing-photo course, same layout (What if? comes later)
+    snap/          the disappearing-photo course, same layout
   ui/              pages and components (picker, lesson view, step panel, What if?, practice, search…)
   lib/             hash routing, course context and links, search index, progress and theme
   styles/          theme tokens (a neutral palette plus one palette per course, light and dark), layout, diagram
