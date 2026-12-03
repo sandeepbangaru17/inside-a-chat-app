@@ -41,8 +41,10 @@ export function Home({ done }: { done: Set<string> }) {
                 <span className="module-num mono">{m.id}</span>
                 {finished === m.lessons.length && finished > 0 ? (
                   <span className="module-done"><IconCheck width={14} height={14} /> Done</span>
+                ) : finished > 0 ? (
+                  <span className="module-status mono">{finished}/{m.lessons.length} done</span>
                 ) : ready.length ? (
-                  <span className="module-status mono">{ready.length}/{m.lessons.length} ready</span>
+                  <span className="module-status mono">{m.lessons.length} {m.lessons.length === 1 ? 'lesson' : 'lessons'}</span>
                 ) : (
                   <span className="module-status mono soon">Coming soon</span>
                 )}

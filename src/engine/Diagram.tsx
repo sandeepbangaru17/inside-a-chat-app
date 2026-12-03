@@ -174,6 +174,18 @@ export function Diagram({ lesson, stepIndex, replay, paused }: Props) {
         const lift = s.scene.bubbles?.[id] ? BUBBLE_H + 12 : 0
         minY = Math.min(minY, a.y + a.shape.top - 18 - lift - (n - 1) * STACK - CHIP_H)
       }
+      // Bubbles and plain chips can be wider than the actor; keep them inside the frame.
+      const widen = (id: string, w: number) => {
+        const a = byId.get(id)
+        if (!a) return
+        minX = Math.min(minX, a.x - w / 2 - 6)
+        maxX = Math.max(maxX, a.x + w / 2 + 6)
+      }
+      for (const [id, b] of Object.entries(s.scene.bubbles ?? {})) widen(id, bubbleWidth(b))
+      for (const c of s.scene.chips ?? []) {
+        const text = c.encrypted ? c.morphFrom : c.text
+        if (text) widen(c.at, textWidth(text, 12) + 28)
+      }
       for (const f of s.scene.focus ?? []) {
         const a = byId.get(f.id)
         if (!a || !f.note) continue

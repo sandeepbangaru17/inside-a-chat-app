@@ -286,7 +286,15 @@ a.module-card:hover { transform: translateY(-2px); border-color: var(--green-500
   .scrim { display: block; position: fixed; inset: 0; z-index: 40; background: rgb(0 0 0 / 35%); opacity: 0; pointer-events: none; transition: opacity .2s; }
   .scrim.show { opacity: 1; pointer-events: auto; }
   .stage { padding: 18px 16px; }
-  .canvas { min-height: 300px; }
+  .canvas { flex: none; min-height: 0; aspect-ratio: 4 / 3; }
+  /* Back / Next stay in reach at the bottom of the screen. */
+  .lesson { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+  .panel-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(8px);
+    box-shadow: 0 -4px 16px rgb(0 0 0 / 6%);
+  }
   .panel-top, .panel-body, .panel-nav, .learn-list { padding-left: 16px; padding-right: 16px; }
   .home { padding-top: 32px; }
 }
