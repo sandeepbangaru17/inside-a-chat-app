@@ -54,7 +54,7 @@ export default function App() {
   let page
   switch (route.name) {
     case 'lesson':
-      page = <LessonView key={`${route.id}/${route.step}`} id={route.id} initialStep={route.step} onComplete={complete} />
+      page = <LessonView key={`${route.id}/${route.step}/${route.visit ?? 0}`} id={route.id} initialStep={route.step} onComplete={complete} />
       break
     case 'whatif':
       page = <WhatIf />

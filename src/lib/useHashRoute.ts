@@ -8,7 +8,8 @@ import { useEffect, useState } from 'react'
 export type Section = 'learn' | 'whatif' | 'practice' | 'cheatsheets' | 'sources'
 export type Route =
   | { name: 'home' }
-  | { name: 'lesson'; id: string; step: number }
+  /** `visit` counts navigations, so a link to the lesson you're on still jumps to its step. */
+  | { name: 'lesson'; id: string; step: number; visit?: number }
   | { name: 'whatif' }
   | { name: 'practice'; module?: string }
   | { name: 'cheatsheets' }
@@ -28,7 +29,13 @@ function parse(hash: string): Route {
 export function useHashRoute(): Route {
   const [route, setRoute] = useState(() => parse(window.location.hash))
   useEffect(() => {
-    const onChange = () => setRoute(parse(window.location.hash))
+    let visit = 0
+    const onChange = () => {
+      const r = parse(window.location.hash)
+      // Stepping through a lesson rewrites the address with replaceState (no hashchange),
+      // so a hashchange back to the same step number is still a real jump.
+      setRoute(r.name === 'lesson' ? { ...r, visit: ++visit } : r)
+    }
     window.addEventListener('hashchange', onChange)
     return () => window.removeEventListener('hashchange', onChange)
   }, [])
