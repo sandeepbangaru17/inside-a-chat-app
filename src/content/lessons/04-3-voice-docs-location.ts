@@ -104,7 +104,7 @@ export const voiceDocsLocation: Lesson = {
       title: 'Live location',
       badge: 'documented',
       body: [
-        'Live location keeps sharing as Alice moves, for 15 minutes, 1 hour or 8 hours, or until she stops it. It is end-to-end encrypted.',
+        'Live location keeps sharing as Alice moves, for a length of time she picks, or until she stops it. It is end-to-end encrypted.',
         'In our model, her phone sends a fresh encrypted position every so often while sharing is on.',
       ],
       keyIdea: 'Live location is a stream of small encrypted updates.',

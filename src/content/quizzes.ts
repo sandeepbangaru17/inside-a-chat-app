@@ -168,9 +168,9 @@ export const quizzes: Record<string, Question[]> = {
     },
     {
       q: 'Roughly how long do you have to “Delete for everyone”?',
-      options: ['15 minutes', 'About 2 days', '30 days', 'Forever'],
+      options: ['15 minutes', '2 days', '30 days', 'Forever'],
       answer: 1,
-      why: 'After about two days the option goes away. Check the cheatsheet date; limits can change.',
+      why: 'After two days the option goes away. Check the cheatsheet date; limits can change.',
       lesson: '5.2',
     },
     {
@@ -248,8 +248,8 @@ export const quizzes: Record<string, Question[]> = {
       lesson: '7.2',
     },
     {
-      q: 'What happens to linked devices if the phone isn’t used for a long time?',
-      options: ['Nothing', 'They are logged out after about 14 days', 'They become the primary phone', 'They lose encryption'],
+      q: 'What happens to linked devices that go unused for a long time?',
+      options: ['Nothing', 'They are logged out after 30 days of inactivity', 'They become the primary phone', 'They lose encryption'],
       answer: 1,
       why: 'Linked devices keep working while the phone is off, but not indefinitely.',
       lesson: '7.1',
@@ -278,10 +278,10 @@ export const quizzes: Record<string, Question[]> = {
       lesson: '8.1',
     },
     {
-      q: 'Why would a call use a relay server?',
-      options: ['To record it', 'When firewalls or NATs block a direct connection', 'To decrypt and compress it', 'Every call uses one'],
+      q: 'Why would a 1:1 call use a relay server?',
+      options: ['To record it', 'When firewalls block a direct path, or Protect IP address is on', 'To decrypt and compress it', 'Never'],
       answer: 1,
-      why: 'The relay just passes encrypted packets when a direct path isn’t possible.',
+      why: 'The relay just passes encrypted packets. Group calls are always relayed.',
       lesson: '8.1',
     },
     {
@@ -397,7 +397,7 @@ export const quizzes: Record<string, Question[]> = {
     },
     {
       q: 'What is two-step verification?',
-      options: ['A 6-digit PIN asked for when registering your number again', 'A second SMS code', 'A fingerprint lock', 'Email login'],
+      options: ['A PIN (now becoming a password) asked for when registering your number again', 'A second SMS code', 'A fingerprint lock', 'Email login'],
       answer: 0,
       why: 'Someone with your SMS code still can’t register your number without the PIN.',
       lesson: '11.3',

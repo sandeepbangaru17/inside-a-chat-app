@@ -185,7 +185,7 @@ export function simulate(s: Settings): Outcome {
   if (s.action === 'deleteMe' && canAct) story.push('Delete for me only changed Alice’s phone. Nothing was sent, so Bob’s copy is untouched.')
   if (s.action === 'deleteAll') {
     if (!canAct) story.push('Alice tried to delete it, but the message had already disappeared.')
-    else if (!revokeOk) story.push(`Too late for Delete for everyone: it’s only offered for about 2 days, and this is ${times[s.time].label} later.`)
+    else if (!revokeOk) story.push(`Too late for Delete for everyone: it’s only offered for 2 days, and this is ${times[s.time].label} later.`)
     else story.push(`Alice sent a revoke. ${delivered ? 'Bob’s phone replaced the message with a placeholder.' : 'It waits in the queue and will replace the message when Bob comes back.'}`)
   }
   if (backup?.state === 'readable' && (revokeOk || editOk || disappeared)) {

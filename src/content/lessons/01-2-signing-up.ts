@@ -155,7 +155,7 @@ export const signingUp: Lesson = {
       title: 'Two-step verification (optional)',
       badge: 'documented',
       body: [
-        'Alice can add a six-digit PIN. Anyone who later tries to register her number on a new phone must enter it too, so a stolen SMS code alone isn’t enough.',
+        'Alice can turn on two-step verification with a PIN (now being upgraded to a password). Anyone who later tries to register her number on a new phone must enter it too, so a stolen SMS code alone isn’t enough.',
         'How the PIN is checked on the servers isn’t public, so we just show it joining the account.',
       ],
       keyIdea: 'A second secret protects against SMS-code theft.',

@@ -142,7 +142,7 @@ export const linkingDevice: Lesson = {
       title: 'Unlinking',
       badge: 'documented',
       body: [
-        'Alice can log out a linked device from her phone at any time. Linked devices are also logged out automatically if she doesn’t use her phone for 14 days.',
+        'Alice can log out a linked device from her phone at any time. Linked devices are also logged out automatically after 30 days of inactivity.',
         'Once removed from the signed device list, contacts stop encrypting messages for it.',
       ],
       scene: {
@@ -168,7 +168,7 @@ export const linkingDevice: Lesson = {
           ['Sign', 'phone vouches for laptop'],
           ['History', 'E2E copy from phone'],
           ['After', 'laptop works alone'],
-          ['14 days phone idle', 'auto log-out'],
+          ['30 days inactive', 'auto log-out'],
         ],
       },
       keyIdea: 'A linked device is a peer, not a mirror.',

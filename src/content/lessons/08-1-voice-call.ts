@@ -105,7 +105,7 @@ export const voiceCall: Lesson = {
     },
     {
       title: 'Otherwise, through a relay',
-      badge: 'documented',
+      badge: 'reported',
       body: [
         'Firewalls and mobile networks often block direct connections. Then the audio goes through one of the service’s relay servers, which simply forwards packets between the two phones.',
       ],
@@ -162,7 +162,7 @@ export const voiceCall: Lesson = {
     },
     {
       title: 'Recap',
-      badge: 'documented',
+      badge: 'reported',
       body: ['Signalling goes through the chat servers as encrypted messages. Audio goes direct or through a relay, encrypted with keys only the two phones have.'],
       table: {
         head: ['Part', 'Route', 'Server sees'],

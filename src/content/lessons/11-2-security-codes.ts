@@ -24,7 +24,7 @@ export const securityCodes: Lesson = {
       title: 'Every chat has a security code',
       badge: 'documented',
       body: [
-        'Each 1:1 chat has a security code, shown as a QR code and a 60-digit number. It’s computed from Alice’s and Bob’s identity keys.',
+        'Each 1:1 chat has a security code, shown as a QR code and a 60-digit number. It’s computed from the identity keys of Alice’s and Bob’s devices.',
         'If both phones show the same code, each has the other’s real key.',
       ],
       keyIdea: 'Same code on both phones = the right keys.',

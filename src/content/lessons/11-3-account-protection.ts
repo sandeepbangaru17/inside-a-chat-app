@@ -43,7 +43,7 @@ export const accountProtection: Lesson = {
       title: 'Two-step verification PIN',
       badge: 'documented',
       body: [
-        'With two-step verification on, re-registering the number also needs Alice’s six-digit PIN. The SMS code alone is no longer enough.',
+        'With two-step verification on, re-registering the number also needs Alice’s PIN (which the app is upgrading to a password). The SMS code alone is no longer enough.',
         'The app asks Alice for her PIN now and then so she doesn’t forget it.',
       ],
       keyIdea: 'Something you have (the number) + something you know (the PIN).',
@@ -53,7 +53,7 @@ export const accountProtection: Lesson = {
         focus: [{ id: 'meta_db', note: 'PIN required' }],
         chips: [{ id: 'x', at: 'edge', text: 'code ✓ · PIN ✗', flow: 'danger', erased: true }],
         animate: [{ chip: 'x', path: ['thief', 'edge'] }],
-        metrics: { ATTACK: 'SIM swap', DEFENCE: '6-digit PIN', RESULT: 'blocked' },
+        metrics: { ATTACK: 'SIM swap', DEFENCE: 'PIN / password', RESULT: 'blocked' },
       },
     },
     {

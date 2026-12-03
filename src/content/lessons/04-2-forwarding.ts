@@ -101,7 +101,7 @@ export const forwarding: Lesson = {
       title: 'Forwarding limits',
       badge: 'documented',
       body: [
-        'A message can be forwarded to up to five chats at once. A “Forwarded many times” message can only be forwarded to one chat at a time.',
+        'A message can be forwarded to up to five chats at once. A “Forwarded many times” message can only be forwarded on to one more chat.',
         'These limits are enforced by the app and were added to slow the spread of viral misinformation.',
       ],
       keyIdea: 'Friction slows viral chains without reading the messages.',

@@ -20,16 +20,16 @@ export const numbersThatMatter: Lesson = {
   steps: [
     {
       title: 'The headline numbers',
-      badge: 'reported',
+      badge: 'documented',
       body: [
-        'The service is used by more than two billion people. It was reported in 2020 to handle over 100 billion messages a day.',
+        'The service says it is used by over three billion people, and that on a regular day it handles over 100 billion messages.',
         'Those are the only inputs we need. Everything after this is napkin math, the kind you’d do in a system-design interview.',
       ],
       table: {
         head: ['Input', 'Value', 'Source'],
         rows: [
-          ['Users', '> 2 billion', 'stated by the service'],
-          ['Messages / day', '> 100 billion', 'reported (2020)'],
+          ['Users', '> 3 billion', 'stated (2026)'],
+          ['Messages / day', '> 100 billion', 'stated (2025)'],
         ],
       },
       scene: {

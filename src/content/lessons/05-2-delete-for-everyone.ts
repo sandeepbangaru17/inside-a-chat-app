@@ -44,14 +44,14 @@ export const deleteForEveryone: Lesson = {
         links,
         bubbles: { alice: { text: TEXT, ticks: 'read' }, bob: { text: TEXT } },
         chips: [aCopy, bCopy],
-        metrics: { 'TIME LEFT': '≈ 2 days', 'REVOKES SENT': '0', 'REVOKES APPLIED': '0' },
+        metrics: { 'TIME LEFT': '2 days', 'REVOKES SENT': '0', 'REVOKES APPLIED': '0' },
       },
     },
     {
       title: 'There’s a time limit',
       badge: 'documented',
       body: [
-        'Delete for everyone is only offered for about two days after sending. After that, only Delete for me remains.',
+        'Delete for everyone is only offered for two days after sending. After that, only Delete for me remains.',
         'The limit has changed over the years: it started at a few minutes. Always check the current Help Center.',
       ],
       keyIdea: 'Delete for everyone has a deadline.',
@@ -61,7 +61,7 @@ export const deleteForEveryone: Lesson = {
         focus: [{ id: 'alice', note: 'Sent 5 min ago: still allowed' }],
         bubbles: { alice: { text: TEXT, ticks: 'read' }, bob: { text: TEXT } },
         chips: [aCopy, bCopy],
-        metrics: { 'TIME LEFT': '≈ 2 days', 'REVOKES SENT': '0', 'REVOKES APPLIED': '0' },
+        metrics: { 'TIME LEFT': '2 days', 'REVOKES SENT': '0', 'REVOKES APPLIED': '0' },
       },
     },
     {
@@ -76,7 +76,7 @@ export const deleteForEveryone: Lesson = {
         links,
         bubbles: { alice: { text: 'Delete for everyone?', muted: true }, bob: { text: TEXT } },
         chips: [aCopy, bCopy],
-        metrics: { 'TIME LEFT': '≈ 2 days', 'REVOKES SENT': '0', 'REVOKES APPLIED': '0' },
+        metrics: { 'TIME LEFT': '2 days', 'REVOKES SENT': '0', 'REVOKES APPLIED': '0' },
       },
     },
     {
@@ -92,7 +92,7 @@ export const deleteForEveryone: Lesson = {
         links,
         bubbles: { alice: { text: TEXT, ticks: 'read' }, bob: { text: TEXT } },
         chips: [aCopy, bCopy, { ...revoke('alice'), morphFrom: 'delete 7F3, please' }],
-        metrics: { 'TIME LEFT': '≈ 2 days', 'REVOKES SENT': '0', 'REVOKES APPLIED': '0' },
+        metrics: { 'TIME LEFT': '2 days', 'REVOKES SENT': '0', 'REVOKES APPLIED': '0' },
       },
     },
     {
@@ -108,7 +108,7 @@ export const deleteForEveryone: Lesson = {
         bubbles: { alice: { text: TEXT, ticks: 'read' }, bob: { text: TEXT } },
         chips: [aCopy, bCopy, revoke('edge')],
         animate: [{ chip: 'rv', path: ['alice', 'edge'] }],
-        metrics: { 'TIME LEFT': '≈ 2 days', 'REVOKES SENT': '1', 'REVOKES APPLIED': '0' },
+        metrics: { 'TIME LEFT': '2 days', 'REVOKES SENT': '1', 'REVOKES APPLIED': '0' },
       },
     },
     {
@@ -216,7 +216,7 @@ export const deleteForEveryone: Lesson = {
       title: 'Recap',
       badge: 'documented',
       body: [
-        'Delete for everyone sends an encrypted revoke within about two days of sending. Each recipient’s phone removes its own copy and shows a placeholder. Offline recipients get the revoke when they reconnect.',
+        'Delete for everyone sends an encrypted revoke within two days of sending. Each recipient’s phone removes its own copy and shows a placeholder. Offline recipients get the revoke when they reconnect.',
         'It can fail silently, and it can’t reach screenshots, forwards, quotes or backups.',
       ],
       keyIdea: 'Delete for everyone is a polite request each phone carries out.',

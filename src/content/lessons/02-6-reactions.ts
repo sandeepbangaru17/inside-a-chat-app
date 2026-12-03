@@ -74,7 +74,7 @@ export const reactions: Lesson = {
       badge: 'documented',
       body: [
         'Each message carries a forward counter inside the encryption. Once a message has been forwarded through a chain of five or more chats, it’s labelled “Forwarded many times”.',
-        'Such messages can only be forwarded to one chat at a time; normal messages to up to five. It’s a brake on viral misinformation that works without reading content.',
+        'Such messages can only be forwarded on to one more chat; normal messages to up to five at once. It’s a brake on viral misinformation that works without reading content.',
       ],
       keyIdea: 'Limits can work on a counter, without reading the message.',
       scene: {
@@ -106,7 +106,7 @@ export const reactions: Lesson = {
       title: 'Pin a message in the chat',
       badge: 'documented',
       body: [
-        'Pinning a message to the top of the chat is visible to everyone in it, so it is sent as a small control message with a duration: 24 hours, 7 days or 30 days.',
+        'Pinning a message to the top of the chat is visible to everyone in it, so it is sent as a small control message with a duration: 24 hours, 7 days or always. Up to four messages can be pinned.',
         'When the time runs out, each phone unpins it by itself.',
       ],
       scene: {
