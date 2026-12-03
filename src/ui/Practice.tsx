@@ -1,0 +1,130 @@
+import { useCallback, useEffect, useState } from 'react'
+import { quizzes } from '../content/quizzes'
+import { findLesson, modules } from '../content/curriculum'
+import { load, save } from '../lib/storage'
+import { lessonHref, practiceHref } from '../lib/useHashRoute'
+import { IconCheck } from './icons'
+
+const KEY = 'iaca.quiz.v1'
+type Scores = Record<string, number>
+
+/** Best score per module, persisted per browser. */
+function useScores() {
+  const [scores, setScores] = useState<Scores>(() => load<Scores>(KEY, {}))
+  const record = useCallback((id: string, score: number) => {
+    setScores((prev) => {
+      if ((prev[id] ?? -1) >= score) return prev
+      const next = { ...prev, [id]: score }
+      save(KEY, next)
+      return next
+    })
+  }, [])
+  return { scores, record }
+}
+
+export function Practice({ module }: { module?: string }) {
+  const { scores, record } = useScores()
+  const m = module ? modules.find((x) => x.id === module) : undefined
+  if (m && quizzes[m.id]) return <Quiz key={m.id} moduleId={m.id} title={m.title} onFinish={record} />
+
+  const taken = Object.keys(scores).length
+  return (
+    <main className="page practice">
+      <span className="eyebrow">Practice</span>
+      <h1 className="page-title">Check what stuck</h1>
+      <p className="lede">Five questions per module. Each answer explains why, and links back to the lesson.</p>
+      <p className="mono practice-meta">{taken} of {modules.length} quizzes taken</p>
+      <ul className="quiz-list">
+        {modules.map((mod) => {
+          const best = scores[mod.id]
+          const total = quizzes[mod.id]?.length ?? 0
+          return (
+            <li key={mod.id}>
+              <a className="quiz-row" href={practiceHref(mod.id)}>
+                <span className="module-num mono">{mod.id}</span>
+                <span className="quiz-row-title">{mod.title}</span>
+                <span className={`quiz-best mono ${best === total ? 'perfect' : ''}`}>
+                  {best === undefined ? `${total} questions` : (
+                    <>
+                      {best === total && <IconCheck width={13} height={13} />} best {best}/{total}
+                    </>
+                  )}
+                </span>
+              </a>
+            </li>
+          )
+        })}
+      </ul>
+    </main>
+  )
+}
+
+function Quiz({ moduleId, title, onFinish }: { moduleId: string; title: string; onFinish: (id: string, score: number) => void }) {
+  const questions = quizzes[moduleId]
+  const [picked, setPicked] = useState<(number | null)[]>(() => questions.map(() => null))
+  const answered = picked.filter((p) => p !== null).length
+  const score = picked.filter((p, i) => p === questions[i].answer).length
+  const finished = answered === questions.length
+
+  const choose = (qi: number, oi: number) =>
+    setPicked((prev) => (prev[qi] !== null ? prev : prev.map((p, i) => (i === qi ? oi : p))))
+
+  useEffect(() => {
+    if (finished) onFinish(moduleId, score)
+  }, [finished, moduleId, score, onFinish])
+
+  const idx = modules.findIndex((m) => m.id === moduleId)
+  const nextModule = modules[idx + 1]
+
+  return (
+    <main className="page practice">
+      <a className="crumb" href={practiceHref()}>← All quizzes</a>
+      <span className="eyebrow" style={{ display: 'block', marginTop: 14 }}>Module {moduleId} quiz</span>
+      <h1 className="page-title">{title}</h1>
+      <p className="mono practice-meta" aria-live="polite">{answered}/{questions.length} answered · {score} correct</p>
+
+      <ol className="quiz">
+        {questions.map((q, qi) => {
+          const p = picked[qi]
+          const lesson = findLesson(q.lesson)?.entry
+          return (
+            <li key={qi} className="quiz-q">
+              <p className="quiz-prompt">{q.q}</p>
+              <div className="quiz-options" role="group" aria-label={`Question ${qi + 1}`}>
+                {q.options.map((o, oi) => {
+                  const state = p === null ? '' : oi === q.answer ? 'correct' : oi === p ? 'wrong' : 'dim'
+                  return (
+                    <button key={oi} className={`quiz-opt ${state}`} disabled={p !== null} onClick={() => choose(qi, oi)}>
+                      <span className="quiz-letter mono">{String.fromCharCode(65 + oi)}</span>
+                      <span>{o}</span>
+                    </button>
+                  )
+                })}
+              </div>
+              {p !== null && (
+                <div className={`quiz-why ${p === q.answer ? 'ok' : 'no'}`}>
+                  <strong>{p === q.answer ? 'Correct.' : 'Not quite.'}</strong> {q.why}{' '}
+                  {lesson && <a href={lessonHref(q.lesson)}>Lesson {q.lesson}: {lesson.title}</a>}
+                </div>
+              )}
+            </li>
+          )
+        })}
+      </ol>
+
+      {finished && (
+        <section className="quiz-result">
+          <h2>{score}/{questions.length} {score === questions.length ? '— perfect' : ''}</h2>
+          <div className="page-actions">
+            <button className="btn" onClick={() => { setPicked(questions.map(() => null)); window.scrollTo(0, 0) }}>Try again</button>
+            {nextModule ? (
+              <a className="btn primary" href={practiceHref(nextModule.id)}>Next: {nextModule.title}</a>
+            ) : (
+              <a className="btn primary" href={practiceHref()}>All quizzes</a>
+            )}
+          </div>
+        </section>
+      )}
+    </main>
+  )
+}

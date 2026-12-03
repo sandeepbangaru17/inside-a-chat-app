@@ -6,6 +6,7 @@ import { Header, SectionTabs } from './ui/Header'
 import { Cheatsheets } from './ui/Cheatsheets'
 import { Home } from './ui/Home'
 import { LessonView } from './ui/LessonView'
+import { Practice } from './ui/Practice'
 import { Sidebar } from './ui/Sidebar'
 
 function Placeholder({ title }: { title: string }) {
@@ -26,7 +27,7 @@ export default function App() {
   const [, setSearchOpen] = useState(false)
 
   const currentId = route.name === 'lesson' ? route.id : undefined
-  const routeKey = route.name === 'lesson' ? route.id : route.name
+  const routeKey = route.name === 'lesson' ? route.id : route.name === 'practice' ? `practice/${route.module ?? ''}` : route.name
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -42,7 +43,7 @@ export default function App() {
       page = <Placeholder title="What if?" />
       break
     case 'practice':
-      page = <Placeholder title="Practice" />
+      page = <Practice module={route.module} />
       break
     case 'cheatsheets':
       page = <Cheatsheets />
