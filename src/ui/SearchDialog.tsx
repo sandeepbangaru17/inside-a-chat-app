@@ -12,11 +12,28 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
   const hits = useMemo(() => search(q), [q])
 
   useEffect(() => {
+    // Remember what had focus (e.g. the search button) and give it back on close.
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
     input.current?.focus()
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    return () => { document.body.style.overflow = prev }
+    return () => {
+      document.body.style.overflow = prev
+      // A result click changes the page; only restore focus if the opener is still on it.
+      if (opener && document.contains(opener)) opener.focus({ preventScroll: true })
+    }
   }, [])
+
+  // Keep Tab inside the dialog while it is open.
+  const trapTab = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== 'Tab') return
+    const items = [...e.currentTarget.querySelectorAll<HTMLElement>('input, button, [href]')]
+    if (!items.length) return
+    const first = items[0]
+    const last = items[items.length - 1]
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+  }
   useEffect(() => setActive(0), [q])
   useEffect(() => {
     list.current?.querySelector<HTMLElement>(`[data-i="${active}"]`)?.scrollIntoView({ block: 'nearest' })
@@ -28,6 +45,7 @@ export function SearchDialog({ onClose }: { onClose: () => void }) {
   }
 
   const onKey = (e: React.KeyboardEvent) => {
+    trapTab(e as React.KeyboardEvent<HTMLDivElement>)
     if (e.key === 'Escape') { e.preventDefault(); onClose() }
     else if (e.key === 'ArrowDown') { e.preventDefault(); setActive((a) => Math.min(a + 1, hits.length - 1)) }
     else if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => Math.max(a - 1, 0)) }
