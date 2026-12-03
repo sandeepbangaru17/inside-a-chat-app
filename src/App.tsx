@@ -1,32 +1,67 @@
 import { useEffect, useState } from 'react'
-import { useHashRoute } from './lib/useHashRoute'
+import { sectionOf, useHashRoute } from './lib/useHashRoute'
 import { useProgress } from './lib/useProgress'
 import { useTheme } from './lib/useTheme'
-import { Header } from './ui/Header'
+import { Header, SectionTabs } from './ui/Header'
 import { Home } from './ui/Home'
 import { LessonView } from './ui/LessonView'
 import { Sidebar } from './ui/Sidebar'
 
+function Placeholder({ title }: { title: string }) {
+  return (
+    <main className="page">
+      <h1 className="page-title">{title}</h1>
+      <p className="lede">Coming soon.</p>
+    </main>
+  )
+}
+
 export default function App() {
   const route = useHashRoute()
+  const section = sectionOf(route)
   const { theme, toggle } = useTheme()
   const { done, complete } = useProgress()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [, setSearchOpen] = useState(false)
 
   const currentId = route.name === 'lesson' ? route.id : undefined
+  const routeKey = route.name === 'lesson' ? route.id : route.name
 
   useEffect(() => {
     window.scrollTo(0, 0)
     setMenuOpen(false)
-  }, [currentId])
+  }, [routeKey])
+
+  let page
+  switch (route.name) {
+    case 'lesson':
+      page = <LessonView key={route.id} id={route.id} initialStep={route.step} onComplete={complete} />
+      break
+    case 'whatif':
+      page = <Placeholder title="What if?" />
+      break
+    case 'practice':
+      page = <Placeholder title="Practice" />
+      break
+    case 'cheatsheets':
+      page = <Placeholder title="Cheatsheets" />
+      break
+    default:
+      page = <Home done={done} />
+  }
 
   return (
     <div className="app">
-      <Header theme={theme} onToggleTheme={toggle} onMenu={() => setMenuOpen(true)} />
-      <div className="body">
-        <Sidebar currentId={currentId} done={done} open={menuOpen} onClose={() => setMenuOpen(false)} />
-        {route.name === 'lesson' ? <LessonView key={route.id} id={route.id} initialStep={route.step} onComplete={complete} /> : <Home done={done} />}
-      </div>
+      <Header section={section} theme={theme} onToggleTheme={toggle} onMenu={() => setMenuOpen(true)} onSearch={() => setSearchOpen(true)} />
+      <SectionTabs section={section} className="tabs-mobile" />
+      {section === 'learn' ? (
+        <div className="body">
+          <Sidebar currentId={currentId} done={done} open={menuOpen} onClose={() => setMenuOpen(false)} />
+          {page}
+        </div>
+      ) : (
+        <div className="body solo">{page}</div>
+      )}
     </div>
   )
 }

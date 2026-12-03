@@ -2,13 +2,25 @@ import { useEffect, useState } from 'react'
 
 /**
  * Hash routing so deep links survive a refresh on GitHub Pages.
- * Routes: "#/" (home), "#/lesson/1.1" and "#/lesson/1.1/4" (step 4).
+ * Routes: "#/" (home), "#/lesson/1.1", "#/lesson/1.1/4" (step 4),
+ * "#/whatif", "#/practice", "#/practice/05", "#/cheatsheets".
  */
-export type Route = { name: 'home' } | { name: 'lesson'; id: string; step: number }
+export type Section = 'learn' | 'whatif' | 'practice' | 'cheatsheets'
+export type Route =
+  | { name: 'home' }
+  | { name: 'lesson'; id: string; step: number }
+  | { name: 'whatif' }
+  | { name: 'practice'; module?: string }
+  | { name: 'cheatsheets' }
 
 function parse(hash: string): Route {
-  const m = hash.match(/^#\/lesson\/(\d+\.\d+)(?:\/(\d+))?/)
-  return m ? { name: 'lesson', id: m[1], step: m[2] ? Number(m[2]) - 1 : 0 } : { name: 'home' }
+  const lesson = hash.match(/^#\/lesson\/(\d+\.\d+)(?:\/(\d+))?/)
+  if (lesson) return { name: 'lesson', id: lesson[1], step: lesson[2] ? Number(lesson[2]) - 1 : 0 }
+  if (hash.startsWith('#/whatif')) return { name: 'whatif' }
+  const practice = hash.match(/^#\/practice(?:\/(\d{2}))?/)
+  if (practice) return { name: 'practice', module: practice[1] }
+  if (hash.startsWith('#/cheatsheets')) return { name: 'cheatsheets' }
+  return { name: 'home' }
 }
 
 export function useHashRoute(): Route {
@@ -21,4 +33,8 @@ export function useHashRoute(): Route {
   return route
 }
 
+export const sectionOf = (r: Route): Section =>
+  r.name === 'home' || r.name === 'lesson' ? 'learn' : r.name
+
 export const lessonHref = (id: string) => `#/lesson/${id}`
+export const practiceHref = (module?: string) => (module ? `#/practice/${module}` : '#/practice')

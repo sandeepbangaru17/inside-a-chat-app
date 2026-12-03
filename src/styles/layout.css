@@ -82,9 +82,17 @@
   color: var(--ink-3); text-decoration: none;
 }
 .tab.active { background: var(--green-100); color: var(--green-900); }
-.tab.soon { cursor: default; }
+.tab:hover { color: var(--ink); }
+.tab.active:hover { color: var(--green-900); }
 .header-actions { margin-left: auto; display: flex; gap: 4px; }
 .menu-btn { display: none; }
+.tabs-mobile { display: none; }
+.body.solo { grid-template-columns: minmax(0, 1fr); }
+
+/* ---------- Section pages (What if?, Practice, Cheatsheets) ---------- */
+.page { padding: 40px clamp(16px, 4vw, 56px) 56px; max-width: 1180px; width: 100%; margin: 0 auto; }
+.page-title { font-size: clamp(26px, 3.4vw, 34px); line-height: 1.15; margin: 10px 0 10px; letter-spacing: -.01em; }
+.page .lede { max-width: 720px; }
 
 /* ---------- Sidebar ---------- */
 .sidebar {
@@ -258,6 +266,15 @@ a.module-card:hover { transform: translateY(-2px); border-color: var(--green-500
   .body { grid-template-columns: minmax(0, 1fr); }
   .menu-btn, .close-btn { display: inline-grid; }
   .tabs { display: none; }
+  .tabs-mobile {
+    display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+    position: sticky; top: 56px; z-index: 25;
+    padding: 6px 12px; border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(8px);
+  }
+  .tabs-mobile .tab { white-space: nowrap; }
+  .page { padding-top: 24px; }
   .sidebar {
     position: fixed; top: 0; left: 0; z-index: 50;
     width: min(300px, 86vw); height: 100%;
