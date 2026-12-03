@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react'
-import { quizzes } from '../content/quizzes'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { quizzes, type Question } from '../content/quizzes'
 import { findLesson, modules } from '../content/curriculum'
 import { load, save } from '../lib/storage'
 import { lessonHref, practiceHref } from '../lib/useHashRoute'
@@ -59,8 +59,28 @@ export function Practice({ module }: { module?: string }) {
   )
 }
 
+/** Fisher-Yates shuffle into a new array. */
+function shuffle<T>(items: T[]): T[] {
+  const a = [...items]
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[a[i], a[j]] = [a[j], a[i]]
+  }
+  return a
+}
+
+/** New question order and option order for each attempt; the answer index follows its option. */
+function shuffled(questions: Question[]): Question[] {
+  return shuffle(questions).map((q) => {
+    const order = shuffle(q.options.map((_, i) => i))
+    return { ...q, options: order.map((i) => q.options[i]), answer: order.indexOf(q.answer) }
+  })
+}
+
 function Quiz({ moduleId, title, onFinish }: { moduleId: string; title: string; onFinish: (id: string, score: number) => void }) {
-  const questions = quizzes[moduleId]
+  const [attempt, setAttempt] = useState(0)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const questions = useMemo(() => shuffled(quizzes[moduleId]), [moduleId, attempt])
   const [picked, setPicked] = useState<(number | null)[]>(() => questions.map(() => null))
   const answered = picked.filter((p) => p !== null).length
   const score = picked.filter((p, i) => p === questions[i].answer).length
@@ -88,7 +108,7 @@ function Quiz({ moduleId, title, onFinish }: { moduleId: string; title: string; 
           const p = picked[qi]
           const lesson = findLesson(q.lesson)?.entry
           return (
-            <li key={qi} className="quiz-q">
+            <li key={`${attempt}-${qi}`} className="quiz-q">
               <p className="quiz-prompt">{q.q}</p>
               <div className="quiz-options" role="group" aria-label={`Question ${qi + 1}`}>
                 {q.options.map((o, oi) => {
@@ -116,7 +136,7 @@ function Quiz({ moduleId, title, onFinish }: { moduleId: string; title: string; 
         <section className="quiz-result">
           <h2>{score}/{questions.length} {score === questions.length ? '— perfect' : ''}</h2>
           <div className="page-actions">
-            <button className="btn" onClick={() => { setPicked(questions.map(() => null)); window.scrollTo(0, 0) }}>Try again</button>
+            <button className="btn" onClick={() => { setAttempt((n) => n + 1); setPicked(questions.map(() => null)); window.scrollTo(0, 0) }}>Try again</button>
             {nextModule ? (
               <a className="btn primary" href={practiceHref(nextModule.id)}>Next: {nextModule.title}</a>
             ) : (
