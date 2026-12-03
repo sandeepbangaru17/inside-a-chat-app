@@ -7,6 +7,7 @@ import { Cheatsheets } from './ui/Cheatsheets'
 import { Home } from './ui/Home'
 import { LessonView } from './ui/LessonView'
 import { Practice } from './ui/Practice'
+import { SearchDialog } from './ui/SearchDialog'
 import { Sidebar } from './ui/Sidebar'
 
 function Placeholder({ title }: { title: string }) {
@@ -24,7 +25,24 @@ export default function App() {
   const { theme, toggle } = useTheme()
   const { done, complete } = useProgress()
   const [menuOpen, setMenuOpen] = useState(false)
-  const [, setSearchOpen] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
+
+  // Ctrl/Cmd K anywhere, or "/" when not typing, opens search.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement
+      const typing = t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable
+      if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault()
+        setSearchOpen((o) => !o)
+      } else if (e.key === '/' && !typing) {
+        e.preventDefault()
+        setSearchOpen(true)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
 
   const currentId = route.name === 'lesson' ? route.id : undefined
   const routeKey = route.name === 'lesson' ? route.id : route.name === 'practice' ? `practice/${route.module ?? ''}` : route.name
@@ -64,6 +82,7 @@ export default function App() {
       ) : (
         <div className="body solo">{page}</div>
       )}
+      {searchOpen && <SearchDialog onClose={() => setSearchOpen(false)} />}
     </div>
   )
 }
