@@ -5,7 +5,7 @@ export const cheatsheets: Cheatsheet[] = [
   {
     id: 'status',
     title: 'Status icons',
-    intro: 'The icon next to each friend sums up the last thing that happened in that conversation.',
+    intro: 'The icon next to each friend sums up the last thing that happened. Snap’s guide confirms grey, replay and screenshot icons; the shapes and colours are as widely described.',
     table: {
       head: ['You see', 'Meaning'],
       rows: [
@@ -22,7 +22,7 @@ export const cheatsheets: Cheatsheet[] = [
       ],
     },
     lessons: ['2.2', '2.4'],
-    badge: 'documented',
+    badge: 'reported',
     verified: '2026-12-03',
   },
   {

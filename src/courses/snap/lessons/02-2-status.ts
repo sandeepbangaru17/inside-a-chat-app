@@ -96,7 +96,7 @@ export const status: Lesson = {
       badge: 'documented',
       body: [
         'Bob can replay a snap, but only right after viewing it: once he leaves the Chat screen, the chance is gone.',
-        'A replay sends another receipt, and Alice sees a replay icon. Subscribers to Snap’s paid plan get an extra replay.',
+        'A replay sends another receipt, and Alice sees a replay icon. Snap’s paid plan has its own Replay Again feature.',
       ],
       scene: {
         show: all,

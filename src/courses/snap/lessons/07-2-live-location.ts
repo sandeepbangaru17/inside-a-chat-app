@@ -85,7 +85,7 @@ export const liveLocation: Lesson = {
       badge: 'documented',
       body: [
         'For adults, the username appears on Snap Map posts by default; they can choose to post without it. People under 18 can’t post to the map with their username attached.',
-        'Even without a name, the post still says where and roughly when it was filmed.',
+        'Even without a name, the post is still pinned to where it was filmed.',
       ],
       table: {
         head: ['Who posts', 'Username shown'],

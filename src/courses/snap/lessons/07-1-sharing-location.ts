@@ -32,7 +32,7 @@ export const sharingLocation: Lesson = {
       badge: 'documented',
       body: [
         'Location sharing on Snap Map is off by default, for everyone. Alice turns it on, and gives the app location permission on her phone.',
-        'With the “Only while using” permission, the app updates her spot on the map only while she is using Snapchat.',
+        'With the “Only while using” permission, the app can only update her spot when she has Snapchat open.',
       ],
       keyIdea: 'Two switches: the app’s setting and the phone’s permission.',
       scene: {

@@ -78,16 +78,14 @@ export const downloadAndDelete: Lesson = {
       title: 'Deleting: first, deactivated',
       badge: 'documented',
       body: [
-        'When Alice deletes her account, it is first deactivated for 30 days. Friends can no longer contact her or see her.',
+        'When Alice deletes her account, Snap first deactivates it for 30 days. Nothing is erased yet.',
         'If she changes her mind, she just logs in again during those 30 days and the account comes back.',
       ],
       keyIdea: 'Thirty days to change your mind.',
       scene: {
         show: all,
         dim: ['export', 'outside'],
-        links: [...base!, { from: 'bob', to: 'snap', flow: 'danger', dashed: true }],
-        chips: [{ id: 'x', at: 'snap', text: 'chat to Alice', flow: 'danger', erased: true }],
-        animate: [{ chip: 'x', path: ['bob', 'snap'] }],
+        links: base,
         focus: [{ id: 'account', note: 'Deactivated' }],
         metrics: { ACCOUNT: 'deactivated', 'YOUR DATA': 'still stored', DAYS: '0–30' },
       },
@@ -96,7 +94,7 @@ export const downloadAndDelete: Lesson = {
       title: 'Then, deleted',
       badge: 'documented',
       body: [
-        'After the 30 days, Snap starts permanently deleting the account and its data, which takes up to another 30 days (180 in India).',
+        'If she doesn’t come back, Snap says the account is permanently deleted after 30 more days (180 in India).',
         'Snap also says some data from deleted accounts is kept for legal, security and business reasons. So deletion removes the account, not necessarily every record.',
       ],
       scene: {

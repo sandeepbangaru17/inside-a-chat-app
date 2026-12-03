@@ -30,7 +30,7 @@ export const signingUp: Lesson = {
       badge: 'documented',
       body: [
         'Alice picks a username and enters her birthday, plus a phone number or email address.',
-        'This is account information: Snap keeps it for as long as the account exists. The birthday matters later, because teens get stricter default settings.',
+        'This is account information: Snap keeps it for as long as it needs it to run the account. The birthday matters later, because teens get stricter default settings.',
       ],
       keyIdea: 'Your account is kept; your snaps are not.',
       scene: {
@@ -99,7 +99,7 @@ export const signingUp: Lesson = {
       title: 'Who can contact you',
       badge: 'documented',
       body: [
-        'By default, only friends can send you snaps and chats. Someone you haven’t added can send a friend request, but not a message.',
+        'Contact Me can be set to Friends, or to Friends and Contacts; Snap no longer offers Everyone to most accounts. Someone you haven’t added can send a friend request, but not a message.',
         'Settings can widen it to friends and phone contacts, but not to everyone. Teens get extra protections (lesson 9.1).',
       ],
       keyIdea: 'The default audience is your friends.',
@@ -131,7 +131,7 @@ export const signingUp: Lesson = {
       title: 'Recap',
       badge: 'model',
       body: [
-        'Signing up stores account details that stay as long as the account does. Adding a friend writes a line into the friend graph.',
+        'Signing up stores account details that Snap keeps while it runs the account. Adding a friend writes a line into the friend graph.',
         'That graph decides who can reach you, and the servers check it on every send.',
       ],
       keyIdea: 'Accounts and friendships are kept; messages are not.',

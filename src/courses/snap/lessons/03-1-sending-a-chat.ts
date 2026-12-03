@@ -89,7 +89,7 @@ export const sendingAChat: Lesson = {
       title: '7 days, or never',
       badge: 'documented',
       body: [
-        'Snap announced two longer settings in 2024: 7 days after viewing, and Never, which keeps the messages until someone deletes them.',
+        'Snap’s support page lists two longer settings: 7 days after viewing, and Never, which keeps the messages until someone deletes them. Never was added in 2024.',
         'Never turns the chat into an ordinary message history, kept on Snap’s servers. Deleting by default is a setting, not a law of nature.',
       ],
       table: {

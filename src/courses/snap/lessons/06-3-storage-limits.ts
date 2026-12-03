@@ -57,7 +57,7 @@ export const storageLimits: Lesson = {
       badge: 'documented',
       body: [
         'People already over 5 GB got 12 months of temporary storage to decide: pay for a plan, delete some Memories, or download them.',
-        'Snap’s help page says that from January 2027, Memories over a year old beyond your oldest 5 GB will be archived: still shown as thumbnails, but opening them needs a plan. Snap says it won’t delete them automatically for not upgrading.',
+        'Later, Memories over a year old beyond your oldest 5 GB may be archived: still shown as thumbnails, but opening them needs a plan. Snap says none will be archived before January 2027, that it will warn you in the app first, and that it won’t delete them for not upgrading.',
       ],
       keyIdea: 'Not deleted, but archived: pay, prune or export.',
       scene: {

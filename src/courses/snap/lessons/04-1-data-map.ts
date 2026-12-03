@@ -114,7 +114,7 @@ export const dataMap: Lesson = {
       title: 'Stories',
       badge: 'documented',
       body: [
-        'A Story is posted once and watched by many, so it is stored on the servers and copied to edge servers near viewers.',
+        'A Story is posted once and watched by many. It is stored on the servers, and Snap’s engineering blog says content partners bring media close to the people watching.',
         'Most Stories are set to expire after 24 hours, and the servers delete them when they do, unless the Story was saved: to Memories, to a Public Profile, or in a chat.',
       ],
       scene: {

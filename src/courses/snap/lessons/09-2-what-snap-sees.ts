@@ -41,7 +41,7 @@ export const whatSnapSees: Lesson = {
       title: 'Accounts and logs',
       badge: 'documented',
       body: [
-        'Some data exists for as long as the account does: username, email or phone number, display name, when the account was created.',
+        'Some data is kept while the account is open: username, email or phone number, display name, when the account was created.',
         'Snap also keeps logs: metadata about communications, such as who sent something to whom and when. Snap’s law-enforcement guide describes both.',
       ],
       keyIdea: 'Content disappears; the record that it happened can stay longer.',
@@ -61,7 +61,7 @@ export const whatSnapSees: Lesson = {
       title: 'Private snaps aren’t scanned for ads',
       badge: 'documented',
       body: [
-        'Snap says it doesn’t scan the content of your private snaps and chats with friends to personalise your experience, make recommendations or show you ads.',
+        'Snap says it doesn’t scan the content of your private snaps and chats with friends to personalise your experience, make recommendations or show you ads. The exceptions it names are some safety checks and features you turn on, like voice transcription.',
         'Other things can be used for that, like your activity and, as lesson 8.2 showed, conversations with My AI.',
       ],
       scene: {

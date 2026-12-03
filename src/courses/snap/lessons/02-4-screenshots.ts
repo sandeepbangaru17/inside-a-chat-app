@@ -90,7 +90,7 @@ export const screenshots: Lesson = {
       title: 'What the app can’t see',
       badge: 'documented',
       body: [
-        'Snap says it plainly: people can always screenshot or screen record, or photograph the screen with a second camera.',
+        'Snap says it plainly: people can always screenshot what they see, save it, or copy it outside the app. And nothing stops someone photographing the screen with a second camera.',
         'An app can only report what it can observe on its own phone. If Bob points another phone’s camera at his screen, his app has no way of knowing, so a copy can exist without Alice being told.',
       ],
       scene: {

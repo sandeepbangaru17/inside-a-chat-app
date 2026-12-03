@@ -55,7 +55,7 @@ export const storyAudience: Lesson = {
       title: 'Custom lists and Private Stories',
       badge: 'documented',
       body: [
-        'Alice can narrow the audience. With Custom she hides her Story from particular friends, here Carol.',
+        'Alice can narrow the audience. Her Story settings let her hide it from particular friends, here Carol.',
         'A Private Story goes further: Alice picks exactly who can see it, and only they can.',
       ],
       keyIdea: 'The audience is a list Alice controls.',
@@ -74,7 +74,7 @@ export const storyAudience: Lesson = {
       badge: 'documented',
       body: [
         'Posting to My Story · Public opens it to everyone, including people Alice doesn’t know. Public Stories can also appear on her Public Profile.',
-        'Snap notes that for public Stories it may keep some data about the snap for up to 30 days, even after the Story itself expires.',
+        'Public Stories can also show up in other places, like her Public Profile.',
       ],
       scene: {
         show: all,

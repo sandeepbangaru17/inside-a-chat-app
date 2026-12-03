@@ -81,7 +81,7 @@ export const streaks: Lesson = {
       badge: 'documented',
       body: [
         'The day ends and the streak breaks. For a limited time, a Restore button may appear next to the chat.',
-        'Snap’s support pages say the first restore is free and later ones cost money, with prices varying by country; subscribers to Snap’s paid plan get some restores included. These rules change, so check the app for the current terms.',
+        'Snap says only recently expired Streaks can be restored. It has offered a free restore, and extra ones may cost money. These rules change, so check the app for the current terms.',
       ],
       scene: {
         show: all,

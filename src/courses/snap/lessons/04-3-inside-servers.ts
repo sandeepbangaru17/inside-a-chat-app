@@ -61,7 +61,7 @@ export const insideServers: Lesson = {
       badge: 'reported',
       body: [
         'Snap moved to microservices: many smaller programs, each owning one job, like messaging or the friend graph, and each run by its own team.',
-        'A team can change and deploy its service without touching the others. The boxes in this course labelled “Snap servers” are really dozens of these.',
+        'A team can change and deploy its service without touching the others. The boxes in this course labelled “Snap servers” are really hundreds of these: Snap counted more than 300.',
       ],
       keyIdea: 'One job per service, one team per service.',
       scene: {

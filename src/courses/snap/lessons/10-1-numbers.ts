@@ -95,7 +95,7 @@ export const numbers: Lesson = {
       badge: 'reported',
       body: [
         'If every snap were kept, 5.5 PB a day would add up to about 2 exabytes a year. Because opened snaps are deleted, most of that space is reused within days.',
-        'What is kept still adds up: an AWS case study says Snap moved more than 2 exabytes of saved media to a cheaper archive storage class in 2022.',
+        'What is kept still adds up: an AWS case study says Snap moved more than 2 exabytes of stored data to a cheaper archive storage class in 2022.',
       ],
       keyIdea: 'Deleting by default keeps the store small.',
       scene: {

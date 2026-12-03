@@ -105,7 +105,7 @@ export const saving: Lesson = {
       badge: 'documented',
       body: [
         'Snaps can be saved in a chat too. Then the photo or video is kept along with it, in Snap’s media storage, instead of being deleted after viewing.',
-        'One rule protects the sender: you can always delete a message you sent, including a snap that someone saved in the chat. Lesson 3.3 shows how.',
+        'The sender still has a say: you can delete a message or snap you sent. Lesson 3.3 shows how.',
       ],
       keyIdea: 'Saving is the recipient’s choice; deleting is the sender’s.',
       scene: {

@@ -33,7 +33,7 @@ export const unsending: Lesson = {
       badge: 'documented',
       body: [
         'Alice sent Bob a message she regrets. She presses and holds it and chooses Delete.',
-        'Snap lets you delete any message you sent, even one Bob has already viewed or saved.',
+        'Snap lets you delete a message you sent, even one Bob has already viewed.',
       ],
       scene: {
         show: all,
@@ -99,7 +99,7 @@ export const unsending: Lesson = {
       title: 'Snaps can be unsent too',
       badge: 'documented',
       body: [
-        'The same works for snaps. Alice can delete a snap she sent once it shows as Delivered or Opened, including one Bob saved in the chat.',
+        'The same works for snaps. Alice can delete a snap she sent once it shows as Delivered or Opened.',
         'A snap Bob hasn’t opened yet then never reaches his screen. One he already opened is removed from the chat.',
       ],
       scene: {

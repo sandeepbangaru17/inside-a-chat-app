@@ -94,7 +94,7 @@ export const spotlight: Lesson = {
       badge: 'documented',
       body: [
         'No two people see the same Spotlight. For each viewer, a ranking system picks which videos to show next, based on what that person is likely to enjoy.',
-        'The videos it picks are then served from edge servers near the viewer, like Stories.',
+        'The videos it picks are then delivered like Stories, with content partners bringing them close to viewers.',
       ],
       scene: {
         show: all,
@@ -137,7 +137,7 @@ export const spotlight: Lesson = {
       badge: 'documented',
       body: [
         'Discover is the other public section: Stories and Shows from publishers, media companies and creators that Snap partners with.',
-        'Partner content is curated: Snap has said its curators review what gets promoted there.',
+        'Partner content is held to higher standards: Snap says publisher Stories and Shows face stricter safety rules.',
       ],
       scene: {
         show: all,
