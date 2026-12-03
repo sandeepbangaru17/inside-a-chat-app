@@ -59,11 +59,11 @@ Snap publishes much less than WhatsApp: there is **no public encryption whitepap
 | **Unopened** Snaps are deleted from servers after **31 days**. | 🟢 | Support: When does Snapchat delete Snaps and Chats | Checked 2026-12-03 (the draft said 30). |
 | **Group Chat** messages are deleted by default 24 hours after everyone has viewed them. No separate limit for *unopened* group Snaps is published. | 🟢 | Support: When are Group Chat messages deleted | Checked 2026-12-03: the course doesn't claim a group-specific unopened timer. |
 | **Saved** chats stay in the chat while saved. | 🟢 | Support | Checked 2026-12-03: may be removed over time if the two people stop being friends. Snaps saved in chat are stored on Snap's servers. |
-| Most **Stories** are set to expire after **24 hours**, then deleted from servers, unless saved (Public Profile, auto-save to Memories, or saved in chat by you or a friend). | 🟢 | Support; Privacy by Product | Checked 2026-12-03: public Stories may keep some data for up to 30 days. |
+| Most **Stories** are set to expire after **24 hours**, then deleted from servers, unless saved (Public Profile, auto-save to Memories, or saved in chat by you or a friend). | 🟢 | Support; Privacy by Product | Checked 2026-12-03 (S7): no official page gives a 30-day figure for public Stories, so the course doesn't state one. |
 | **Spotlight** posts are stored until you delete them. | 🟢 | Privacy by Product | |
 | **Memories** is Snap's cloud backup; Snap keeps it "as long as you need it" and erases deleted items as soon as possible. | 🟢 | Privacy Policy; Support | Checked 2026-12-03. |
 | **My Eyes Only** content is encrypted and "cannot be decrypted by Snap"; resetting a forgotten passcode deletes the contents. | 🟢 | Law Enforcement guide; Support | Checked 2026-12-03: Snap doesn't say how the passcode is used for the encryption. |
-| Memories storage: **5 GB free**; plans of 100 GB, 250 GB (Snapchat+) and 5 TB (Platinum); 12 months of temporary storage, then from January 2027 older Memories beyond 5 GB are archived (not deleted). | 🟢 | Newsroom, Sept 2025; Support | Checked 2026-12-03. Don't quote prices. |
+| Memories storage: **5 GB free**; plans of 100 GB, 250 GB (Snapchat+) and 5 TB (Platinum); 12 months of temporary storage, then older Memories beyond 5 GB may be archived (not deleted), none before January 2027 and with notice in the app. | 🟢 | Newsroom, Sept 2025; Support | Checked 2026-12-03. Don't quote prices. |
 | **Ghost Mode** hides you on the Map from friends; timers 3 h / 24 h / until turned off. Your location is still shared with Snap. Live Location friends still see you. | 🟢 | Support; Privacy by Product | Checked 2026-12-03: whether friends are notified isn't stated. With "Only while using", your spot expires after 24 hours. |
 | **My AI** content is stored until you delete it and used to improve Snap's products; replies use only the last 24 hours. | 🟢 | Privacy by Product | Checked 2026-12-03. |
 | **Contact Me** offers Friends, or Friends and Contacts; Everyone is no longer available except for creator and business accounts. | 🟢 | Support | Checked 2026-12-03. |
@@ -71,11 +71,9 @@ Snap publishes much less than WhatsApp: there is **no public encryption whitepap
 | Private snaps and chats aren't scanned to personalise recommendations or ads. No official page describes E2EE or TLS for snaps and chats. | 🟢 | Privacy by Product | Checked 2026-12-03: the course makes no encryption claim beyond My Eyes Only. |
 | **Delete account**: deactivated 30 days (log in to reactivate), then permanently deleted over up to 30 more days (180 in India); some data retained for legal, security and business needs. | 🟢 | Support | Checked 2026-12-03. |
 | **Scale**: DAU 495 M, MAU 977 M (Q3 2026); nearly 2 trillion snaps in 2025. | 🟢 | Investor Relations; Newsroom | Checked 2026-12-03. |
-| Deleting an account: **deactivated for 30 days**, then deleted; logging in again within 30 days restores it. | 🟢 *verify* | Support | Only third-party guides found so far. |
 | Snap's backend moved from a monolith on Google App Engine to microservices on Kubernetes across **Google Cloud and AWS**, connected by an **Envoy** service mesh. | 🟡 | Snap engineering blog | |
 | Snap uses managed databases across both clouds (DynamoDB; Spanner, Firestore, Bigtable). The mesh is configured with an internal tool called Switchboard. | 🟡 | Google Cloud blog; AWS case study; Snap engineering blog | Checked 2026-12-03. |
-| **End-to-end encryption scope** | ⚠️ *open question* | — | Snap's current pages don't describe it. 2019 reporting said Snaps (photos/videos) were E2E encrypted but text and group chats were not. The course must not claim more than Snap states: lesson 9.2 teaches "encrypted in transit" as documented, and E2EE only if verified. |
-| Scale: **483 million** daily active users, **956 million** monthly (Q1 2026). | 🟢 | Investor letter Q1 2026 | Update to the latest quarter before release. |
+| **End-to-end encryption scope** | ⚪ resolved | — | Snap's current pages don't describe E2EE or TLS for snaps and chats. The course states only what Snap says (My Eyes Only can't be decrypted by Snap) and makes no other encryption claim (lesson 9.2). |
 
 > Every time limit gets a "last verified" date on the Sources page, like the chat course.
 
@@ -478,7 +476,7 @@ Each phase: lessons + their quizzes and sources entries. Each design or feature 
 | S4 | Modules 06 and 07 (Memories, Snap Map) | 5 lessons |
 | S5 | Modules 08 to 10 (Lenses and AI, Privacy, Scale) | 7 lessons |
 | S6 | What if? playground, quizzes, cheatsheets, search | Done 2026-12-03 |
-| S7 | Fact re-check of every *verify* item against official Snap pages, badges, Sources page, last-verified dates | Release |
+| S7 | Fact re-check of every *verify* item against official Snap pages, badges, Sources page, last-verified dates | Done 2026-12-03: 68 checks, 14 corrected or unverified and fixed in the lessons |
 
 **Engine change needed first:** the shared pages (lesson view, practice, search, cheatsheets, sources) currently import the chat course's content directly. S1 turns each course folder into a self-contained package (curriculum, lessons, quizzes, cheatsheets, sources, what-if) that the shared pages load for the current course. This is the main technical step, and it makes the Instagram and Dropbox courses plug in the same way.
 

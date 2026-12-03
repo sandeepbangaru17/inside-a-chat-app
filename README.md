@@ -8,7 +8,7 @@ Interactive, step-through courses on how everyday apps work under the hood. Pick
 |---|---|---|---|
 | **Inside a Chat App** | WhatsApp | green | 12 modules, 43 lessons |
 | **Inside a Photo App** | Instagram | pink | coming soon |
-| **Inside a Disappearing-Photo App** | Snapchat | yellow | all 32 lessons, What if?, practice, cheatsheets; final fact check pending |
+| **Inside a Disappearing-Photo App** | Snapchat | yellow | complete: 32 lessons, What if?, practice, cheatsheets; facts checked 2026-12-03 |
 | **Inside a Cloud Drive** | Dropbox | blue | coming soon |
 
 ## What's inside a course
