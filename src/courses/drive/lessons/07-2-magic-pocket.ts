@@ -77,7 +77,7 @@ export const magicPocket: Lesson = {
       badge: 'reported',
       body: [
         'The 2016 post described Magic Pocket as a multi-zone system, with server clusters in the western, central and eastern United States.',
-        'Today the whitepaper says file blocks are stored in at least two separate geographic regions and replicated within each region, so losing one site doesn’t lose a file.',
+        'Today the whitepaper says file blocks are stored in at least two separate geographic regions and replicated within each region. For customers whose files are stored in its EU, Australian, Japanese or UK infrastructure, blocks are replicated within that region only.',
       ],
       scene: {
         show: all,
@@ -113,7 +113,7 @@ export const magicPocket: Lesson = {
       title: 'The hardware',
       badge: 'reported',
       body: [
-        'In 2025 Dropbox’s engineers described a storage fleet of tens of thousands of servers with millions of drives, and said over 99% of it uses shingled magnetic recording (SMR) drives.',
+        'In 2025 Dropbox’s engineers said they had grown to tens of thousands of servers with millions of drives, and that over 99% of their storage fleet uses shingled magnetic recording (SMR).',
         'SMR packs data more densely by overlapping tracks. It suits data that is written once and rarely rewritten, like blocks that never change.',
       ],
       scene: {

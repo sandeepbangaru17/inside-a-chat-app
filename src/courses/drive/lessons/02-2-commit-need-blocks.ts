@@ -59,8 +59,8 @@ export const commitNeedBlocks: Lesson = {
       title: 'Sending the blocks',
       badge: 'reported',
       body: [
-        'The laptop uploads the blocks it was asked for. Each one is stored under its hash, so the servers can check it arrived intact by hashing it again.',
-        'If the connection drops after the first block, that block is already safe. Next time, “need blocks” lists only the other two.',
+        'The laptop uploads the blocks it was asked for. Each one is stored under its hash, so in this model the servers can check it arrived intact by hashing it again.',
+        'In this model, if the connection drops after the first block, that block is already safe. Next time, “need blocks” lists only the other two.',
       ],
       keyIdea: 'An interrupted upload resumes from the blocks that are missing.',
       scene: {

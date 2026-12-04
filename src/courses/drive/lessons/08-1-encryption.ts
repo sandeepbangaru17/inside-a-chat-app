@@ -78,7 +78,7 @@ export const encryption: Lesson = {
       title: 'Who holds the keys',
       badge: 'documented',
       body: [
-        'Dropbox says that, by design, it manages file encryption keys on behalf of users, to remove complexity and enable advanced product features.',
+        'Dropbox says that, by design, it manages file encryption keys on behalf of users “to remove complexity, and enable advanced product features and strong cryptographic control.”',
         'It follows that Dropbox’s systems can decrypt what they store, which is what lets the servers do things like make a preview of a file.',
       ],
       keyIdea: 'Encrypted at rest, with keys the company holds.',
@@ -111,8 +111,8 @@ export const encryption: Lesson = {
       title: 'End-to-end encrypted team folders',
       badge: 'documented',
       body: [
-        'Dropbox’s Help Center says end-to-end encryption is available for team folders on Business Plus, Advanced and Enterprise (its features page lists Advanced). Only folder members have the key, not Dropbox.',
-        'It also says file content is always encrypted but metadata, such as file names, remains visible in plain text.',
+        'Dropbox’s Help Center says end-to-end encryption is available for team folders on Business Plus, Advanced and Enterprise (its features page lists Advanced). Only folder members have the key, not Dropbox, though admins can create recovery keys.',
+        'It also says file content is always encrypted but metadata, such as file names, remains visible in plain text. Files on a member’s own device aren’t encrypted.',
       ],
       keyIdea: 'End-to-end hides the contents, not the file names.',
       scene: {
@@ -124,7 +124,7 @@ export const encryption: Lesson = {
           { id: 'n', at: 'meta', text: 'name: budget.xlsx', flow: 'request' },
         ],
         animate: [[{ chip: 'e', path: ['laptop', 'api', 'blocks'] }, { chip: 'n', path: ['laptop', 'api', 'meta'] }]],
-        metrics: { 'IN TRANSIT': 'TLS', 'AT REST': 'encrypted on the device', 'KEYS HELD BY': 'folder members' },
+        metrics: { 'IN TRANSIT': 'TLS', 'AT REST': 'encrypted before upload', 'KEYS HELD BY': 'folder members' },
       },
     },
     {
@@ -135,8 +135,8 @@ export const encryption: Lesson = {
         head: ['', 'Ordinary folder', 'End-to-end team folder'],
         rows: [
           ['In transit', 'TLS', 'TLS'],
-          ['At rest', 'AES-256 blocks', 'encrypted on members’ devices'],
-          ['Keys', 'managed by Dropbox', 'folder members only'],
+          ['At rest', 'AES-256 blocks', 'encrypted on the device before upload'],
+          ['Keys', 'managed by Dropbox', 'folder members (admins may hold a recovery key)'],
           ['File names', 'readable by Dropbox', 'still readable (plain text)'],
         ],
       },

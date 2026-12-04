@@ -46,7 +46,7 @@ export const whatDropboxUses: Lesson = {
       title: 'What it collects',
       badge: 'documented',
       body: [
-        'The policy lists: account details; “Your Stuff”, meaning files and their metadata; contacts; how Alice uses the service; information about her devices, such as IP address and browser; cookies; and marketing information.',
+        'The policy lists: account information; “Your Stuff”, her files and information related to them; contacts; how Alice uses the service; information about her devices; cookies and similar technologies; recipient and viewer analytics; and marketing.',
       ],
       scene: {
         show: all,
@@ -81,7 +81,7 @@ export const whatDropboxUses: Lesson = {
       title: 'Where it is stored',
       badge: 'documented',
       body: [
-        'Dropbox says files are stored in data centres across the United States, with additional storage available in Australia, the European Union, Japan and the United Kingdom.',
+        'Dropbox says files are stored in data centres across the United States, with additional storage servers in Australia, the European Union, Japan and the United Kingdom for eligible team plans.',
         'Its whitepaper adds that file metadata is stored in the United States for everyone, and so are previews. A file’s contents can live in Europe while its name and folder live in the US.',
       ],
       keyIdea: 'Contents can move region; metadata stays in the US.',

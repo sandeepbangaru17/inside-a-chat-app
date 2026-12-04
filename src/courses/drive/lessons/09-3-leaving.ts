@@ -64,7 +64,7 @@ export const leaving: Lesson = {
       title: 'Servers and backups',
       badge: 'documented',
       body: [
-        'Once deletion starts, the policy says it can take longer for information to be removed from all servers and backups.',
+        'Once deletion starts, the policy says there might be some latency in deleting the information from Dropbox’s servers and back-up storage.',
         'In this course’s model: the metadata goes, and then the blocks it pointed to, as the systems that hold them catch up.',
       ],
       scene: {

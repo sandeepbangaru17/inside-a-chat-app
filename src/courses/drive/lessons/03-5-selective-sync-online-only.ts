@@ -96,7 +96,7 @@ export const selectiveSync: Lesson = {
       badge: 'model',
       body: [
         'Alice double-clicks trip.mp4. The app fetches its blocks and the video opens; with no connection, it can’t.',
-        'Files she marks as available offline do take up space, and Dropbox says so. On Macs using File Provider, macOS itself shows the placeholders and asks Dropbox for the file when it is opened.',
+        'Files she marks as available offline do take up space, and Dropbox says so. Dropbox says opening an online-only file downloads it to the computer.',
       ],
       scene: {
         show: all,

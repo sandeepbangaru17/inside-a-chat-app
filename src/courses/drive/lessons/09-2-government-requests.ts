@@ -3,7 +3,7 @@ import { at, cast } from './cast'
 
 const gov: ActorDef = { id: 'gov', kind: 'server', label: 'Government request', sub: 'legal process', glyph: 'shield', ...at(-2.8, 3.6) }
 const judge: ActorDef = { id: 'judge', kind: 'server', label: 'A judge', sub: 'signs off on content requests', glyph: 'user', ...at(-2.4, 0.2) }
-const report: ActorDef = { id: 'report', kind: 'database', label: 'Transparency report', sub: 'by half-year', glyph: 'file', ...at(-2.4, 6.8) }
+const report: ActorDef = { id: 'report', kind: 'database', label: 'Transparency report', sub: 'latest: 2025 H2', glyph: 'file', ...at(-2.4, 6.8) }
 const all = ['judge', 'meta', 'blocks', 'gov', 'api', 'keys', 'report', 'fkey']
 const fkey: ActorDef = { id: 'fkey', kind: 'keys', label: 'Folder key', sub: 'members’ devices only', ...at(2.6, 6.6) }
 
@@ -91,7 +91,7 @@ export const governmentRequests: Lesson = {
       title: 'Recap: counted in public',
       badge: 'documented',
       body: [
-        'Dropbox publishes transparency reports by half-year; the latest covers July to December 2025. They count the requests it receives.',
+        'Dropbox publishes transparency reports; the latest it lists covers the second half of 2025 (July to December). They count the requests it receives.',
         'The principles set the bar; the keys decide what is possible.',
       ],
       table: {
@@ -99,7 +99,7 @@ export const governmentRequests: Lesson = {
         rows: [
           ['Content requests', 'a judge should sign off first'],
           ['Backdoors', 'governments should never install them'],
-          ['Reporting', 'transparency reports by half-year'],
+          ['Reporting', 'transparency reports (latest: 2025 H2)'],
         ],
       },
       scene: {
@@ -107,7 +107,7 @@ export const governmentRequests: Lesson = {
         links: [{ from: 'gov', to: 'judge', flow: 'control', dashed: true }, { from: 'judge', to: 'api', flow: 'control', dashed: true }, { from: 'api', to: 'report', dashed: true }, { from: 'api', to: 'keys' }],
         chips: [{ id: 'n', at: 'report', text: 'July–Dec 2025', flow: 'control' }],
         animate: [{ chip: 'n', path: ['api', 'report'] }],
-        metrics: { REQUEST: 'judicial sign-off', CONTENT: 'readable unless E2EE', PUBLISHED: 'every half-year' },
+        metrics: { REQUEST: 'judicial sign-off', CONTENT: 'readable unless E2EE', PUBLISHED: 'latest: 2025 H2' },
       },
     },
   ],

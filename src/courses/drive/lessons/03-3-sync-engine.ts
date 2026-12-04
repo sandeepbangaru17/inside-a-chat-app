@@ -52,7 +52,7 @@ export const syncEngine: Lesson = {
       badge: 'reported',
       body: [
         'In 2020 Dropbox’s engineers wrote that they had rewritten the desktop app’s sync engine, codenamed Nucleus, and shipped it to all users.',
-        'They wrote it in Rust and called that “one of the best decisions we made”. At the time they described syncing hundreds of billions of files and exabytes of data.',
+        'They wrote it in Rust and called that “one of the best decisions we made”. At the time they wrote that Dropbox held hundreds of billions of files and exabytes of customer data.',
       ],
       scene: {
         show: all,

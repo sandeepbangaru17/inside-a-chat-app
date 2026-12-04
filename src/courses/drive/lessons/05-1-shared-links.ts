@@ -51,10 +51,10 @@ export const sharedLinks: Lesson = {
     },
     {
       title: 'Anyone with the link',
-      badge: 'model',
+      badge: 'documented',
       body: [
         'Carol taps the link. In this model the servers look up the token, check its settings, find the file’s blocks and show her the report.',
-        'They never ask who Carol is. Holding the link is the permission.',
+        'Dropbox says people without an account don’t need to create one or log in to open a view-only link and preview files. With access set to “Anyone with link”, holding the link is the permission. A link can also be limited to “Team members”.',
       ],
       keyIdea: 'A link is a key: whoever holds it gets in.',
       scene: {
@@ -90,7 +90,7 @@ export const sharedLinks: Lesson = {
       badge: 'documented',
       body: [
         'Some plans can narrow a link. Dropbox says passwords and expiration dates for shared links are available on Professional, Essentials, Standard, Advanced, Business, Business Plus and Enterprise.',
-        'Both are settings on the link’s record, checked each time someone opens it: a password Dave doesn’t know, or a date that has passed, and the link stops working for him.',
+        'Dropbox’s whitepaper says that before any file data is sent, an access control layer checks that the correct password was given. When an expiration date passes, Dropbox says the link is disabled and visitors see “This link is expired”.',
       ],
       scene: {
         show: all,
@@ -104,10 +104,10 @@ export const sharedLinks: Lesson = {
     },
     {
       title: 'Downloads leave Dropbox',
-      badge: 'model',
+      badge: 'documented',
       body: [
         'Before the password was added, Carol downloaded the report. That copy is now a file on her phone, outside Dropbox.',
-        'No setting on the link can reach it: the servers only control what happens when someone asks them for the file.',
+        'No setting on the link can reach it. Even disabling downloads, Dropbox says, only stops downloads through Dropbox, not saving content by other methods.',
       ],
       scene: {
         show: all,

@@ -47,10 +47,10 @@ export const removingPeople: Lesson = {
     },
     {
       title: 'His laptop stops syncing',
-      badge: 'model',
+      badge: 'documented',
       body: [
         'Bob’s laptop no longer receives Alice’s changes to the folder, and his changes no longer reach her.',
-        'What Dropbox does with the files already on his laptop isn’t something this course confirmed on Dropbox’s own pages, so it doesn’t claim either way.',
+        'Dropbox says a removed member loses access to the folder and all its files, and that Alice can choose whether to leave him a copy. A copy left behind no longer syncs with other accounts.',
       ],
       scene: {
         show: all,

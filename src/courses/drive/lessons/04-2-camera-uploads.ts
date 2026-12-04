@@ -37,7 +37,7 @@ export const cameraUploads: Lesson = {
       title: 'Turning it on',
       badge: 'documented',
       body: [
-        'Alice turns on camera uploads in the phone app. From then on, new photos she takes are copied into her Dropbox, into a folder Dropbox says is named Camera Uploads.',
+        'Alice turns on camera uploads in the phone app. Her photos are then uploaded into her Dropbox, into a folder Dropbox says is named Camera Uploads; it says you can’t change that folder.',
         'Now the photo exists in two places: on the phone, and in her Dropbox.',
       ],
       scene: {
@@ -89,7 +89,7 @@ export const cameraUploads: Lesson = {
       badge: 'documented',
       body: [
         'Photos and videos add up fast, and every upload counts against Alice’s storage like any other file. On Basic that is 2 GB.',
-        'Dropbox says that when an account is full, files stop syncing and you can’t upload new files, until there is space again. Camera uploads stop with them.',
+        'Dropbox says that when an account is full, file syncing stops and you can’t upload new files; syncing resumes once it is no longer full. Its help pages don’t mention camera uploads, but each photo is an upload too.',
       ],
       keyIdea: 'Automatic uploads still fill the same storage.',
       scene: {

@@ -51,7 +51,7 @@ export const sharedFolders: Lesson = {
       badge: 'reported',
       body: [
         'Dropbox’s engineers described in 2014 how its file tree is built from namespaces: each one is like the root of a folder tree, and each user owns a root namespace.',
-        'In this course’s model, a shared folder is its own namespace, attached inside both Alice’s and Bob’s trees. One set of files, listed in two places.',
+        'The same post says every shared folder is a namespace that can be mounted within one or many root namespaces. So the Trip folder sits inside both Alice’s and Bob’s trees: one set of files, listed in two places.',
       ],
       keyIdea: 'Shared means one folder in two trees, not two copies.',
       scene: {
@@ -67,7 +67,7 @@ export const sharedFolders: Lesson = {
       badge: 'model',
       body: [
         'Bob accepts. His laptop now sees the Trip folder in his Dropbox and downloads it like any of his own folders.',
-        'The servers didn’t copy anything: Bob’s laptop fetches the same blocks Alice uploaded.',
+        'In this model the servers didn’t copy anything: Bob’s laptop fetches the same blocks Alice uploaded. Dropbox says files in a shared folder count against each member’s personal storage space.',
       ],
       scene: {
         show: all,
@@ -99,9 +99,9 @@ export const sharedFolders: Lesson = {
     },
     {
       title: 'Who may do what',
-      badge: 'model',
+      badge: 'documented',
       body: [
-        'Alice could have invited Bob so he can only view, not change, the files. In this model that is one more field on his membership, and the servers check it on every change he tries to commit.',
+        'Alice could have made Bob a viewer. Dropbox says viewers can view, download, share and comment on files, but not add, edit or delete them; editors can add, edit, download, share or delete. In this model the role is a field on his membership, checked on every change he tries to commit.',
         'A refused change never reaches the shared folder.',
       ],
       scene: {

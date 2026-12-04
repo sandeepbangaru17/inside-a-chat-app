@@ -27,9 +27,9 @@ export const requestsTransfer: Lesson = {
   steps: [
     {
       title: 'Two more ways to move files',
-      badge: 'model',
+      badge: 'documented',
       body: [
-        'Dropbox also offers file requests, for collecting files from other people, and Transfer, for sending someone files. Their exact rules weren’t confirmed on Dropbox’s pages for this course, so this lesson teaches the design idea behind each.',
+        'Dropbox also offers file requests, to collect files from other people even if they don’t have a Dropbox account, and Transfer, to send files you don’t need to collaborate on. Dropbox says a transfer’s recipient doesn’t need an account either.',
         'Both are built from pieces you’ve already seen: links, metadata and blocks.',
       ],
       scene: {
@@ -43,7 +43,7 @@ export const requestsTransfer: Lesson = {
       title: 'An upload-only door',
       badge: 'model',
       body: [
-        'Alice needs everyone’s receipts. A request is a link that only works one way: it lets Carol put files into one of Alice’s folders, without seeing anything already in it.',
+        'Alice needs everyone’s receipts. A request is a link that only works one way: it lets Carol put files into one of Alice’s folders. Dropbox says that folder is private by default.',
         'In this model it is a link record with one permission, “add files here”, and no permission to list or read.',
       ],
       keyIdea: 'A request lets people put in, not look in.',
@@ -58,10 +58,10 @@ export const requestsTransfer: Lesson = {
     },
     {
       title: 'Where the uploads land',
-      badge: 'model',
+      badge: 'documented',
       body: [
         'Carol uploads a receipt. It arrives as a new file in Alice’s Receipts folder, and syncs to her laptop like any other file.',
-        'In this model the file is now Alice’s: it sits in her folder and uses her storage, and Carol can’t see it, or anyone else’s receipts, afterwards.',
+        'Dropbox says request uploads appear in a folder Alice chooses, take up space in her account, and land in a folder that is private by default. Once she closes the request, the link stops accepting uploads.',
       ],
       scene: {
         show: all,
@@ -80,7 +80,7 @@ export const requestsTransfer: Lesson = {
       badge: 'model',
       body: [
         'Now Alice sends Carol the final photos. A shared link points to the live file: if Alice edits it, Carol sees the edit. A transfer, in this model, sends a fixed copy: what Carol gets is what Alice sent, and later edits don’t change it.',
-        'Once Carol downloads it, that copy is outside Dropbox.',
+        'Dropbox says transfers expire: after 7 days on Basic, Plus and Family, and by default after 30 days on other plans. Once Carol downloads it, that copy is outside Dropbox.',
       ],
       keyIdea: 'A link points to the file; a transfer hands over a copy.',
       scene: {

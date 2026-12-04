@@ -89,7 +89,7 @@ export const theFolder: Lesson = {
       badge: 'documented',
       body: [
         'Where the folder sits depends on the computer. On newer Macs, Dropbox runs on Apple’s File Provider system, and Dropbox says the folder is moved to ~/Library/CloudStorage.',
-        'File Provider lets macOS itself show online-only files and download them when opened.',
+        'File Provider is an Apple system that Dropbox uses to fit into macOS. Dropbox says opening an online-only file downloads it to the computer.',
       ],
       scene: {
         show: all,

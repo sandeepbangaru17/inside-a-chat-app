@@ -136,10 +136,10 @@ export const quizzes: Record<string, Question[]> = {
       lesson: '4.2',
     },
     {
-      q: 'Alice’s Basic account is full. What happens to new camera uploads?',
-      options: ['Older files are deleted to make room straight away', 'They stop, because a full account stops syncing and uploading', 'They are compressed until they fit', 'They go to a free overflow area'],
+      q: 'Alice’s Basic account is full. What does Dropbox say happens?',
+      options: ['Older files are deleted to make room straight away', 'File syncing stops and she can’t upload new files until there is space', 'They are compressed until they fit', 'They go to a free overflow area'],
       answer: 1,
-      why: 'Dropbox says when an account is full, files stop syncing and you can’t upload new files until there is space again.',
+      why: 'Dropbox says when an account is full, file syncing stops and you can’t upload new files; syncing resumes once it is no longer full.',
       lesson: '4.2',
     },
     {
@@ -169,7 +169,7 @@ export const quizzes: Record<string, Question[]> = {
       q: 'Alice shares a folder with Bob. How many copies of its files do the servers keep?',
       options: ['One per member', 'One set, listed in both of their Dropbox trees', 'None; it is stored on Bob’s laptop', 'Two: one for viewers, one for editors'],
       answer: 1,
-      why: 'In the course’s model a shared folder is one namespace attached to both people’s trees. Bob’s laptop syncs the same blocks Alice uploaded.',
+      why: 'Dropbox’s engineers described every shared folder as a namespace that can be mounted within one or many users’ trees. Bob’s laptop syncs the same blocks Alice uploaded.',
       lesson: '5.2',
     },
     {

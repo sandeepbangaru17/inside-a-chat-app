@@ -79,7 +79,7 @@ export const rewind: Lesson = {
       title: 'How it works, in this model',
       badge: 'model',
       body: [
-        'For each file in the folder, the servers look up which version was current at 2 PM on Tuesday and make that version current again. Files created after that moment are removed; ones deleted since are brought back.',
+        'In this model, for each file the servers find which version was current at 2 PM on Tuesday and make it current again. Dropbox says Rewind undoes file edits, renames, additions and deletions, but not permanently deleted files.',
         'It is the single-file restore from lesson 6.1, done for every file at once. Then every device syncs the result.',
       ],
       scene: {
