@@ -3,7 +3,7 @@
 > A step-through, animated course on how Snapchat works under the hood: where a snap goes, who keeps a copy, what "opened", "saved" and "deleted" really mean, and how one app serves hundreds of millions of people a day.
 > Same engine and layout as the chat course, re-themed in **yellow**. Lives at `#/snap`, content in `src/courses/snap/`.
 
-Status: **plan for review**. Nothing here is built yet. Facts marked *verify* are re-checked against official sources before release (final phase), as we did for the chat course.
+Status: **built and live** (phases S1–S7 done, 2026-12-03). All 32 lessons, the What if? playground, practice, cheatsheets and search are on the site. Every *verify* item was re-checked against Snap's own pages in S7; the results are on the course's Sources page. The lesson outlines below are the original plan; where a check changed a fact, the lesson text and the key-facts table are the reference.
 
 ---
 
@@ -133,7 +133,7 @@ Most actors reuse the existing engine drawings. New ones are marked **new**.
 2. Verification code. ⚪
 3. The friend graph: adding someone is a request; both sides are friends once accepted. 🟢
 4. Ways to add: username, Snapcode/QR, contacts, Quick Add suggestions. 🟢
-5. Who can contact you: friends only by default (stricter for teens). 🟢 *verify*
+5. Who can contact you: Friends, or Friends and Contacts; Everyone no longer offered to most accounts (stricter for teens). 🟢 checked
 6. The graph is checked on every send. ⚪
 7. Recap.
 
@@ -160,10 +160,10 @@ Most actors reuse the existing engine drawings. New ones are marked **new**.
 10. Recap. Metric chips: *server copies*, *status*, *timer*.
 
 #### 2.2 Sent, Delivered, Opened, Replayed (7 steps)
-1. Status icons: filled arrow = sent, outline = opened. 🟢 *verify*
-2. Colours: red = snap without sound, purple = snap with sound, blue = chat. 🟢 *verify*
+1. Status icons: filled arrow = sent, outline = opened. 🟡 checked: Snap's guide confirms grey, replay and screenshot icons; shapes are widely described
+2. Colours: red = snap without sound, purple = snap with sound, blue = chat. 🟡 checked: widely described, not on Snap's guide
 3. Delivered vs Opened: two receipts travelling back. ⚪
-4. Replay: you can replay a snap (limits *verify*); the sender is told. 🟢
+4. Replay: only before leaving the Chat screen; the sender is told; the paid plan has Replay Again. 🟢 checked
 5. Receipts are tiny control messages. ⚪
 6. Group snaps: a status per person. 🟢
 7. Recap → links to the status-icon cheatsheet.
@@ -188,8 +188,8 @@ Most actors reuse the existing engine drawings. New ones are marked **new**.
 #### 2.5 Streaks (5 steps)
 1. A streak counts days in a row you and a friend both sent snaps. 🟢
 2. The counter lives on Snap's servers, not on either phone. ⚪
-3. The hourglass warning before it ends. 🟢 *verify*
-4. Restoring a lost streak. 🟢 *verify* (rules change)
+3. The hourglass warning before it ends. 🟢 checked
+4. Restoring a lost streak: only recently expired ones; no price rules quoted. 🟢 checked (rules change)
 5. Recap: why a "counter on the server" design.
 
 ### Module 03 — Chat
@@ -200,21 +200,21 @@ Most actors reuse the existing engine drawings. New ones are marked **new**.
 3. Delete setting **after viewing**: gone when you leave the chat. 🟢
 4. **24 hours after viewing**. 🟢
 5. **7 days after viewing** (2024). 🟢
-6. Changing the setting: anyone in the chat can change it, and the change is announced. 🟢 *verify*
+6. Changing the setting: anyone in the chat can change it, and the change is announced. 🟢 checked
 7. Recap: one chat, four timers.
 
 #### 3.2 Saving in Chat (6 steps)
 1. Bob long-presses a message → **Save in Chat**.
-2. A save is a control message; both people see the message turn saved. 🟢 *verify*
+2. A save is a control message; everyone in the chat sees the grey background. 🟢 checked
 3. A saved message ignores the delete timer. 🟢
-4. Unsave: you can unsave your own saves. 🟢 *verify* who can unsave what
+4. Unsave: you can unsave your own saves. 🟢
 5. Saving a snap into chat keeps the media too. 🟢
 6. Recap.
 
 #### 3.3 Unsending (Delete for everyone) (6 steps)
 1. Alice deletes a chat she sent.
 2. A delete request travels like a message. ⚪
-3. Bob's app removes it and shows that something was deleted. 🟢 *verify* wording
+3. Bob's app removes it and shows that something was deleted. 🟢 checked
 4. If Bob already read it, saved it or took a screenshot: copies outside the timer. ⚪
 5. Server copy removed. ⚪
 6. Recap: compare with WhatsApp's Delete for everyone (link to chat course 5.2).
@@ -223,7 +223,7 @@ Most actors reuse the existing engine drawings. New ones are marked **new**.
 1. A group of you plus up to 200 friends. 🟢
 2. One send, a copy for each member (fan-out). ⚪
 3. Opened status per member.
-4. Delete timer starts once **everyone** has viewed. 🟢 *verify*
+4. Delete timer starts once **everyone** has viewed. 🟢 checked
 5. Who saved what: saves are visible to everyone in the group. 🟢
 6. Leaving a group clears what you sent there, even saved items. 🟢
 7. Recap.
@@ -231,7 +231,7 @@ Most actors reuse the existing engine drawings. New ones are marked **new**.
 #### 3.5 Voice and Video Calls (6 steps)
 1. Call request through Snap servers (signalling). ⚪
 2. Media flows phone to phone, or via a relay when networks block it. ⚪
-3. Calls aren't recorded or stored by default. 🟢 *verify*
+3. Calls aren't recorded or stored by default. ⚪ Model in the lesson: Snap publishes nothing on call storage
 4. Group calls: one stream up, a relay sends it to everyone. ⚪
 5. Bad network: lower quality instead of dropping. ⚪
 6. Recap (links to the chat course's calls module).
