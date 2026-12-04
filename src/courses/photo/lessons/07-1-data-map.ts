@@ -102,7 +102,7 @@ export const dataMap: Lesson = {
       title: 'Messages',
       badge: 'documented',
       body: [
-        'Chats live in Direct’s history so every device can load them. Messages stay until they’re unsent or the chat is deleted; vanish mode and disappearing messages remove them sooner.',
+        'Chats live in Direct’s history so every device can load them. Messages stay until they’re unsent (deleting a chat only removes it from your own inbox); vanish mode and disappearing messages remove them sooner.',
         'Instagram chats are no longer end-to-end encrypted as of 8 May 2026, so this history is readable by Instagram’s systems (lesson 6.5).',
       ],
       keyIdea: 'Messages are server data too.',
@@ -111,7 +111,7 @@ export const dataMap: Lesson = {
         dim: only('direct'),
         links: [{ from: 'ig', to: 'direct' }],
         focus: [{ id: 'direct', note: 'Readable chat history' }],
-        metrics: { DATA: 'messages', WHERE: 'Direct', 'HOW LONG': 'until unsent or deleted' },
+        metrics: { DATA: 'messages', WHERE: 'Direct', 'HOW LONG': 'until unsent' },
       },
     },
     {
@@ -154,7 +154,7 @@ export const dataMap: Lesson = {
         rows: [
           ['Post or Reel', 'followers, or anyone if public', 'until you delete it, then 30 days'],
           ['Story', 'followers, Close Friends or fewer', '24 h, then your archive'],
-          ['Message', 'the chat, and Instagram’s systems', 'until unsent or deleted'],
+          ['Message', 'the chat, and Instagram’s systems', 'until unsent'],
           ['Likes, comments, views', 'some public, some private', 'used for ranking'],
         ],
       },

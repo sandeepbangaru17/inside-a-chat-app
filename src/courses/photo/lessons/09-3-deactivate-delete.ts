@@ -34,7 +34,7 @@ export const deactivateDelete: Lesson = {
       title: 'Deactivating: a pause',
       badge: 'documented',
       body: [
-        'Alice wants a break. Instagram lets her temporarily deactivate her account: her profile, photos, comments and likes are hidden until she logs back in.',
+        'Alice wants a break. Instagram lets her temporarily deactivate her profile: her photos, comments and likes are hidden until she logs back in.',
         'Nothing is erased. It is a flag on her account, checked like “private” is.',
       ],
       scene: {

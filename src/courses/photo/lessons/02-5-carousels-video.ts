@@ -40,7 +40,7 @@ export const carouselsVideo: Lesson = {
       badge: 'documented',
       body: [
         'Instagram says one post can hold up to 20 photos and videos, which people swipe through.',
-        'Each item is uploaded and processed like a single photo: its own sizes, its own files in the media store.',
+        'In this model, each item is uploaded and processed like a single photo: its own sizes, its own files in the media store.',
       ],
       scene: {
         show: all,

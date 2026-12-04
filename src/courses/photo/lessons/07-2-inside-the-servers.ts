@@ -142,7 +142,7 @@ export const insideTheServers: Lesson = {
       title: 'Moving into Meta’s data centres',
       badge: 'reported',
       body: [
-        'Instagram started on a public cloud. Its engineers described moving the whole service into Facebook’s own data centres in 2013–14, while it kept running.',
+        'Instagram started on a public cloud. Its engineers described moving its back end into Facebook’s own data centres, starting in April 2013, with the goal of keeping the site fully available throughout.',
         'Since then it has shared Meta’s infrastructure. Meta’s newer engineering posts describe that infrastructure as a whole rather than Instagram on its own.',
       ],
       scene: {

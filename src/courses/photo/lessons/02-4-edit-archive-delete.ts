@@ -86,7 +86,7 @@ export const editArchiveDelete: Lesson = {
       title: 'Restoring',
       badge: 'documented',
       body: [
-        'Within those 30 days Alice can restore the post. Instagram asks her to confirm it’s her, for example with a code, so that someone who gets into her account can’t quietly undo or finish her deletions.',
+        'Within those 30 days Alice can restore the post. When it launched Recently Deleted in 2021, Instagram said it would first ask her to verify she is the rightful account holder, so that someone who gets into her account can’t quietly undo or finish her deletions.',
         'The restored post returns to her profile.',
       ],
       scene: {

@@ -65,7 +65,7 @@ export const followingFavorites: Lesson = {
       badge: 'documented',
       body: [
         'Bob marks a few close friends as Favorites. Instagram says new posts from Favorites appear higher in his Feed.',
-        'The list is stored with Bob’s other social-graph data. Ranking reads it as one more signal, a strong one.',
+        'In this model, the list is stored with Bob’s other social-graph data, and ranking reads it as one more signal, a strong one.',
       ],
       scene: {
         show: all,

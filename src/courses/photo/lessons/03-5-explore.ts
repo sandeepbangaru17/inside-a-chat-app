@@ -32,7 +32,7 @@ export const explore: Lesson = {
       title: 'Posts from strangers',
       badge: 'documented',
       body: [
-        'Instagram describes Explore as photos and videos it goes out and finds for Bob from accounts he doesn’t yet follow. Suggested posts in his feed work the same way.',
+        'Instagram describes Explore as photos and videos it goes out and finds for Bob from accounts he doesn’t yet follow. Suggested posts in his feed also come from accounts he doesn’t follow.',
         'Unlike the feed, there is no follow list to start from. The pool is every eligible public post.',
       ],
       keyIdea: 'No follow list, so the pool is enormous.',

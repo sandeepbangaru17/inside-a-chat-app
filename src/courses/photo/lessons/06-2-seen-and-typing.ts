@@ -104,8 +104,8 @@ export const seenAndTyping: Lesson = {
       table: {
         head: ['Signal', 'Kept?', 'Turn it off'],
         rows: [
-          ['Typing', 'no, sent and forgotten', '—'],
-          ['Seen', 'yes, with the chat', 'for all chats or one'],
+          ['Typing', 'not kept, in this model', '—'],
+          ['Seen', 'with the chat, in this model', 'for all chats or one'],
           ['Active now', 'shared with follows and chats', 'yes, and you lose others’'],
         ],
       },

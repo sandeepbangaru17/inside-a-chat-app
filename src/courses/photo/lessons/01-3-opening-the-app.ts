@@ -74,7 +74,7 @@ export const openingTheApp: Lesson = {
       title: 'Putting them in order',
       badge: 'documented',
       body: [
-        'Instagram says each part of the app, Feed, Stories, Explore and Reels, has its own ranking, using thousands of signals about Bob’s activity, each post and its author.',
+        'Instagram says each part of the app, such as Feed, Stories, Explore and Reels, uses its own ranking. For Feed it names thousands of signals about Bob’s activity, each post and its author.',
         'The result is an ordered list: what Bob is most likely to care about goes first. Lesson 3.2 opens up that ranking.',
       ],
       keyIdea: 'Gather, then rank.',

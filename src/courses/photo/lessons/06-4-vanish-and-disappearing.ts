@@ -17,7 +17,7 @@ export const vanishAndDisappearing: Lesson = {
   metrics: ['MODE', 'DISAPPEARS', 'SCREENSHOT'],
   youWillLearn: [
     'What makes vanish-mode messages disappear',
-    'What Instagram blocks or reports for disappearing messages',
+    'What Instagram does when someone screenshots a disappearing message',
     'What no app setting can stop',
   ],
   actors: [
@@ -96,20 +96,20 @@ export const vanishAndDisappearing: Lesson = {
       },
     },
     {
-      title: 'Disappearing messages: stricter in the app',
+      title: 'Disappearing messages: notified, not blocked',
       badge: 'documented',
       body: [
-        'For disappearing messages, Instagram says you can’t copy, save or forward them, and screenshots of disappearing photos and videos are blocked.',
-        'Blocking is stronger than notifying, but it only covers what the app controls. Bob could still photograph his screen with another camera.',
+        'For disappearing messages, Instagram says you get a notification if it detects a screenshot, and you can only forward or save disappearing messages you sent.',
+        'Instagram also says someone can photograph a disappearing message with another camera or device before it disappears.',
       ],
-      keyIdea: 'An app can block its own screenshot, not someone else’s camera.',
+      keyIdea: 'A notice tells you it happened; it can’t undo the copy.',
       scene: {
         show: all,
         dim: ['direct'],
         links: [...chat!, { from: 'bob', to: 'outside', flow: 'danger', dashed: true }],
-        chips: [{ id: 'b', at: 'bob', text: 'screenshot blocked', flow: 'danger', erased: true }],
+        chips: [{ id: 'b', at: 'bob', text: 'screenshot, Alice notified', flow: 'danger' }],
         focus: [{ id: 'outside', note: 'A second camera still works' }],
-        metrics: { MODE: 'disappearing', DISAPPEARS: 'on its timer', SCREENSHOT: 'blocked (photos, videos)' },
+        metrics: { MODE: 'disappearing', DISAPPEARS: 'on its timer', SCREENSHOT: 'notified, if detected' },
       },
     },
     {
@@ -120,15 +120,15 @@ export const vanishAndDisappearing: Lesson = {
         head: ['', 'Vanish mode', 'Disappearing messages'],
         rows: [
           ['Disappears', 'when someone leaves or turns it off', 'on its own timing'],
-          ['Screenshots', 'sender notified, if detected', 'blocked for photos and videos'],
-          ['Copy, save, forward', '—', 'not allowed'],
+          ['Screenshots', 'sender notified, if detected', 'sender notified, if detected'],
+          ['Copy, save, forward', 'not allowed', 'only ones you sent'],
           ['Another camera', 'can’t be stopped', 'can’t be stopped'],
         ],
       },
       scene: {
         show: all,
         links: [...chat!, { from: 'bob', to: 'outside', flow: 'danger', dashed: true }],
-        metrics: { MODE: 'vanish or disappearing', DISAPPEARS: 'by rule', SCREENSHOT: 'notified or blocked' },
+        metrics: { MODE: 'vanish or disappearing', DISAPPEARS: 'by rule', SCREENSHOT: 'notified, if detected' },
       },
     },
   ],
