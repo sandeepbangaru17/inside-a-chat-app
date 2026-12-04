@@ -52,9 +52,9 @@ export const viewOnce: Lesson = {
       badge: 'documented',
       body: [
         'Bob taps it. His phone downloads and decrypts the photo and shows it. He can’t forward, save, star or share it, and screenshots are blocked on supported devices.',
-        'When he closes it, the media is removed from his phone.',
+        'When he closes it, the media disappears from the chat.',
       ],
-      keyIdea: 'Viewed once, then gone from the recipient’s device.',
+      keyIdea: 'Viewed once, then gone from the chat.',
       scene: {
         show: base,
         links,

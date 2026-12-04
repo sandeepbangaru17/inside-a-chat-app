@@ -187,18 +187,18 @@ export function simulate(s: Settings): Outcome {
 
   if (s.action === 'edit') {
     if (!canAct) story.push('Alice tried to edit, but the message had already disappeared.')
-    else if (s.msg !== 'text') story.push('This playground only edits text messages. In the app you can edit a photo’s caption, not the photo.')
+    else if (s.msg !== 'text') story.push('This playground only edits text messages. The Help Center says photos, videos and other media can’t be edited.')
     else if (!editOk) story.push(`Too late to edit: editing is only possible for 15 minutes, and this is ${times[s.time].label} later.`)
     else story.push(`Alice edited the text. The edit travels as its own encrypted message${delivered ? ' and Bob’s phone swaps the text' : ' and waits in the queue behind the original'}.`)
   }
-  if (s.action === 'deleteMe' && canAct) story.push(`Delete for me only changed Alice’s phone. Nothing was sent, so ${group ? 'the members’ copies are' : 'Bob’s copy is'} untouched.`)
+  if (s.action === 'deleteMe' && canAct) story.push(`Delete for me only changed Alice’s phone. Nothing went to anyone else, so ${group ? 'the members’ copies are' : 'Bob’s copy is'} untouched.`)
   if (s.action === 'deleteAll') {
     if (!canAct) story.push('Alice tried to delete it, but the message had already disappeared.')
     else if (!revokeOk) story.push(`Too late for Delete for everyone: it’s only offered for 2 days, and this is ${times[s.time].label} later.`)
     else story.push(`Alice sent a revoke. ${group ? 'Carol’s phone replaced the message with a placeholder' + (delivered ? ', and so did Bob’s.' : '; Bob’s revoke waits in the queue.') : delivered ? 'Bob’s phone replaced the message with a placeholder.' : 'It waits in the queue and will replace the message when Bob comes back.'}`)
   }
   if (backup?.state === 'readable' && (revokeOk || editOk || disappeared)) {
-    story.push('Bob’s backup was made earlier, so it still holds the original. Deletes and edits don’t reach backups.')
+    story.push('Bob’s backup was made earlier, so it still holds the original. Deletes and edits don’t reach backups, though disappearing messages are removed if a backup is restored.')
   }
 
   const places = [alice, queue, ...(blob ? [blob] : []), bob, ...(laptop ? [laptop] : []), ...(carol ? [carol] : []), ...(backup ? [backup] : [])]

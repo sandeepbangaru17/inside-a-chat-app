@@ -10,7 +10,7 @@ const all = ['backup', 'alice', 'alice_db', 'vault']
 export const chatBackup: Lesson = {
   id: '10.1',
   title: 'Chat Backup',
-  summary: 'Backups go to your own Google Drive or iCloud. Turn on end-to-end encrypted backup and only you hold the key.',
+  summary: 'Backups go to your Google account or iCloud, or to the app’s own cloud storage where offered. With end-to-end encrypted backup, only you hold the key.',
   minutes: 9,
   level: 'Intermediate',
   metrics: ['BACKUP', 'ENCRYPTION', 'WHO CAN READ'],
@@ -41,7 +41,7 @@ export const chatBackup: Lesson = {
       badge: 'documented',
       body: [
         'The backup goes to Alice’s own cloud storage: Google Drive on Android or iCloud on iPhone. It counts against her storage there.',
-        'The chat service does not store the backup.',
+        'The app is also testing its own cloud storage, where backups are always end-to-end encrypted. It isn’t available to everyone yet.',
       ],
       keyIdea: 'Your backup lives in your cloud account.',
       scene: {
@@ -92,7 +92,7 @@ export const chatBackup: Lesson = {
       title: 'Protecting the key',
       badge: 'documented',
       body: [
-        'Alice has two choices. She can save the 64-digit key herself. Or she can set a password, and the key is stored in a vault of hardware security modules that releases it only for the right password.',
+        'Alice can save the 64-digit key herself. Or she can set a password, and the key is stored in a vault of hardware security modules that releases it only for the right password. Passkeys are offered too.',
         'The vault limits wrong guesses, then locks the key for good.',
       ],
       table: {
@@ -155,7 +155,7 @@ export const chatBackup: Lesson = {
         rows: [
           ['Stored in', 'Drive / iCloud', 'Drive / iCloud'],
           ['Encrypted by', 'cloud provider', 'Alice’s key'],
-          ['Unlock with', 'cloud account', 'password or 64-digit key'],
+          ['Unlock with', 'cloud account', 'password, passkey or 64-digit key'],
           ['Forget the key', '—', 'backup lost'],
         ],
       },

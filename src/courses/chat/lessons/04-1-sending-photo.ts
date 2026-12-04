@@ -26,7 +26,7 @@ export const sendingPhoto: Lesson = {
       title: 'Alice picks a photo',
       badge: 'documented',
       body: [
-        'Alice chooses a photo and taps send. Unless she picks HD, the app first compresses it to a smaller standard-quality version (lesson 4.4).',
+        'Alice chooses a photo and taps send. She can pick Standard or HD quality before sending (lesson 4.4).',
         'Photos are too big to push through the chat connection like text, so they take a separate route.',
       ],
       scene: {
@@ -115,7 +115,7 @@ export const sendingPhoto: Lesson = {
       title: 'The key goes inside a normal message',
       badge: 'documented',
       body: [
-        'Alice now sends Bob an ordinary end-to-end encrypted message. Inside it: the AES key, the HMAC key, the SHA-256 hash and the pointer. A small preview thumbnail is reportedly included too.',
+        'Alice now sends Bob an ordinary end-to-end encrypted message. Inside it: the AES key, the HMAC key, the SHA-256 hash and the pointer. In our model, a small preview thumbnail rides along too.',
         'Only Bob’s phone can open this message, so only Bob gets the key.',
       ],
       keyIdea: 'Blob and key travel by different roads.',

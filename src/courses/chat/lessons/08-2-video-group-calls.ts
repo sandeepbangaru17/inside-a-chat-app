@@ -59,7 +59,7 @@ export const videoGroupCalls: Lesson = {
       badge: 'documented',
       body: [
         'Group calls can include up to 32 people. Each person’s stream must reach everyone else, still encrypted end to end.',
-        'In our model, each phone sends its stream once to a server that forwards copies to the others, rather than sending a copy to every participant itself.',
+        'Group calls are always relayed through WhatsApp’s servers. In our model, each phone sends its stream once and the server forwards copies to the others.',
       ],
       keyIdea: 'Send once, the server forwards to the rest.',
       scene: {
@@ -126,7 +126,7 @@ export const videoGroupCalls: Lesson = {
     },
     {
       title: 'Missed calls',
-      badge: 'documented',
+      badge: 'model',
       body: [
         'If Bob doesn’t answer, the call stops ringing after a while. Both phones record it in their call logs, and Bob sees a missed-call notification.',
       ],

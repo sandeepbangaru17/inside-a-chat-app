@@ -47,7 +47,7 @@ export const voiceCall: Lesson = {
     },
     {
       title: 'Bob’s phone rings',
-      badge: 'documented',
+      badge: 'model',
       body: [
         'If Bob’s app isn’t connected, a push notification through Apple or Google wakes it up (lesson 1.3). It connects, receives the offer, and rings.',
       ],
@@ -128,7 +128,7 @@ export const voiceCall: Lesson = {
       badge: 'documented',
       body: [
         'The audio is encrypted with SRTP, using keys derived from the secret Alice sent in her end-to-end encrypted call offer.',
-        'The relay forwards packets it cannot decrypt. It sees their size and timing, never the sound.',
+        'The relay forwards packets it cannot decrypt: WhatsApp’s servers don’t have the SRTP keys.',
       ],
       keyIdea: 'The relay carries the call but can’t hear it.',
       scene: {
@@ -145,7 +145,7 @@ export const voiceCall: Lesson = {
       title: 'Hanging up',
       badge: 'documented',
       body: [
-        'When the call ends, both phones add it to their call log. The service keeps call metadata, such as who called whom, when, and for how long, but not the audio.',
+        'When the call ends, both phones add it to their call log. The service collects usage information, such as the features you use and the time and duration of activity, but not the audio.',
       ],
       scene: {
         show: all,

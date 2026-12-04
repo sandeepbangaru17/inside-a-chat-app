@@ -58,8 +58,8 @@ export const newPhoneRestore: Lesson = {
       title: 'Or transfer phone to phone',
       badge: 'documented',
       body: [
-        'Alice can skip the cloud. With both phones side by side, the new phone shows a QR code, the old one scans it, and history moves directly between them, encrypted.',
-        'This also works between Android and iPhone.',
+        'Alice can skip the cloud. With both phones side by side on Wi-Fi, the old phone scans a QR code on the new one, and history moves directly between them. The help pages say the service can’t see the data transferred.',
+        'Moving from Android to iPhone works too; then the iPhone scans the Android’s code.',
       ],
       keyIdea: 'Direct transfer never touches the cloud.',
       scene: {
@@ -111,7 +111,7 @@ export const newPhoneRestore: Lesson = {
       table: {
         head: ['What', 'How it moves'],
         rows: [
-          ['Phone number', 're-verify by SMS'],
+          ['Phone number', 're-verify by SMS or call'],
           ['Chat history', 'cloud backup or direct transfer'],
           ['Private keys', 'never; new ones made'],
           ['Waiting messages', 'offline queue, ≤ 30 days'],

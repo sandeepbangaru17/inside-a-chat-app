@@ -68,7 +68,7 @@ export const communities: Lesson = {
       badge: 'documented',
       body: [
         'Bob is in the Parents group; Dave is only in Sports. In the announcement group they can’t see each other’s phone numbers.',
-        'Your number is visible to community admins and to people in the groups you’re actually in.',
+        'Your number is visible only to community admins, people who have saved your number, and people who have it from your other chats.',
       ],
       keyIdea: 'Sharing a community doesn’t mean sharing your number.',
       scene: {
@@ -79,14 +79,14 @@ export const communities: Lesson = {
           { id: 'b', at: 'bob', text: 'Parents', flow: 'request' },
           { id: 'd', at: 'dave', text: 'Sports', flow: 'request' },
         ],
-        metrics: { STRUCTURE: 'separate groups', 'WHO CAN POST': 'admins', 'NUMBERS VISIBLE TO': 'admins + your groups' },
+        metrics: { STRUCTURE: 'separate groups', 'WHO CAN POST': 'admins', 'NUMBERS VISIBLE TO': 'admins + people who have it' },
       },
     },
     {
       title: 'Admin controls',
       badge: 'documented',
       body: [
-        'Community admins decide which groups belong to the community, can add or remove groups and members, and control who may post announcements.',
+        'Community admins decide which groups belong to the community, can add or remove groups and members, and are the only ones who can post announcements.',
         'Each group inside keeps its own admins and settings (lesson 6.2).',
       ],
       scene: {
@@ -95,7 +95,7 @@ export const communities: Lesson = {
         focus: [{ id: 'meta_db', note: 'add group: Music' }],
         chips: [...groups, { id: 'g4', at: 'meta_db', text: 'Group: Music', flow: 'control' }],
         animate: [{ chip: 'g4', path: ['alice', 'edge', 'meta_db'] }],
-        metrics: { STRUCTURE: '3 groups + announcements', 'WHO CAN POST': 'admins', 'NUMBERS VISIBLE TO': 'admins + your groups' },
+        metrics: { STRUCTURE: '3 groups + announcements', 'WHO CAN POST': 'admins', 'NUMBERS VISIBLE TO': 'admins + people who have it' },
       },
     },
     {
@@ -107,7 +107,7 @@ export const communities: Lesson = {
         rows: [
           ['Made of', 'members', 'groups'],
           ['Reach everyone', 'yes', 'announcement group'],
-          ['Numbers visible', 'all members', 'admins + your groups'],
+          ['Numbers visible', 'all members', 'admins + people who have it'],
           ['E2E encrypted', 'yes', 'yes'],
         ],
       },
@@ -116,7 +116,7 @@ export const communities: Lesson = {
         show: all,
         links,
         chips: groups,
-        metrics: { STRUCTURE: 'groups of groups', 'WHO CAN POST': 'admins (announcements)', 'NUMBERS VISIBLE TO': 'admins + your groups' },
+        metrics: { STRUCTURE: 'groups of groups', 'WHO CAN POST': 'admins (announcements)', 'NUMBERS VISIBLE TO': 'admins + people who have it' },
       },
     },
   ],

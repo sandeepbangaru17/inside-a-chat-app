@@ -8,7 +8,7 @@ const bobBack: Scene['links'] = [...links!, L.bob]
 export const offline: Lesson = {
   id: '2.2',
   title: 'When Bob Is Offline',
-  summary: 'The server becomes a waiting room: encrypted, in order, and only for up to 30 days.',
+  summary: 'The server becomes a waiting room: encrypted, and only for up to 30 days.',
   minutes: 8,
   level: 'Beginner',
   metrics: ['BOB IS', 'IN QUEUE', 'TIME LEFT'],
@@ -60,7 +60,7 @@ export const offline: Lesson = {
       badge: 'documented',
       body: [
         'Since Bob can’t be reached, the encrypted messages are held in an offline queue. They stay encrypted; the server still can’t read them.',
-        'Undelivered messages are kept for up to 30 days. The order they arrived in is kept too.',
+        'Undelivered messages are kept for up to 30 days, then deleted if still undelivered.',
       ],
       keyIdea: 'The queue holds ciphertext, for up to 30 days.',
       scene: {
@@ -107,10 +107,10 @@ export const offline: Lesson = {
       },
     },
     {
-      title: 'The queue drains, in order',
+      title: 'The queue drains',
       badge: 'documented',
       body: [
-        'The waiting messages are delivered to Bob’s phone in the order they were sent. His phone decrypts each one and saves it.',
+        'The waiting messages are delivered to Bob’s phone, which decrypts each one and saves it. Delivering them in the order sent is our model; WhatsApp doesn’t document queue order.',
       ],
       keyIdea: 'Store and forward: hold until the recipient connects, then deliver.',
       scene: {
@@ -169,7 +169,7 @@ export const offline: Lesson = {
       title: 'Recap',
       badge: 'documented',
       body: [
-        'Offline recipient → messages wait encrypted in a queue → delivered in order when the phone reconnects → deleted from the server.',
+        'Offline recipient → messages wait encrypted in a queue → delivered when the phone reconnects → deleted from the server.',
         'If the phone never comes back within 30 days, the queued messages are dropped.',
       ],
       keyIdea: '✓ for days means the phone is offline, and the clock is ticking.',

@@ -60,7 +60,7 @@ export const deleteForMe: Lesson = {
       title: 'Nothing is sent',
       badge: 'documented',
       body: [
-        'Delete for me doesn’t send anything to Bob or to the server. There is nothing on the server to delete, and Bob’s phone is never asked.',
+        'Delete for me sends nothing to Bob and has no impact on his chat. There is nothing on the server to delete, and Bob’s phone is never asked.',
       ],
       keyIdea: 'Local action, local effect.',
       scene: {
@@ -89,7 +89,7 @@ export const deleteForMe: Lesson = {
     },
     {
       title: 'Alice’s other devices follow',
-      badge: 'model',
+      badge: 'documented',
       body: [
         'Alice also uses a linked laptop. Her phone tells her own devices about the deletion with an encrypted sync message, so the message disappears there too.',
         'This sync goes only to Alice’s devices, never to Bob.',
@@ -135,7 +135,7 @@ export const deleteForMe: Lesson = {
       title: 'Undo, and recap',
       badge: 'documented',
       body: [
-        'Right after deleting, the app briefly offers Undo in case Alice meant Delete for everyone. Once that passes, she can’t upgrade a Delete for me.',
+        'Right after deleting, Alice has 5 seconds to tap Undo. After that the message is permanently deleted from her phone.',
         'Delete for me removes Alice’s copy (and syncs to her devices). Bob’s copy, screenshots and older backups are unaffected.',
       ],
       keyIdea: 'Delete for me = tidy your own phone.',

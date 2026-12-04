@@ -44,7 +44,7 @@ export const groupAdmin: Lesson = {
       badge: 'documented',
       body: [
         'Alice, an admin, adds Eve. The request goes to the server, which updates the member list. Every member’s app shows a system message: “Alice added Eve.”',
-        'Senders’ phones then share their Sender Keys with Eve, so she can read new messages, but not earlier ones.',
+        'Senders’ phones then share their Sender Keys with Eve, so she can read new messages. Members can also choose to send her recent message history (25 to 100 messages), end-to-end encrypted.',
       ],
       scene: {
         show: [...all, 'eve'],

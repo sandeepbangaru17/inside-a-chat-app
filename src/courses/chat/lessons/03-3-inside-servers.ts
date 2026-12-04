@@ -41,7 +41,7 @@ export const insideServers: Lesson = {
       title: 'The edge: millions of open connections',
       badge: 'reported',
       body: [
-        'Every phone keeps one long-lived, encrypted connection to a chat server (lesson 1.3). The chat servers have been widely reported to run on Erlang, built to hold huge numbers of connections per machine.',
+        'Every phone keeps one long-lived, encrypted connection to a chat server (lesson 1.3). In a 2012 blog post, WhatsApp said its servers ran Erlang on FreeBSD and held over 2 million connections on one machine. Today’s setup isn’t public.',
         'Everything else on this map sits behind the edge.',
       ],
       keyIdea: 'The edge holds connections; other services hold state.',
@@ -148,7 +148,7 @@ export const insideServers: Lesson = {
       badge: 'documented',
       body: [
         'Like any service, it keeps logs: metadata such as connection times, IP addresses and device info.',
-        'When someone reports a chat, their app sends the last five messages from it to the service for review. This is the main way message content reaches the company, and only by a participant’s choice.',
+        'When someone reports a chat, WhatsApp receives up to five of the last messages the reported person sent them, for review. Content reaches the company this way only because a participant chose to share it.',
       ],
       keyIdea: 'Reports are how content reaches the service: sent by a participant.',
       scene: {
@@ -157,7 +157,7 @@ export const insideServers: Lesson = {
         focus: [{ id: 'logs' }],
         chips: [
           { id: 'l', at: 'logs', text: 'login 18:02 · IP', flow: 'control' },
-          { id: 'r', at: 'logs', text: 'report: last 5 msgs', flow: 'danger' },
+          { id: 'r', at: 'logs', text: 'report: up to 5 msgs', flow: 'danger' },
         ],
         animate: [{ chip: 'r', path: ['bob', 'edge', 'logs'] }],
         metrics: { SERVICE: 'logs & safety', HOLDS: 'metadata · reports', 'SEES CONTENT': 'only reported messages' },

@@ -136,7 +136,7 @@ export const signingUp: Lesson = {
       badge: 'documented',
       body: [
         'Alice adds a name, a photo and an “About” line. These are stored by the service so contacts can see them.',
-        'Privacy settings decide who sees her photo and About: everyone, contacts, or nobody.',
+        'Privacy settings decide who sees her photo and About: Everyone, My contacts, My contacts except…, or Nobody.',
       ],
       scene: {
         show: ['alice', 'alice_db', 'edge', 'meta_db', 'keys'],

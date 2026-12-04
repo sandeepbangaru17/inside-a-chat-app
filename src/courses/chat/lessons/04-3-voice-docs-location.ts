@@ -54,7 +54,7 @@ export const voiceDocsLocation: Lesson = {
       badge: 'documented',
       body: [
         'PDFs, spreadsheets, zip files and other documents use the same path. Files up to 2 GB can be sent.',
-        'The file name and size usually show before Bob downloads it; that information travels inside the encrypted message, not in the clear.',
+        'The file name and size usually show before Bob downloads it; in our model that information travels inside the encrypted message, not in the clear.',
       ],
       scene: {
         show: base,
@@ -72,7 +72,7 @@ export const voiceDocsLocation: Lesson = {
       title: 'Stickers and GIFs',
       badge: 'documented',
       body: [
-        'Stickers are small image files (WebP), and GIFs are short looping videos. Both are sent as encrypted media too.',
+        'Stickers are small images (512 × 512 pixels, up to 100 KB, or 500 KB if animated), and GIFs are short animations. In our model both travel as encrypted media too.',
       ],
       scene: {
         show: base,
@@ -88,7 +88,7 @@ export const voiceDocsLocation: Lesson = {
       badge: 'documented',
       body: [
         'A shared location is small: coordinates and maybe a place name. It goes straight inside the end-to-end encrypted message, no media store needed.',
-        'Bob’s phone draws the map preview on its side.',
+        'In our model, Bob’s phone draws the map preview on its side.',
       ],
       scene: {
         show: base,
@@ -117,7 +117,7 @@ export const voiceDocsLocation: Lesson = {
           enc('b', 'bob', { text: 'pos @ 18:03' }),
         ],
         animate: [{ chip: 'a', path: ['alice', 'edge', 'bob'] }, { chip: 'b', path: ['alice', 'edge', 'bob'] }],
-        bubbles: { alice: { text: 'Sharing live location · 1 h' } },
+        bubbles: { alice: { text: 'Sharing live location' } },
         metrics: { TYPE: 'live location', ROUTE: 'repeated messages', E2E: 'yes' },
       },
     },

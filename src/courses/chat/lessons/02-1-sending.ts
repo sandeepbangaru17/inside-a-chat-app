@@ -75,7 +75,7 @@ export const sending: Lesson = {
       title: 'Encrypt on the phone',
       badge: 'documented',
       body: [
-        'The text is encrypted with a fresh message key. The Double Ratchet derives a new key for every message, so each one is locked differently.',
+        'The text is encrypted with a fresh message key. The key “ratchets” forward with every message, and a new key agreement happens on each round trip, so each message is locked differently.',
         'From here on, everything that leaves the phone is ciphertext.',
       ],
       keyIdea: 'Every message gets its own key.',
@@ -92,7 +92,7 @@ export const sending: Lesson = {
       badge: 'documented',
       body: [
         'The ciphertext travels up Alice’s open connection to the chat servers, together with an envelope saying who it’s for.',
-        'The server can read the envelope (sender, recipient, time, size) but not the contents.',
+        'The server can read the envelope (who it’s from, who it’s for, and when) but not the contents.',
       ],
       scene: {
         show: ['alice', 'alice_db', 'bob', 'bob_db', 'edge', 'keys'],
@@ -100,7 +100,7 @@ export const sending: Lesson = {
         bubbles: { alice: { text: TEXT, ticks: 'pending' } },
         chips: [enc('m', 'edge')],
         animate: [{ chip: 'm', path: ['alice', 'edge'] }],
-        focus: [{ id: 'edge', note: 'Sees: Alice → Bob, 18:02, 1 KB' }],
+        focus: [{ id: 'edge', note: 'Sees: Alice → Bob, 18:02' }],
         metrics: { STATUS: 'in flight', 'SERVER COPIES': '1 (encrypted)', 'READABLE BY': 'Alice, Bob' },
       },
     },

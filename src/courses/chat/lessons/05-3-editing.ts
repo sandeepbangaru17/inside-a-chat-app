@@ -99,7 +99,7 @@ export const editing: Lesson = {
       title: 'Offline recipient',
       badge: 'model',
       body: [
-        'If Bob’s phone was offline, the original and the edit wait on the server in order. When he reconnects, his phone receives both and applies the edit straight away.',
+        'If Bob’s phone was offline, the original and the edit wait on the server. When he reconnects, his phone receives both and applies the edit straight away.',
       ],
       scene: {
         show: base,
@@ -111,10 +111,10 @@ export const editing: Lesson = {
       },
     },
     {
-      title: 'No edit history for recipients',
+      title: 'What recipients see',
       badge: 'documented',
       body: [
-        'Recipients see only the latest version and the “Edited” label, not the earlier wording.',
+        'Recipients see the new text with “edited” next to the timestamp. Editing doesn’t send them a new notification.',
         'After 15 minutes the Edit option disappears and the message is final, though Delete for everyone may still be available.',
       ],
       scene: {
@@ -132,7 +132,7 @@ export const editing: Lesson = {
       title: 'Recap',
       badge: 'documented',
       body: [
-        'Within 15 minutes, an edit sends an encrypted replacement that points at the original. Each phone updates its own copy and labels it “Edited”. Earlier wording isn’t shown, but anything already seen can’t be unseen.',
+        'Within 15 minutes, Alice can edit a text message; it updates for everyone in the chat, marked “edited”. In our model the edit travels as an encrypted replacement pointing at the original. Anything already seen can’t be unseen.',
       ],
       keyIdea: 'An edit replaces, it doesn’t erase what was already seen.',
       scene: {

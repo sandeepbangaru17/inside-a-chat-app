@@ -67,7 +67,7 @@ export const numbersThatMatter: Lesson = {
       title: 'How many connection servers?',
       badge: 'reported',
       body: [
-        'Engineers reported in 2012 that a single Erlang chat server held about 2 million connections.',
+        'WhatsApp’s engineers reported in 2012 that a single Erlang server held over 2 million connections.',
         'Suppose 500 million phones are connected at peak (our assumption). At a cautious 1 million per server, that’s about 500 servers, plus spare capacity for failures and growth.',
       ],
       table: {

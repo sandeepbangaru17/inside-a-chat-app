@@ -111,7 +111,7 @@ export const disappearing: Lesson = {
       title: '“Keep in chat”',
       badge: 'documented',
       body: [
-        'Before it expires, someone can choose Keep in chat for a message. It then stays for everyone in the chat and is marked as kept. Others can see who kept it, and the sender can undo that.',
+        'Before it expires, someone can choose Keep in chat for a message. It then stays for everyone in the chat. The sender is notified and has the final say: they can unkeep it for about 30 days.',
       ],
       scene: {
         show: base,

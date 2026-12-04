@@ -28,7 +28,7 @@ export const deleteAccount: Lesson = {
   steps: [
     {
       title: 'Clear chat',
-      badge: 'documented',
+      badge: 'model',
       body: [
         'Clearing a chat removes all its messages from Alice’s phone. The conversation itself stays in her chat list, empty.',
       ],
@@ -44,7 +44,7 @@ export const deleteAccount: Lesson = {
       title: 'Delete chat',
       badge: 'documented',
       body: [
-        'Deleting a chat removes the conversation and its messages from Alice’s chat list. If Bob messages her again, a new chat appears.',
+        'Deleting a chat removes the conversation and its messages from Alice’s chat list.',
       ],
       scene: {
         show: ['alice', 'alice_db', 'edge', 'bob', 'bob_db'],
@@ -55,7 +55,7 @@ export const deleteAccount: Lesson = {
     },
     {
       title: 'Neither touches Bob',
-      badge: 'documented',
+      badge: 'model',
       body: [
         'Both are “for me” actions. Nothing is sent, and Bob’s copy of the whole conversation is unchanged.',
       ],
@@ -117,7 +117,7 @@ export const deleteAccount: Lesson = {
       title: 'Backups and retention',
       badge: 'documented',
       body: [
-        'Alice’s chat backup lives in her own Google or Apple cloud account, so she should check it’s removed there too.',
+        'Alice’s chat backup lives in her own cloud account. The Help Center says deleting the account deletes her Google Account backup; on iPhone she should check iCloud herself.',
         'On the service’s side, deletion can take up to 90 days, and some records (such as logs) may be kept longer where required by law or for safety.',
       ],
       scene: {

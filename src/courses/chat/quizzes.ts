@@ -49,7 +49,7 @@ export const quizzes: Record<string, Question[]> = {
     },
     {
       q: 'Bob’s phone is off for a week. Where is Alice’s message?',
-      options: ['Lost; Alice must resend', 'Held encrypted on the server until Bob reconnects (up to about 30 days)', 'Stored in plain text on the server', 'Kept on Alice’s phone, which retries every minute'],
+      options: ['Lost; Alice must resend', 'Held encrypted on the server until Bob reconnects (up to 30 days)', 'Stored in plain text on the server', 'Kept on Alice’s phone, which retries every minute'],
       answer: 1,
       why: 'The server queues undelivered messages, still encrypted, and deletes them once delivered or after the time limit.',
       lesson: '2.2',
@@ -63,7 +63,7 @@ export const quizzes: Record<string, Question[]> = {
     },
     {
       q: 'A weak connection makes Alice’s phone send the same message twice. Why does Bob see it only once?',
-      options: ['The server merges similar text', 'Each message has a unique ID, and Bob’s phone drops repeats', 'Bob’s phone compares timestamps', 'It doesn’t: Bob sees two'],
+      options: ['The server merges similar text', 'Each message has a unique ID, so the repeat is recognised and dropped', 'Bob’s phone compares timestamps', 'It doesn’t: Bob sees two'],
       answer: 1,
       why: 'Retries reuse the same message ID, so delivery can be at-least-once while the chat shows exactly one copy.',
       lesson: '2.5',
@@ -144,7 +144,7 @@ export const quizzes: Record<string, Question[]> = {
     },
     {
       q: 'What is different about a photo sent in HD?',
-      options: ['It is not encrypted', 'It is compressed less, so it is larger', 'It skips the media server', 'It never expires'],
+      options: ['It is not encrypted', 'It is sent at higher quality', 'It skips the media server', 'It never expires'],
       answer: 1,
       why: 'HD keeps more resolution. The encryption and upload path are the same.',
       lesson: '4.4',
@@ -280,7 +280,7 @@ export const quizzes: Record<string, Question[]> = {
       q: 'Are calls end-to-end encrypted?',
       options: ['Yes', 'Only video calls', 'Only on Wi-Fi', 'No'],
       answer: 0,
-      why: 'Call keys are agreed over the encrypted session; relays see only encrypted packets.',
+      why: 'The caller sends the call key inside an end-to-end encrypted message; relays see only encrypted packets.',
       lesson: '8.1',
     },
     {
@@ -294,7 +294,7 @@ export const quizzes: Record<string, Question[]> = {
       q: 'Your connection gets worse mid video call. What usually happens?',
       options: ['The call ends', 'Video quality drops to keep the audio going', 'The call switches to SMS', 'Encryption is turned off'],
       answer: 1,
-      why: 'Calls adapt bitrate to the network and prioritise audio.',
+      why: 'In the course’s model, calls lower video quality to keep the audio going.',
       lesson: '8.2',
     },
   ],
@@ -310,7 +310,7 @@ export const quizzes: Record<string, Question[]> = {
       q: 'Are status updates end-to-end encrypted?',
       options: ['Yes', 'No', 'Only photos', 'Only for contacts'],
       answer: 0,
-      why: 'They use the same encryption as messages, sent to the audience you choose.',
+      why: 'They use the same encryption protocol as group messages, sent to the audience you choose.',
       lesson: '9.1',
     },
     {
@@ -325,7 +325,7 @@ export const quizzes: Record<string, Question[]> = {
       options: ['Everyone', 'All your contacts except the people you pick', 'Only people you pick', 'Only people in groups with you'],
       answer: 1,
       why: '“Only share with…” is the opposite: just the people you pick.',
-      lesson: '9.2',
+      lesson: '9.1',
     },
     {
       q: 'You block a contact. What happens to their messages?',
@@ -338,9 +338,9 @@ export const quizzes: Record<string, Question[]> = {
   '10': [
     {
       q: 'Where do chat backups go?',
-      options: ['The chat app’s servers', 'Your own cloud storage (Google Drive or iCloud)', 'Your SIM', 'Nowhere; there are no backups'],
+      options: ['Your mobile carrier', 'Your Google account or iCloud (the app is also testing its own cloud storage)', 'Your SIM', 'Nowhere; there are no backups'],
       answer: 1,
-      why: 'The backup leaves the end-to-end bubble unless you turn on end-to-end encrypted backup.',
+      why: 'A Google or iCloud backup is outside end-to-end encryption unless you turn on end-to-end encrypted backup.',
       lesson: '10.1',
     },
     {
@@ -398,7 +398,7 @@ export const quizzes: Record<string, Question[]> = {
       q: 'An attacker steals today’s message key. What can they read?',
       options: ['All past messages', 'Very little: keys ratchet forward and old ones are deleted', 'Everything forever', 'Only photos'],
       answer: 1,
-      why: 'The Double Ratchet gives forward secrecy and recovers after compromise.',
+      why: 'Message keys ratchet forward and are deleted after use, so a stolen key can’t open earlier messages (forward secrecy).',
       lesson: '11.1',
     },
     {
@@ -415,14 +415,14 @@ export const quizzes: Record<string, Question[]> = {
       options: ['It keeps messages only until delivered', 'It can’t handle storage', 'It keeps all messages forever', 'It forwards to SMS'],
       answer: 0,
       why: 'Store-and-forward keeps server storage small and limits what exists to leak.',
-      lesson: '12.1',
+      lesson: '12.3',
     },
     {
-      q: 'Why do millions of open connections suit an Erlang-style server?',
-      options: ['Each connection can be a tiny, cheap process', 'Erlang encrypts automatically', 'It avoids networking', 'It stores messages on disk faster'],
-      answer: 0,
-      why: 'Lightweight processes make one connection per process practical at huge scale.',
-      lesson: '12.2',
+      q: 'In 2012, how many connections did WhatsApp’s engineers report on one server?',
+      options: ['About 20,000', 'Over 2 million', 'Over 2 billion', 'Exactly 1,024'],
+      answer: 1,
+      why: 'Their “1 million is so 2011” post showed over 2 million TCP connections on a single Erlang server.',
+      lesson: '12.1',
     },
     {
       q: 'A server is overloaded and turns phones away. What should phones do?',

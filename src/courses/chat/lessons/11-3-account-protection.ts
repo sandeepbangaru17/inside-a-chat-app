@@ -44,7 +44,6 @@ export const accountProtection: Lesson = {
       badge: 'documented',
       body: [
         'With two-step verification on, re-registering the number also needs Alice’s PIN (which the app is upgrading to a password). The SMS code alone is no longer enough.',
-        'The app asks Alice for her PIN now and then so she doesn’t forget it.',
       ],
       keyIdea: 'Something you have (the number) + something you know (the PIN).',
       scene: {
@@ -92,16 +91,16 @@ export const accountProtection: Lesson = {
     },
     {
       title: 'Spotting spam and abuse',
-      badge: 'reported',
+      badge: 'documented',
       body: [
-        'The service can’t read messages, so to fight spam it looks at behaviour: how new an account is, how fast it messages strangers, how often it’s blocked, plus reports from users.',
-        'Accounts that look like bulk spam are banned, often before most people ever hear from them.',
+        'The service can’t read personal messages, so to fight spam its systems look for abnormal behaviour, such as bulk or automated messaging, plus reports from users.',
+        'Its Help Center says it bans over 8 million accounts a month, 75% of them without a recent user report.',
       ],
       keyIdea: 'Abuse detection uses behaviour and reports, not message content.',
       scene: {
         show: all,
         links: [...links!, { from: 'edge', to: 'thief', flow: 'danger', dashed: true }],
-        focus: [{ id: 'thief', note: '900 strangers / hour' }],
+        focus: [{ id: 'thief', note: 'abnormal activity' }],
         chips: [{ id: 'b', at: 'thief', text: 'account banned', flow: 'danger' }],
         animate: [{ chip: 'b', path: ['meta_db', 'edge', 'thief'] }],
         metrics: { ATTACK: 'bulk spam', DEFENCE: 'behaviour signals', RESULT: 'banned' },

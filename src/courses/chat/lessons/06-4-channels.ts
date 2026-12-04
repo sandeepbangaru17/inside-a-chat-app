@@ -30,7 +30,7 @@ export const channels: Lesson = {
       title: 'One-to-many broadcast',
       badge: 'documented',
       body: [
-        'A channel lets an admin broadcast updates to any number of followers. It’s one-way: followers can’t reply in the channel.',
+        'A channel lets an admin broadcast updates to many followers. It’s one-way: followers can’t reply in the channel.',
         'Followers’ phone numbers are hidden from the admin and from each other, and the admin’s number is hidden from followers.',
       ],
       keyIdea: 'Channels are broadcasts, not conversations.',
@@ -46,7 +46,7 @@ export const channels: Lesson = {
             { chip: 'm2', path: ['edge', 'dave'] },
           ],
         ],
-        metrics: { AUDIENCE: 'unlimited followers', E2E: '—', STORED: '—' },
+        metrics: { AUDIENCE: 'many followers', E2E: '—', STORED: '—' },
       },
     },
     {
@@ -63,7 +63,7 @@ export const channels: Lesson = {
         focus: [{ id: 'channel_db', note: 'readable by the service' }],
         chips: [update('m', 'channel_db')],
         animate: [{ chip: 'm', path: ['alice', 'edge', 'channel_db'] }],
-        metrics: { AUDIENCE: 'unlimited followers', E2E: 'no', STORED: 'on servers' },
+        metrics: { AUDIENCE: 'many followers', E2E: 'no', STORED: 'on servers' },
       },
     },
     {
@@ -79,14 +79,14 @@ export const channels: Lesson = {
         focus: [{ id: 'dave', note: 'new follower' }],
         chips: [update('m', 'channel_db'), { id: 'h', at: 'dave', text: 'last 30 days', flow: 'response' }],
         animate: [{ chip: 'h', path: ['channel_db', 'edge', 'dave'] }],
-        metrics: { AUDIENCE: 'unlimited followers', E2E: 'no', STORED: 'up to 30 days' },
+        metrics: { AUDIENCE: 'many followers', E2E: 'no', STORED: 'up to 30 days' },
       },
     },
     {
       title: 'Reactions and polls',
       badge: 'documented',
       body: [
-        'Followers can react with an emoji and vote in polls. The admin and followers see the totals, not who reacted or voted.',
+        'Followers can react with an emoji and vote in polls. Other followers see only the totals, not your choice. Admins can see your profile name next to your reactions and votes.',
       ],
       scene: {
         show: all,
@@ -103,20 +103,20 @@ export const channels: Lesson = {
           ],
           { chip: 't', path: ['channel_db', 'edge', 'alice'] },
         ],
-        metrics: { AUDIENCE: 'unlimited followers', E2E: 'no', STORED: 'counts only shown' },
+        metrics: { AUDIENCE: 'many followers', E2E: 'no', STORED: 'counts to followers' },
       },
     },
     {
       title: 'Channels vs groups',
       badge: 'documented',
       body: [
-        'Groups are private conversations among up to 1,024 people, encrypted end to end. Channels are public, one-way broadcasts to any number of followers, stored on the servers.',
+        'Groups are private conversations among up to 1,024 people, encrypted end to end. Channels are public, one-way broadcasts to many followers, stored on the servers.',
       ],
       table: {
         head: ['', 'Group', 'Channel'],
         rows: [
           ['Who posts', 'members', 'admins'],
-          ['Size', '≤ 1,024', 'unlimited'],
+          ['Size', '≤ 1,024', 'no stated limit'],
           ['E2E', 'yes', 'no'],
           ['Numbers visible', 'to members', 'hidden'],
           ['History', 'on phones', 'servers, ≤ 30 days'],
@@ -138,7 +138,7 @@ export const channels: Lesson = {
         show: all,
         links,
         chips: [update('m', 'channel_db'), update('b', 'bob'), update('c', 'carol'), update('d', 'dave')],
-        metrics: { AUDIENCE: 'unlimited followers', E2E: 'no', STORED: 'up to 30 days' },
+        metrics: { AUDIENCE: 'many followers', E2E: 'no', STORED: 'up to 30 days' },
       },
     },
   ],

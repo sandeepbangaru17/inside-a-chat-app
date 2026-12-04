@@ -102,11 +102,11 @@ export const presence: Lesson = {
       },
     },
     {
-      title: 'Hiding “online”',
+      title: 'Who sees “online”',
       badge: 'documented',
       body: [
-        'A separate setting controls who can see when you’re online: Everyone, or Same as last seen.',
-        'With Same as last seen, Carol doesn’t see Bob come online even while he’s actively chatting with Alice.',
+        'The same setting covers “online”: it is one “Last seen and online” choice. Even Everyone only reaches people Bob has messaged or called before, or saved as contacts.',
+        'With My contacts, Carol doesn’t see Bob come online even while he’s actively chatting with Alice.',
       ],
       scene: {
         show: ['alice', 'edge', 'bob', 'presence', 'carol'],

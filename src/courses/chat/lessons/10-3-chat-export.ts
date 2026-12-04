@@ -27,7 +27,7 @@ export const chatExport: Lesson = {
       title: 'Export a chat',
       badge: 'documented',
       body: [
-        'From a chat’s menu, Alice chooses Export chat. Her phone writes the conversation to a plain text file, with or without the media attached.',
+        'From a chat’s menu, Alice chooses Export chat. Her phone writes the conversation to a text file (zipped on iPhone), with or without media. View once messages aren’t included.',
       ],
       scene: {
         show: all,
@@ -35,7 +35,7 @@ export const chatExport: Lesson = {
         dim: ['mail', 'bob'],
         chips: [{ id: 'f', at: 'file', text: '[18:02] Bob: see you then!', flow: 'request' }],
         animate: [{ chip: 'f', path: ['alice', 'file'] }],
-        metrics: { FORMAT: 'plain text (.txt)', 'PROTECTED BY': '—', INCLUDES: 'messages ± media' },
+        metrics: { FORMAT: 'text file', 'PROTECTED BY': '—', INCLUDES: 'messages ± media' },
       },
     },
     {
@@ -53,12 +53,12 @@ export const chatExport: Lesson = {
         focus: [{ id: 'mail', note: 'plaintext, out of the app' }],
         chips: [{ id: 'f', at: 'mail', text: 'chat.txt', flow: 'danger' }],
         animate: [{ chip: 'f', path: ['file', 'mail'] }],
-        metrics: { FORMAT: 'plain text (.txt)', 'PROTECTED BY': 'wherever it’s stored', INCLUDES: 'messages ± media' },
+        metrics: { FORMAT: 'text file', 'PROTECTED BY': 'wherever it’s stored', INCLUDES: 'messages ± media' },
       },
     },
     {
       title: 'Other people’s words are in it',
-      badge: 'documented',
+      badge: 'model',
       body: [
         'The file includes Bob’s messages too. He isn’t told, and he can’t undo it. Exporting is like forwarding a whole conversation at once.',
       ],
@@ -67,7 +67,7 @@ export const chatExport: Lesson = {
         links: [...links!, { from: 'alice', to: 'bob', dashed: true }],
         focus: [{ id: 'bob', note: 'not notified' }],
         chips: [{ id: 'f', at: 'mail', text: 'chat.txt', flow: 'danger' }, { id: 'b', at: 'bob', text: 'his messages', flow: 'request' }],
-        metrics: { FORMAT: 'plain text (.txt)', 'PROTECTED BY': 'wherever it’s stored', INCLUDES: 'both sides' },
+        metrics: { FORMAT: 'text file', 'PROTECTED BY': 'wherever it’s stored', INCLUDES: 'both sides' },
       },
     },
     {
@@ -79,7 +79,7 @@ export const chatExport: Lesson = {
         rows: [
           ['Encrypted in transit', 'yes (E2E)', 'depends on the app used'],
           ['Readable by', 'chat members', 'anyone with the file'],
-          ['Can be deleted for everyone', 'yes', 'no'],
+          ['Can be deleted for everyone', 'yes (within 2 days)', 'no'],
         ],
       },
       keyIdea: 'Encryption protects the chat, not the copies you make.',
@@ -87,7 +87,7 @@ export const chatExport: Lesson = {
         show: all,
         links,
         chips: [{ id: 'f', at: 'mail', text: 'chat.txt', flow: 'danger' }],
-        metrics: { FORMAT: '.txt ± media', 'PROTECTED BY': 'the destination', INCLUDES: 'everyone’s messages' },
+        metrics: { FORMAT: 'text ± media', 'PROTECTED BY': 'the destination', INCLUDES: 'everyone’s messages' },
       },
     },
   ],

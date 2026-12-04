@@ -58,7 +58,7 @@ export const securityCodes: Lesson = {
       title: 'Why keys change',
       badge: 'documented',
       body: [
-        'When Bob gets a new phone or reinstalls the app, he gets a new identity key (lesson 10.2), so the security code changes.',
+        'When Bob gets a new phone, reinstalls the app, or links or removes a device, the set of identity keys changes (lesson 10.2), so the security code changes.',
         'If Alice has security notifications turned on, her chat shows “Bob’s security code changed.” Usually that’s just a new phone.',
       ],
       scene: {

@@ -127,7 +127,7 @@ export const threeDevices: Lesson = {
     },
     {
       title: 'Delete for everyone reaches every device',
-      badge: 'documented',
+      badge: 'model',
       body: [
         'If Alice deletes the message for everyone, the revoke is itself a message, encrypted for each of Bob’s devices and her own. Every copy gets replaced.',
       ],

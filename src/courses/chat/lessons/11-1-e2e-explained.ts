@@ -64,7 +64,7 @@ export const e2eExplained: Lesson = {
       title: 'Setting up a session',
       badge: 'documented',
       body: [
-        'To message Bob for the first time, Alice’s phone fetches his key bundle, verifies the signature, and combines it with her own keys to compute a shared secret. This handshake is known as X3DH.',
+        'To message Bob for the first time, Alice’s phone fetches his key bundle, verifies the signature, and combines it with her own keys in four key agreements to compute a shared master secret.',
         'Bob can compute the same secret from Alice’s first message, even if he was offline when she started.',
       ],
       keyIdea: 'Two phones agree on a secret without ever sending it.',
@@ -78,10 +78,10 @@ export const e2eExplained: Lesson = {
       },
     },
     {
-      title: 'The Double Ratchet: a new key per message',
+      title: 'The ratchet: a new key per message',
       badge: 'documented',
       body: [
-        'From that secret, each phone runs a ratchet: every message is encrypted with a fresh message key derived from the chain, and the old one is deleted. Replies mix in new key material too.',
+        'From that secret, each phone runs a ratchet: every message is encrypted with a fresh message key derived from the chain, and the old one is deleted. Each round trip of replies also runs a fresh key agreement. The whitepaper calls these the “hash ratchet” and the “DH ratchet”.',
       ],
       scene: {
         show: all,
@@ -96,7 +96,6 @@ export const e2eExplained: Lesson = {
       badge: 'documented',
       body: [
         'Because message keys are deleted once used, someone who steals Alice’s phone keys today can’t decrypt messages they recorded yesterday.',
-        'And because the ratchet keeps mixing in new keys, the protection recovers after a compromise.',
       ],
       keyIdea: 'Stealing today’s key doesn’t open yesterday’s messages.',
       scene: {
@@ -113,15 +112,15 @@ export const e2eExplained: Lesson = {
       title: 'The server sees envelopes',
       badge: 'documented',
       body: [
-        'The server routes ciphertext. It knows who is sending to whom, when, and roughly how big each message is, but not the content.',
+        'The server routes ciphertext. It knows who is sending to whom, when and how often, but not the content.',
       ],
       scene: {
         show: all,
         links,
-        focus: [{ id: 'edge', note: 'Alice → Bob · 18:02 · 312 B' }],
+        focus: [{ id: 'edge', note: 'Alice → Bob · 18:02' }],
         chips: [enc('m', 'bob', { text: 'msg' })],
         animate: [{ chip: 'm', path: ['alice', 'edge', 'bob'] }],
-        metrics: { STAGE: 'messaging', 'KEY IN USE': 'per message', 'SERVER SEES': 'who · when · size' },
+        metrics: { STAGE: 'messaging', 'KEY IN USE': 'per message', 'SERVER SEES': 'who · when' },
       },
     },
     {
@@ -166,8 +165,8 @@ export const e2eExplained: Lesson = {
       title: 'Chats with businesses',
       badge: 'documented',
       body: [
-        'Messages to a business are end-to-end encrypted to the business. But a business can choose a provider, including Meta, to store and manage its chats, and then that provider handles the messages.',
-        'The app labels these chats so you can tell.',
+        'Chats with a business using the business app are end-to-end encrypted. But if a business uses Meta, such as its Cloud API, to store or answer messages, the chat isn’t considered end-to-end encrypted, even though it still uses the Signal protocol.',
+        'A system message in the chat tells you.',
       ],
       scene: {
         show: ['keys', 'alice', 'edge', 'biz'],
@@ -176,18 +175,18 @@ export const e2eExplained: Lesson = {
         focus: [{ id: 'biz', note: 'business’s chosen provider' }],
         chips: [{ id: 'm', at: 'biz', text: 'Order #4471 help', flow: 'request', morphFrom: '▒▒▒▒▒' }],
         animate: [{ chip: 'm', path: ['alice', 'edge', 'biz'] }],
-        metrics: { STAGE: 'business chat', 'KEY IN USE': 'E2E to business', 'SERVER SEES': 'depends on provider' },
+        metrics: { STAGE: 'business chat', 'KEY IN USE': 'Signal protocol', 'SERVER SEES': 'Meta, if it hosts' },
       },
     },
     {
       title: 'Recap',
       badge: 'documented',
-      body: ['Keys published, a session agreed with X3DH, a fresh key for every message with the Double Ratchet, all inside an encrypted transport.'],
+      body: ['Keys published, a session agreed from a shared master secret, a fresh key for every message from the ratchet, all inside an encrypted transport.'],
       table: {
         head: ['Layer', 'Protects'],
         rows: [
           ['Signal protocol (E2E)', 'content, end to end'],
-          ['Double Ratchet', 'past & future messages'],
+          ['Ratchet', 'past messages (forward secrecy)'],
           ['Noise transport', 'the connection'],
           ['Nothing', 'metadata from the service'],
         ],

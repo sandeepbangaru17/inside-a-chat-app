@@ -48,9 +48,9 @@ export const forwarding: Lesson = {
     },
     {
       title: 'Forward = resend the key and pointer',
-      badge: 'reported',
+      badge: 'documented',
       body: [
-        'When Bob forwards the photo to Carol, his phone sends her a new end-to-end encrypted message containing the same media key, hash and pointer. It has been widely reported that the existing blob is reused rather than uploaded again.',
+        'When Bob forwards the photo to Carol, his phone sends her a new end-to-end encrypted message with the media key, hash and pointer. WhatsApp keeps forwarded media encrypted, temporarily, “to aid in more efficient delivery of additional forwards”.',
         'That’s why forwarding a large video can feel instant.',
       ],
       keyIdea: 'Forwarding sends a new letter with the same key, not a new box.',
@@ -65,7 +65,7 @@ export const forwarding: Lesson = {
     },
     {
       title: 'Carol downloads the same blob',
-      badge: 'reported',
+      badge: 'documented',
       body: [
         'Carol’s phone fetches the encrypted blob with the pointer, verifies the hash and decrypts it with the key from Bob’s message.',
         'The media store never learns what the photo is, only that the same blob was downloaded again.',
@@ -101,17 +101,17 @@ export const forwarding: Lesson = {
       title: 'Forwarding limits',
       badge: 'documented',
       body: [
-        'A message can be forwarded to up to five chats at once. A “Forwarded many times” message can only be forwarded on to one more chat.',
-        'These limits are enforced by the app and were added to slow the spread of viral misinformation.',
+        'You can forward a message to up to five people or groups at a time. A message that was forwarded to you can only be shared with one additional group chat.',
+        'WhatsApp says the limits keep chats personal and help prevent spam and misinformation.',
       ],
       keyIdea: 'Friction slows viral chains without reading the messages.',
       scene: {
         show: all,
         links,
         focus: [{ id: 'dave' }],
-        bubbles: { dave: { text: 'Forward to: 1 chat max', muted: true } },
-        chips: [stored, { id: 'x', at: 'dave', text: 'forward to 5 chats', flow: 'danger', erased: true }],
-        metrics: { UPLOADS: '1 (reused)', 'FORWARD COUNT': '5+', LABEL: 'limit: 1 chat' },
+        bubbles: { dave: { text: 'Forward to: 1 group chat max', muted: true } },
+        chips: [stored, { id: 'x', at: 'dave', text: 'forward to 5 groups', flow: 'danger', erased: true }],
+        metrics: { UPLOADS: '1 (reused)', 'FORWARD COUNT': '5+', LABEL: 'limit: 1 group chat' },
       },
     },
     {
@@ -124,7 +124,7 @@ export const forwarding: Lesson = {
       table: {
         head: ['', 'New photo', 'Forward'],
         rows: [
-          ['Upload', 'yes', 'reused (reported)'],
+          ['Upload', 'yes', 'reused'],
           ['New E2E message', 'yes', 'yes'],
           ['Same media key', '—', 'yes'],
           ['Label', '—', 'Forwarded / many times'],

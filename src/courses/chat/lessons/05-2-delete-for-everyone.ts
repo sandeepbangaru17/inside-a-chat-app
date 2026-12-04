@@ -52,7 +52,7 @@ export const deleteForEveryone: Lesson = {
       badge: 'documented',
       body: [
         'Delete for everyone is only offered for two days after sending. After that, only Delete for me remains.',
-        'The limit has changed over the years: it started at a few minutes. Always check the current Help Center.',
+        'The limit has changed over the years: it started at seven minutes in 2017. Always check the current Help Center.',
       ],
       keyIdea: 'Delete for everyone has a deadline.',
       scene: {
@@ -97,7 +97,7 @@ export const deleteForEveryone: Lesson = {
     },
     {
       title: 'The server routes it like any message',
-      badge: 'documented',
+      badge: 'model',
       body: [
         'The revoke goes up to the server and is routed to Bob. The server can’t read it and has no original to delete, because delivered messages aren’t kept.',
       ],
@@ -115,7 +115,7 @@ export const deleteForEveryone: Lesson = {
       title: 'Bob’s phone applies it',
       badge: 'documented',
       body: [
-        'Bob’s phone decrypts the revoke, finds message 7F3 in its own database and removes the content. The bubble is replaced with “This message was deleted”.',
+        'Bob’s phone removes its copy of message 7F3, and the bubble is replaced with “This message was deleted”. In our model, it does this by decrypting the revoke and finding 7F3 in its own database.',
       ],
       keyIdea: 'The recipient’s phone does the deleting.',
       scene: {
@@ -145,7 +145,7 @@ export const deleteForEveryone: Lesson = {
       title: 'What if Bob was offline?',
       badge: 'model',
       body: [
-        'Rewind: Bob’s phone was off the whole time. The original and the revoke both wait in the offline queue, in order.',
+        'Rewind: Bob’s phone was off the whole time. The original and the revoke both wait in the offline queue.',
         'When Bob reconnects, his phone receives the message and then the revoke straight after, so he most likely never sees the text, though a notification could briefly flash.',
       ],
       keyIdea: 'Offline recipients get the message and its revoke together.',

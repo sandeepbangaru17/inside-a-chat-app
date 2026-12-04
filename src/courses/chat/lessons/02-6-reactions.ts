@@ -74,7 +74,7 @@ export const reactions: Lesson = {
       badge: 'documented',
       body: [
         'Each message carries a forward counter inside the encryption. Once a message has been forwarded through a chain of five or more chats, it’s labelled “Forwarded many times”.',
-        'Such messages can only be forwarded on to one more chat; normal messages to up to five at once. It’s a brake on viral misinformation that works without reading content.',
+        'You can forward to up to five people or groups at a time, and a message forwarded to you can only be shared with one additional group chat. It helps curb spam and misinformation without reading content.',
       ],
       keyIdea: 'Limits can work on a counter, without reading the message.',
       scene: {
@@ -83,7 +83,7 @@ export const reactions: Lesson = {
         bubbles: { carol: { text: '» Forwarded many times', muted: true } },
         chips: [enc('f', 'carol', { text: 'fwd ×5' })],
         animate: [{ chip: 'f', path: ['bob', 'edge', 'carol'] }],
-        focus: [{ id: 'carol', note: 'Can forward to 1 chat at a time' }],
+        focus: [{ id: 'carol', note: 'Re-forward: 1 more group chat' }],
         metrics: { 'SENT OVER THE NETWORK': '1 new message', 'POINTS AT': '—', 'STAYS LOCAL': 'counter is encrypted' },
       },
     },

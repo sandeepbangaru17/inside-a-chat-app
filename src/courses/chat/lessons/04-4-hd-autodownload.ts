@@ -24,9 +24,9 @@ export const hdAutoDownload: Lesson = {
   steps: [
     {
       title: 'Standard quality: compressed first',
-      badge: 'documented',
+      badge: 'model',
       body: [
-        'By default, photos and videos are compressed on Alice’s phone before they’re encrypted and sent. Smaller files upload faster and use less data for everyone.',
+        'In our model, Standard quality means the phone shrinks photos and videos before they’re encrypted and sent. WhatsApp doesn’t publish its compression settings. Smaller files upload faster and use less data.',
       ],
       keyIdea: 'Compression happens on the phone, before encryption.',
       scene: {
@@ -41,8 +41,8 @@ export const hdAutoDownload: Lesson = {
       title: 'Choosing HD',
       badge: 'documented',
       body: [
-        'Alice can tap HD before sending, or set her media upload quality to HD, to send a much higher-resolution version. The message is marked HD.',
-        'It’s still compressed, just less, so it takes longer to upload and download.',
+        'Alice can tap the HD icon and choose HD before sending, or make HD her default under Storage and data › Media upload quality.',
+        'In our model HD files are larger, so they take longer to send; WhatsApp notes HD media may send faster on Wi-Fi.',
       ],
       scene: {
         show: all,
@@ -55,9 +55,9 @@ export const hdAutoDownload: Lesson = {
     },
     {
       title: 'A blurry preview arrives first',
-      badge: 'reported',
+      badge: 'model',
       body: [
-        'The message itself is tiny, but it reportedly carries a small, low-resolution thumbnail. Bob sees a blurred version of the photo instantly, before the real file is downloaded.',
+        'The message itself is tiny. In our model it also carries a small, low-resolution thumbnail, so Bob sees a blurred version of the photo instantly, before the real file is downloaded.',
       ],
       scene: {
         show: all,
@@ -75,7 +75,7 @@ export const hdAutoDownload: Lesson = {
       title: 'Auto-download rules',
       badge: 'documented',
       body: [
-        'Bob’s storage and data settings decide what downloads automatically: photos, audio, videos and documents can each be set separately for mobile data, Wi-Fi and roaming.',
+        'Bob’s storage and data settings decide what downloads automatically: photos, voice messages, videos and documents can each be set separately for mobile data, Wi-Fi and roaming.',
         'If a rule says yes, his phone fetches the blob right away. Otherwise, it waits for him to tap.',
       ],
       keyIdea: 'Bob’s settings decide when the blob is fetched.',

@@ -78,10 +78,10 @@ export const ordering: Lesson = {
     },
     {
       title: 'Messages can arrive out of order',
-      badge: 'reported',
+      badge: 'documented',
       body: [
         'Alice sends 7C3 then 7C4. Over a shaky network, 7C4 reaches Bob first.',
-        'The Double Ratchet used for encryption is designed for this: Bob’s phone can work out the key for the skipped message and keep it until 7C3 arrives, so both decrypt fine.',
+        'The encryption is built for this. WhatsApp’s whitepaper says that, because of how message keys are calculated, messages “can arrive delayed, out of order, or can be lost entirely without any problems.”',
       ],
       keyIdea: 'The encryption tolerates late and out-of-order messages.',
       scene: {

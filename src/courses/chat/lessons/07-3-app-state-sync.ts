@@ -17,7 +17,7 @@ const all = actors.map((a) => a.id)
 export const appStateSync: Lesson = {
   id: '7.3',
   title: 'App-State Sync',
-  summary: 'Archived, muted, pinned and starred stay in step across your devices through encrypted patches the server can’t read.',
+  summary: 'Muted, pinned and starred stay in step across your devices through encrypted patches the server can’t read.',
   minutes: 5,
   level: 'Intermediate',
   metrics: ['CHANGE', 'SERVER HOLDS', 'LAPTOP'],
@@ -32,14 +32,14 @@ export const appStateSync: Lesson = {
       title: 'Settings that aren’t messages',
       badge: 'documented',
       body: [
-        'Some things aren’t messages but should match on all of Alice’s devices: archived, muted and pinned chats, starred messages, and contact names. Together these are her app state.',
+        'Some things aren’t messages but should match on all of Alice’s devices: muted, pinned and deleted chats, starred messages, and contact names. Together these are her app state.',
       ],
       scene: {
         show: all,
         links,
         chips: [
-          { id: 'a', at: 'alice', text: 'archived · muted · pinned', flow: 'control' },
-          { id: 'b', at: 'alice_web', text: 'archived · muted · pinned', flow: 'control' },
+          { id: 'a', at: 'alice', text: 'muted · pinned · starred', flow: 'control' },
+          { id: 'b', at: 'alice_web', text: 'muted · pinned · starred', flow: 'control' },
         ],
         metrics: { CHANGE: '—', 'SERVER HOLDS': '—', LAPTOP: 'in sync' },
       },
@@ -113,7 +113,7 @@ export const appStateSync: Lesson = {
         head: ['Synced', 'How'],
         rows: [
           ['Messages', 'copy per device (7.2)'],
-          ['Archive, mute, pin', 'app-state patch'],
+          ['Mute, pin, delete for me', 'app-state patch'],
           ['Starred, contact names', 'app-state patch'],
           ['History on linking', 'one-time E2E copy (7.1)'],
         ],

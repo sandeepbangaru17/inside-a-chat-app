@@ -38,8 +38,8 @@ export const statusUpdates: Lesson = {
       title: 'Choosing the audience',
       badge: 'documented',
       body: [
-        'Alice picks who can see her status: all her contacts, her contacts except some people, or only a chosen few. Here she excludes Dave.',
-        'To see each other’s statuses, both people need each other’s number saved.',
+        'Alice picks who can see her status: all her contacts, her contacts except some people, only a chosen few, or her Close friends list. Here she excludes Dave.',
+        'To see each other’s statuses, both people should save each other’s number.',
       ],
       table: {
         head: ['Option', 'Who sees it'],
@@ -47,6 +47,7 @@ export const statusUpdates: Lesson = {
           ['My contacts', 'all contacts'],
           ['My contacts except…', 'all but the excluded'],
           ['Only share with…', 'just the chosen'],
+          ['Close friends', 'her Close friends list'],
         ],
       },
       scene: {
@@ -62,7 +63,7 @@ export const statusUpdates: Lesson = {
       title: 'The key goes out like a group message',
       badge: 'documented',
       body: [
-        'A status is handled much like a group message. The media key and pointer go out encrypted with a Sender Key, which is shared with each viewer over their 1:1 session (lesson 6.1).',
+        'A status is handled much like a group message. The media key and pointer go out encrypted with a Sender Key, which is shared with each viewer’s devices over a pairwise encrypted session, possibly one used only for statuses (lesson 6.1).',
         'Only people in the audience get the key.',
       ],
       keyIdea: 'A status is a group message to your chosen audience.',
@@ -118,18 +119,17 @@ export const statusUpdates: Lesson = {
       title: 'Gone after 24 hours',
       badge: 'documented',
       body: [
-        'After 24 hours the status disappears from viewers’ phones and from Alice’s, and the encrypted blob expires from the media store.',
+        'After 24 hours the status disappears for viewers. With status archive on (the default), Alice’s own copy stays on her phone, end-to-end encrypted and visible only to her.',
         'As with any disappearing content, someone could still have taken a screenshot.',
       ],
-      keyIdea: 'Statuses expire everywhere after 24 hours.',
+      keyIdea: 'Statuses expire for viewers after 24 hours.',
       scene: {
         show: all,
         links,
         dim: ['dave'],
         chips: [
-          { ...stored, erased: true },
           { id: 'b', at: 'bob', text: 'status', flow: 'media', erased: true },
-          { id: 'a', at: 'alice', text: 'status', flow: 'media', erased: true },
+          { id: 'a', at: 'alice', text: 'archived', flow: 'media' },
         ],
         metrics: { AUDIENCE: 'contacts except Dave', VIEWS: '1', EXPIRES: 'expired' },
       },

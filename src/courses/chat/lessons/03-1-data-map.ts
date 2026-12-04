@@ -167,9 +167,9 @@ export const dataMap: Lesson = {
       title: 'Starred, archived, muted',
       badge: 'documented',
       body: [
-        'Personal settings like starred messages, archived and muted chats live on Alice’s phone. To keep her linked devices in step, they are synced as encrypted “app state” that the server stores but can’t read.',
+        'Personal settings like starred messages and muted or pinned chats live on Alice’s phone. To keep her linked devices in step, they are synced as encrypted “app state” that the server stores but can’t read.',
       ],
-      table: row('Personal chat settings', ['yes', 'encrypted sync only', '—', 'yes']),
+      table: row('Personal chat settings', ['yes', 'encrypted sync only', '—', 'not documented']),
       scene: {
         focus: [{ id: 'alice_db' }, { id: 'edge' }],
         chips: [
@@ -193,7 +193,7 @@ export const dataMap: Lesson = {
           ['Profile', 'partly', 'yes', '—'],
           ['Metadata', '—', 'yes', '—'],
           ['Groups', 'yes', 'yes', '—'],
-          ['App state', 'yes', 'encrypted', 'yes'],
+          ['App state', 'yes', 'encrypted', 'not documented'],
         ],
       },
       keyIdea: 'Servers keep the envelope; phones keep the letter.',

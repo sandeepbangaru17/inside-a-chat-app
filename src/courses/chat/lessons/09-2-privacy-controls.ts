@@ -30,7 +30,7 @@ export const privacyControls: Lesson = {
       table: {
         head: ['Choice', 'Who sees'],
         rows: [
-          ['Everyone', 'anyone with her number'],
+          ['Everyone', 'contacts + people she’s messaged or called'],
           ['My contacts', 'saved contacts'],
           ['…except', 'contacts minus some'],
           ['Nobody', 'no one'],
@@ -81,7 +81,7 @@ export const privacyControls: Lesson = {
       title: 'Who can add me to groups',
       badge: 'documented',
       body: [
-        'Alice can limit who may add her to groups: everyone, her contacts, or her contacts except some. If someone isn’t allowed, they can only send her a private invite, which she can accept or ignore.',
+        'Alice can limit who may add her to groups: everyone, her contacts, or her contacts except some. If someone isn’t allowed, they can only send her a private invite, which she can accept within three days or ignore.',
       ],
       scene: {
         show: all,
@@ -121,7 +121,7 @@ export const privacyControls: Lesson = {
       scene: {
         show: all,
         links,
-        chips: [{ id: 'r', at: 'meta_db', text: 'report: last 5 msgs', flow: 'danger' }],
+        chips: [{ id: 'r', at: 'meta_db', text: 'report: up to 5 msgs', flow: 'danger' }],
         animate: [{ chip: 'r', path: ['alice', 'edge', 'meta_db'] }],
         metrics: { SETTING: 'report', 'BOB (CONTACT)': '—', 'UNKNOWN NUMBER': 'reported' },
       },

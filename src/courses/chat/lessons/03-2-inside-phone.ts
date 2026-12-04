@@ -28,9 +28,9 @@ export const insidePhone: Lesson = {
   steps: [
     {
       title: 'A database on the phone',
-      badge: 'reported',
+      badge: 'model',
       body: [
-        'The app keeps a local database of chats, messages, receipts and settings. On Android it has been widely reported to be an SQLite database.',
+        'The app keeps your chats, messages, receipts and settings on the phone. WhatsApp doesn’t document the storage format, so this “chat database” is our model.',
         'Opening a chat, scrolling back years or searching all read from this local database, with no server involved.',
       ],
       keyIdea: 'Your chat history is a file on your phone.',
@@ -103,7 +103,7 @@ export const insidePhone: Lesson = {
       title: 'Managing storage',
       badge: 'documented',
       body: [
-        'The app’s Manage storage screen lists the biggest files and chats so you can free up space. Deleting media there removes the files from the phone.',
+        'The app’s Manage storage screen shows how much space WhatsApp uses and lets you review large files (over 5 MB) and each chat’s media. Deleting items frees space, though the Help Center notes they might still be saved on the device.',
       ],
       scene: {
         show: base,

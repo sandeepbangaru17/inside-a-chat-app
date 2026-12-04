@@ -23,7 +23,7 @@ export const broadcastPolls: Lesson = {
       badge: 'documented',
       body: [
         'Alice sends one message to her “Customers” broadcast list. Each recipient gets it as an ordinary message in their 1:1 chat with her, and replies come back to that 1:1 chat.',
-        'Her phone encrypts a separate copy for each recipient over their 1:1 sessions. Lists can have up to 256 contacts.',
+        'In our model, her phone encrypts a separate copy for each recipient over their 1:1 sessions. Lists can have up to 256 contacts.',
       ],
       keyIdea: 'A broadcast list is a shortcut, not a group.',
       scene: {
@@ -61,9 +61,9 @@ export const broadcastPolls: Lesson = {
     },
     {
       title: 'A poll is a special message',
-      badge: 'documented',
+      badge: 'model',
       body: [
-        'In a group or chat, Alice creates a poll: a question with options. It is sent like any other end-to-end encrypted message.',
+        'In a group, Alice creates a poll: a question with up to 12 options. In our model it is sent like any other end-to-end encrypted message.',
       ],
       scene: {
         show: all,
@@ -82,10 +82,10 @@ export const broadcastPolls: Lesson = {
       },
     },
     {
-      title: 'Votes are encrypted too',
-      badge: 'documented',
+      title: 'Votes come back as messages',
+      badge: 'model',
       body: [
-        'When Bob and Carol vote, each vote is sent back as an end-to-end encrypted message to the chat. The server can’t see who voted for what.',
+        'When Bob and Carol vote, in our model each vote is sent back as an end-to-end encrypted message to the chat. The poll’s creator can also choose to hide voter names.',
         'In our model, each phone tallies the votes it receives and draws the results.',
       ],
       keyIdea: 'Votes are messages; phones count them.',
@@ -106,7 +106,7 @@ export const broadcastPolls: Lesson = {
     },
     {
       title: 'Recap',
-      badge: 'documented',
+      badge: 'model',
       body: ['Neither feature needs new server machinery. Broadcast lists reuse 1:1 chats, and polls reuse encrypted messages for both the question and the votes.'],
       table: {
         head: ['', 'Broadcast list', 'Group'],
