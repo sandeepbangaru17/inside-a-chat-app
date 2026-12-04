@@ -32,5 +32,10 @@ export const cast = {
   push: make('push', { kind: 'push', label: 'Push service', sub: 'Apple / Google' }),
   archive: make('archive', { kind: 'vault', label: 'Archive', sub: 'only you can see it' }),
   deleted: make('deleted', { kind: 'vault', label: 'Recently Deleted', sub: '30 days', glyph: 'clock' }),
+  laptop: make('laptop', { kind: 'laptop', label: "Alice's laptop", sub: 'web', tone: 'primary' }),
+  shardA: make('shardA', { kind: 'database', label: 'Shard A', sub: 'some users’ data' }),
+  shardB: make('shardB', { kind: 'database', label: 'Shard B', sub: 'other users’ data' }),
+  cache: make('cache', { kind: 'queue', label: 'Cache', sub: 'popular data in memory' }),
+  keys: make('keys', { kind: 'keys', label: 'Chat keys', sub: 'on the two phones only' }),
   outside: make('outside', { kind: 'outside', label: 'Outside the app', sub: 'screenshots · downloads' }),
 }
