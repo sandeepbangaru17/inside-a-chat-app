@@ -146,6 +146,24 @@ const glyphPaths: Record<Glyph, ReactNode> = {
     </>
   ),
   heart: <path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z" />,
+  file: (
+    <>
+      <path d="M6 3.5h8l4 4V20.5H6Z" />
+      <path d="M14 3.5v4h4M9 12.5h6M9 16h6" />
+    </>
+  ),
+  link: (
+    <>
+      <path d="M10.5 13.5a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-1 1" />
+      <path d="M13.5 10.5a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l1-1" />
+    </>
+  ),
+  history: (
+    <>
+      <path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9" />
+      <path d="M4.5 4.5V9H9M12 8v4l3 2" />
+    </>
+  ),
 }
 
 /** Round icon badge in screen space. */
