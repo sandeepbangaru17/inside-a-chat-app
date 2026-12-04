@@ -53,7 +53,8 @@ export const courses: CourseMeta[] = [
     heroLede: 'Follow a photo from upload to a million feeds.',
     tagline: 'Follow a photo from upload to a million feeds: resizing, CDNs, fan-out, ranking and Stories that expire.',
     topics: ['Uploads', 'CDN', 'Feed fan-out', 'Ranking', 'Stories', 'DMs'],
-    available: false,
+    available: true,
+    loadPack: () => import('./photo').then((m) => m.pack),
   },
   {
     id: 'snap',
