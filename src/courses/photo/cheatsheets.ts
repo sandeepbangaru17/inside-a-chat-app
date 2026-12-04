@@ -13,13 +13,13 @@ export const cheatsheets: Cheatsheet[] = [
         ['Follows, lists, blocks', 'social graph', 'mostly you', 'while the account exists'],
         ['Post or Reel', 'post record + media store', 'followers, or anyone if public', 'until deleted, then 30 days'],
         ['Story', 'Story store', 'followers, Close Friends or fewer', '24 hours, then your archive'],
-        ['Message', 'Direct chat history', 'the chat, and Instagram’s systems', 'until unsent or deleted'],
+        ['Message', 'Direct chat history', 'the chat, and Instagram’s systems', 'until unsent; deleting a chat clears only your copy'],
         ['Likes, comments, views', 'activity records', 'some public, some private', 'used for ranking'],
       ],
     },
     lessons: ['7.1', '2.1', '4.1', '6.1'],
     badge: 'model',
-    verified: null,
+    verified: '2026-12-04',
   },
   {
     id: 'limits',
@@ -42,7 +42,7 @@ export const cheatsheets: Cheatsheet[] = [
     },
     lessons: ['4.1', '2.4', '6.3', '6.4', '5.1', '3.3', '9.2', '9.3', '8.3'],
     badge: 'documented',
-    verified: null,
+    verified: '2026-12-04',
   },
   {
     id: 'whosees',
@@ -62,7 +62,7 @@ export const cheatsheets: Cheatsheet[] = [
     },
     lessons: ['8.1', '4.2', '8.2', '8.3'],
     badge: 'documented',
-    verified: null,
+    verified: '2026-12-04',
   },
   {
     id: 'delete',
@@ -82,6 +82,6 @@ export const cheatsheets: Cheatsheet[] = [
     },
     lessons: ['2.4', '6.3', '6.4', '3.4', '9.3'],
     badge: 'documented',
-    verified: null,
+    verified: '2026-12-04',
   },
 ]
