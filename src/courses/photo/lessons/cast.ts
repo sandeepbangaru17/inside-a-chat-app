@@ -16,6 +16,7 @@ export const cast = {
   alice: make('alice', { kind: 'phone', label: "Alice's phone", tone: 'primary' }),
   bob: make('bob', { kind: 'phone', label: "Bob's phone", tone: 'secondary' }),
   carol: make('carol', { kind: 'phone', label: "Carol's phone", tone: 'secondary' }),
+  star: make('star', { kind: 'phone', label: 'Star’s phone', sub: '100 million followers', tone: 'primary' }),
   ig: make('ig', { kind: 'server', label: 'Instagram servers', sub: 'posts · follows · feeds' }),
   media: make('media', { kind: 'blob', label: 'Media store', sub: 'photos and videos' }),
   resize: make('resize', { kind: 'server', label: 'Resizer', sub: 'makes each size', glyph: 'image' }),
