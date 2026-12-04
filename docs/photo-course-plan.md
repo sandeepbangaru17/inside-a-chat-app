@@ -3,7 +3,7 @@
 > A step-through, animated course on how Instagram works under the hood: what happens to a photo from the moment you post it, how one post reaches millions of feeds, how the feed is ranked, where Stories, Reels and messages live, and what deleting really does.
 > Same engine and layout as the other courses, themed in **pink**. Lives at `#/photo`, content in `src/courses/photo/`.
 
-Status: **plan for review**. Nothing here is built yet. Facts marked *verify* are checked against Meta's own pages before they go into a lesson, and the whole course is re-checked in the final phase, as for the other two courses.
+Status: **built**. All phases (P1–P7) are live. Facts were checked against Meta's own pages on 2026-12-04; the results are on the course's Sources page. Where this plan's research differs from the checked lessons, the lessons are right.
 
 ---
 
@@ -71,7 +71,7 @@ Researched 2026-12-04 on Meta's own pages. Help Center articles are cited at hel
 | Public accounts' reels, videos and photos can be remixed unless you turn it off. | 🟢 | Help Center |
 | You can hide like counts; turn comments off per post; Hidden Words hides unwanted comments by default, and the sender isn't told. | 🟢 | Help Center |
 | Private accounts: only approved followers see posts. **Under-18s are private by default**; business profiles can't be private. | 🟢 | Help Center |
-| **Teen Accounts** (Sept 2024): private by default, strictest messaging and content settings, sleep mode 10 PM–7 AM, parent permission under 16; 13+ content settings global since June 2026; AI age estimation expanding (Nov 2026). | 🟢 | Meta newsroom |
+| **Teen Accounts** (Sept 2024): private by default, strictest messaging and content settings, sleep mode 10 PM–7 AM, parent permission under 16; 13+ content settings rolling out from the US, UK, Australia and Canada; AI age estimation expanding (Nov 2026). | 🟢 | Meta newsroom |
 | **End-to-end encryption for Instagram DMs is no longer supported as of 8 May 2026.** It was only ever an opt-in test. | 🟢 | Help Center; 2022 newsroom post |
 | **Edit** a message within 15 minutes, up to 5 times ("Edited" label). **Unsend** removes it from the chat, but people may already have seen it. | 🟢 | Help Center |
 | Read receipts can be turned off for all chats or one chat. Activity status is shared with people you follow and message; turning it off hides others' too. | 🟢 | Help Center |
@@ -82,8 +82,8 @@ Researched 2026-12-04 on Meta's own pages. Help Center articles are cited at hel
 | **Delete account**: permanently deleted after 30 days (varies by region), up to 90 days to complete; copies may remain in backups; some data kept for legal reasons. Deactivating hides everything until you log back in. | 🟢 | Help Center |
 | Meta AI interactions personalise content and ads from 16 Dec 2025 (sensitive topics excluded). Whether DM content is used for ads: **no official statement found**, so the course doesn't claim either way. | 🟢 / ⚪ | Privacy Policy; Meta newsroom |
 | Law enforcement: subscriber records by subpoena, non-content records by 2703(d) order, contents by search warrant; preservation for 90 days. | 🟢 | Meta law-enforcement guidelines |
-| Two video encodings per upload (adaptive bitrate and progressive); AV1 for Reels; Explore narrowed 500 → 150 → 50 → 25 candidates (2019). | 🟡 | Meta Engineering; Meta AI blog |
-| Early stack: Django, PostgreSQL shards with 64-bit IDs (time + shard + sequence), Cassandra, a 2013–14 move into Facebook data centers; Direct uses MQTT. | 🟡 dated | Instagram Engineering (2012–2019); Meta Engineering (2022) |
+| Two kinds of video encoding (“minimum functionality” and “advanced”); AV1 for Reels; Explore narrowed 500 → 150 → 50 → 25 candidates (2019). | 🟡 | Meta Engineering; Meta AI blog |
+| Early stack: Django, PostgreSQL shards with 64-bit IDs (time + shard + sequence), Cassandra, a move into Facebook data centers starting April 2013; Direct uses MQTT. | 🟡 dated | Instagram Engineering (2012–2019); Meta Engineering (2022) |
 
 **Not found on official pages (lessons use ⚪ Model or leave it out):** how today's feed fan-out works; which storage system holds Instagram media; that the photo itself can't be changed after posting; a 48-hour viewer-list window; who sees Notes; whether post or Story screenshots notify the poster; the current hashtag limit (one help page says 5, another 30).
 
@@ -236,7 +236,7 @@ Official (🟢):
 - Instagram Privacy Center and Privacy Policy (effective 23 July 2026) — https://privacycenter.instagram.com/policy
 - Instagram Ranking Explained (May 2023) — https://about.instagram.com/blog/announcements/instagram-ranking-explained
 - Introducing Teen Accounts (Sept 2024) — https://about.fb.com/news/2024/09/instagram-teen-accounts/
-- Teen Accounts 13+ content settings (Oct 2025, global June 2026) — https://about.fb.com/news/2025/10/instagram-teen-accounts-13-movie-ratings/
+- Teen Accounts 13+ content settings (Oct 2025; rollout began in the US, UK, Australia and Canada) — https://about.fb.com/news/2025/10/instagram-teen-accounts-13-movie-ratings/
 - Expanding Teen Account protections (Nov 2026) — https://about.fb.com/news/2026/11/expanding-teen-account-protections-to-teens-around-the-world/
 - Recommendations and AI at Meta (Oct 2025) — https://about.fb.com/news/2025/10/improving-your-recommendations-apps-ai-meta/
 - Meta law-enforcement guidelines — https://www.meta.com/safety/communities/law/guidelines/
