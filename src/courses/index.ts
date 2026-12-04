@@ -77,9 +77,10 @@ export const courses: CourseMeta[] = [
     owners: 'Dropbox',
     heroTitle: 'How a cloud drive works, step by step.',
     heroLede: 'Follow a file as it syncs to every device.',
-    tagline: 'Follow a file as it syncs to every device: chunking, deduplication, conflicts, sharing links and version history.',
-    topics: ['Sync', 'Chunks', 'Deduplication', 'Conflicts', 'Sharing', 'Versions'],
-    available: false,
+    tagline: 'Follow a file as it syncs to every device: blocks and hashes, conflicted copies, sharing links and version history.',
+    topics: ['Sync', 'Blocks', 'Conflicts', 'Sharing', 'Versions', 'Encryption'],
+    available: true,
+    loadPack: () => import('./drive').then((m) => m.pack),
   },
 ]
 
