@@ -145,6 +145,7 @@ const glyphPaths: Record<Glyph, ReactNode> = {
       <circle cx="12" cy="13.5" r="3.5" />
     </>
   ),
+  heart: <path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z" />,
 }
 
 /** Round icon badge in screen space. */

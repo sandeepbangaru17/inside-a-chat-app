@@ -38,7 +38,7 @@ export interface ActorDef {
   small?: boolean
 }
 
-export type Glyph = 'key' | 'clock' | 'lock' | 'bell' | 'image' | 'user' | 'shield' | 'antenna' | 'chat' | 'pin' | 'sparkle' | 'camera'
+export type Glyph = 'key' | 'clock' | 'lock' | 'bell' | 'image' | 'user' | 'shield' | 'antenna' | 'chat' | 'pin' | 'sparkle' | 'camera' | 'heart'
 
 /** A packet sitting on (or travelling to) an actor. */
 export interface Chip {
