@@ -73,14 +73,14 @@ export const carouselsVideo: Lesson = {
       title: 'Video gets re-encoded',
       badge: 'reported',
       body: [
-        'A video straight from a phone is large and in whatever format that phone records. In 2022 Meta’s engineers described making two kinds of encoding for each Instagram video upload.',
-        'One set is for adaptive streaming, split so the player can switch quality; the other is a simpler “progressive” version that plays almost anywhere. Encoding takes computing time, which is why a video can take a moment to be ready.',
+        'A video straight from a phone is large and in whatever format that phone records. In 2022 Meta’s engineers described two kinds of encoding for Instagram videos.',
+        '“Minimum functionality” encodings play on every device. “Advanced” encodings use newer compression for better quality at the same data. The basic set includes versions for adaptive streaming, where the player can switch quality. Encoding takes computing time, which is why a video can take a moment to be ready.',
       ],
       scene: {
         show: all,
         dim: ['posts', 'cdn', 'bob'],
         links: up,
-        chips: [{ id: 'v', at: 'resize', text: 'adaptive + progressive', flow: 'media' }],
+        chips: [{ id: 'v', at: 'resize', text: 'basic + advanced', flow: 'media' }],
         animate: [{ chip: 'v', path: ['alice', 'ig', 'resize'] }],
         focus: [{ id: 'resize', note: 'Encodes each video' }],
         metrics: { ITEMS: '1 video', ENCODINGS: 'two kinds', 'BOB STREAMS': '—' },
