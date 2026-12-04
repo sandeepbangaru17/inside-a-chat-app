@@ -4,6 +4,7 @@ import { defaults, disappearingOptions, presets, simulate, times, type Action, t
 import { load, save } from '../../lib/storage'
 import { BadgeChip } from '../../ui/StepPanel'
 import { Segmented } from '../../ui/Segmented'
+import { scrollBehavior } from '../../lib/motion'
 
 const KEY = 'iaca.whatif.v1'
 
@@ -191,7 +192,7 @@ export function WhatIf() {
             className={`wi-preset ${preset === p.id ? 'on' : ''}`}
             onClick={() => {
               update({ ...defaults, ...p.settings }, p.id)
-              window.scrollTo({ top: 0, behavior: 'smooth' })
+              window.scrollTo({ top: 0, behavior: scrollBehavior() })
             }}
           >
             <strong>{p.title}</strong>
