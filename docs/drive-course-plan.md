@@ -3,7 +3,7 @@
 > A step-through, animated course on how Dropbox works under the hood: what happens to a file the moment you save it, how it reaches every device, what a "conflicted copy" is, how sharing, version history and deleting really work, and where the bytes end up.
 > Same engine and layout as the other courses, themed in **blue**. Lives at `#/drive`, content in `src/courses/drive/`.
 
-Status: **in progress**. Facts researched 2026-12-04 on Dropbox's own pages; facts marked *verify* are re-checked in the final phase (P7) before the course is called complete.
+Status: **built**. All phases P1–P7 are done. Facts were researched on Dropbox's own pages and checked again in P7 on 2026-12-04: 90 checks, listed on the course's Sources page.
 
 ---
 
@@ -28,7 +28,7 @@ Status: **in progress**. Facts researched 2026-12-04 on Dropbox's own pages; fac
 |---|---|
 | Course name | **Inside a Cloud Drive — How Dropbox Works** |
 | Audience | Students, interview candidates, small teams, curious users |
-| Lessons | 10 modules, 34 lessons, 5–12 steps each |
+| Lessons | 10 modules, 35 lessons, 5–12 steps each |
 | Same as the other courses | Step panel, badges, timeline, ← → keys, search, practice, cheatsheets, sources page, progress per course, What if? playground |
 | New for this course | Blocks and hashes, a sync engine with three trees, conflicted copies, version history, a "Where is my file?" playground |
 
