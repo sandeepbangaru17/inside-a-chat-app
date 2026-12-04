@@ -21,7 +21,7 @@ export const cheatsheets: Cheatsheet[] = [
     },
     lessons: ['7.1', '2.1', '4.3', '6.1', '6.2'],
     badge: 'model',
-    verified: null,
+    verified: '2026-12-04',
   },
   {
     id: 'limits',
@@ -34,7 +34,7 @@ export const cheatsheets: Cheatsheet[] = [
         ['Devices on Basic', 'up to three at a time; dropbox.com doesn’t count'],
         ['Recovery on Basic, Plus, Family', '30 days of version history and deleted files'],
         ['Recovery on Professional, Essentials, Standard, Business', '180 days'],
-        ['Recovery on Advanced, Business Plus, Enterprise', '365 days'],
+        ['Recovery on Advanced, Business Plus, Enterprise', '365 days (Education too, for deleted files)'],
         ['Rewind', 'paid plans and Dropbox Backup; only within version history'],
         ['Link passwords and expiry', 'Professional, Essentials, Standard, Advanced, Business, Business Plus, Enterprise'],
         ['Whole folders offline on mobile', 'Plus, Family, Professional, Standard, Advanced, Enterprise'],
@@ -43,7 +43,7 @@ export const cheatsheets: Cheatsheet[] = [
     },
     lessons: ['1.2', '6.1', '6.2', '6.3', '5.1', '4.1', '9.3'],
     badge: 'documented',
-    verified: null,
+    verified: '2026-12-04',
   },
   {
     id: 'sharing',
@@ -55,7 +55,7 @@ export const cheatsheets: Cheatsheet[] = [
         ['Shared link', 'anyone holding the link', 'the live file', 'delete the link'],
         ['Shared folder', 'invited accounts', 'a synced copy on their devices', 'remove them'],
         ['File request', 'anyone with the link', 'a way to add files, not see them', 'close the request'],
-        ['Transfer', 'whoever gets the link', 'a fixed copy', '—'],
+        ['Transfer', 'whoever gets the link', 'the files sent', 'it expires: 7 days on Basic, Plus, Family; 30 by default otherwise'],
       ],
     },
     terms: [
@@ -64,7 +64,7 @@ export const cheatsheets: Cheatsheet[] = [
     ],
     lessons: ['5.1', '5.2', '5.3', '5.4', '3.4'],
     badge: 'model',
-    verified: null,
+    verified: '2026-12-04',
   },
   {
     id: 'delete',
@@ -78,11 +78,11 @@ export const cheatsheets: Cheatsheet[] = [
         ['Rewind', 'many files back to an earlier moment', 'within version history'],
         ['After the window', 'Dropbox says it can’t be recovered', 'no'],
         ['Unlink a computer', 'sign-in data removed; option to delete its local copies when it next comes online', 'link it again'],
-        ['Delete the account', 'Dropbox starts deleting after 30 days; servers and backups take longer', 'no'],
+        ['Delete the account', 'Dropbox starts deleting after 30 days; deletion from servers and backups may lag', 'no'],
       ],
     },
     lessons: ['6.2', '6.1', '6.3', '6.4', '8.3', '9.3'],
     badge: 'documented',
-    verified: null,
+    verified: '2026-12-04',
   },
 ]
